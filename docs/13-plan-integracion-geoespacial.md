@@ -324,3 +324,18 @@ Condiciones de la ruta de 2002:
 La segunda candidata es la **coherencia cromática 3D/2D**. Quedan diferidas la
 geología, la susceptibilidad, la infraestructura y las manchas de 1983/1998 hasta
 que lleguen licencias o geometrías oficiales.
+
+## 13. Módulo ciudad (2026-11-27)
+
+Se abre un módulo documental de ciudad para Piura y Castilla (`/ciudad`). No es
+una fase cartográfica: publica las cuatro categorías de inundación de INDECI 2009,
+explica qué es una cuenca ciega y declara los tres vacíos (cuencas ciegas, zonas
+de inundación urbana y evacuación). La figura de contexto compone la mancha de
+2017, la red derivada de HydroRIVERS y los nodos de localidad de OSM; no crea
+geometría nueva.
+
+Las capas urbanas siguen sujetas a las compuertas de la sección 10. Para
+incorporarlas hace falta un vector oficial con escala, fecha, CRS, método y
+licencia, o una reconstrucción documentada con puntos de control y RMSE. Las rutas
+de evacuación no se publican sin un plan oficial vigente. Ver
+`docs/18-modulo-ciudad.md`.

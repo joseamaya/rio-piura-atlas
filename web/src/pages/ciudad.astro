@@ -1,0 +1,519 @@
+---
+import Base from "../layouts/Base.astro";
+import EventBanner from "../components/EventBanner.astro";
+import { withBase } from "../lib/url";
+import "../styles/editorial.css";
+---
+
+<Base
+  title="Piura y Castilla"
+  current="ciudad"
+  description="Módulo documental sobre las cuatro formas de inundación de Piura y Castilla: desborde fluvial, lluvia local, drenaje insuficiente y escorrentía. Cuencas ciegas y evacuación: lo que las fuentes públicas permiten afirmar."
+>
+  <main id="main" class="wide">
+    <div class="container">
+      <header class="page-hero">
+        <p class="kicker">Módulo ciudad · Piura y Castilla</p>
+        <h1>Cuatro formas de inundarse</h1>
+        <p class="lead">
+          La ciudad no se inunda solo cuando el río se desborda. La lluvia, un
+          drenaje que no evacua y el agua que llega de fuera producen inundaciones
+          distintas, con causas y escalas distintas. Este módulo reúne lo que las
+          fuentes públicas permiten afirmar sobre Piura y Castilla; no es un mapa
+          de riesgo ni una guía de evacuación.
+        </p>
+        <div class="hero-foot">
+          <span class="status documented"><span class="mark"></span>documentado</span>
+          <span class="status"><span class="mark"></span>observación satelital</span>
+          <span class="status pending"><span class="mark"></span>sin geometría oficial</span>
+        </div>
+      </header>
+
+      <EventBanner />
+
+      <div class="note warn" style="margin-top:28px;">
+        <div class="note-title">Este módulo no es un mapa de riesgo ni una guía de evacuación</div>
+        <p>
+          No publica rutas, refugios ni polígonos de cuencas ciegas porque no hay
+          geometría oficial pública. En una emergencia, consulta los canales de
+          <a href="https://www.gob.pe/indeci">INDECI</a> y de la
+          <a href="https://www.gob.pe/munipiura">Municipalidad Provincial de Piura</a>.
+          El atlas no reemplaza a ninguna autoridad y no emite avisos.
+        </p>
+      </div>
+
+      <section class="chapter" id="llanura">
+        <div class="chapter-head">
+          <div class="chapter-year">01</div>
+          <div>
+            <div class="chapter-kicker">El territorio</div>
+            <h2>La ciudad está en la llanura, no en la quebrada</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              Piura y Castilla ocupan la llanura baja del río Piura. La pendiente
+              se desploma: el atlas calcula <strong>8,7 ‰</strong> de media en la
+              cuenca y <strong>0,4 ‰</strong> en los últimos 130 km. Con esa
+              pendiente, el agua no corre: se extiende y se estanca.
+            </p>
+            <p>
+              En un año normal, el río muere en la laguna Ramón antes de llegar al
+              mar. En episodios extraordinarios, como 1983, el agua reocupa el
+              cauce antiguo y alcanza el océano. La ciudad queda en medio de esa
+              llanura, y por eso no le basta con mirar el cauce.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status documented"><span class="mark"></span>documentado</span>
+            <p class="margin-note">
+              <strong>Pendiente:</strong> cálculo del atlas sobre ANA 1:100 000 y
+              Copernicus DEM. La malla de trabajo es de ~140 m: sirve para
+              explicar la llanura, no para dimensionar obras. <a href={withBase("/fuentes#copernicus-dem-30")}>Ver ficha</a>.
+            </p>
+            <p class="margin-note">
+              <strong>Salida al mar:</strong> SIAR documenta la reocupación del
+              cauce antiguo en 1983. <a href={withBase("/fuentes#siar-cambios-cauce")}>Ver ficha</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="cuatro-formas">
+        <div class="chapter-head">
+          <div class="chapter-year">02</div>
+          <div>
+            <div class="chapter-kicker">Causas distintas</div>
+            <h2>Cuatro formas de inundarse, cuatro capas que no se mezclan</h2>
+          </div>
+        </div>
+        <div class="chapter-prose">
+          <p>
+            El estudio <em>Mapa de peligros de la ciudad de Piura</em>, de INDECI,
+            OEA y PNUD (2009), separa cuatro categorías. No son sinónimos: cada una
+            tiene una causa, una escala y una fuente distinta. Mezclarlas en una
+            sola capa de «inundación» haría perder justamente lo que las distingue.
+          </p>
+        </div>
+
+        <div class="city-grid">
+          <article class="city-card">
+            <div class="chapter-kicker">01 · Fluvial</div>
+            <h3>El río sale del cauce</h3>
+            <p>
+              El desborde ocupa la llanura. En 1983 y 1998 el río registró los
+              mayores caudales documentados: 3 200 y 4 424 m³/s. La descarga total
+              de esos años superó hasta doce veces la media anual. Es la inundación
+              que más se ve en los registros históricos, pero no la única.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#siar-piura")}>SIAR Piura · hidrología</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">02 · Pluvial</div>
+            <h3>La lluvia cae sobre la ciudad</h3>
+            <p>
+              El agua se acumula en calles y depresiones. INDECI 2009 documenta
+              máximas de 24 horas en las estaciones Miraflores y UDEP para 1983 y
+              1998, y las usa para leer la lluvia local.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#indeci-piura-castilla-2009")}>INDECI / OEA / PNUD, 2009</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">03 · Drenaje</div>
+            <h3>La red no alcanza a evacuar</h3>
+            <p>
+              Cuando el drenaje pluvial es insuficiente, el agua se queda aunque
+              la lluvia haya parado. El estudio de 2009 describe el sistema de
+              drenaje de Piura y Castilla y las lagunas de retención.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#indeci-piura-castilla-2009")}>INDECI / OEA / PNUD, 2009</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">04 · Escorrentía</div>
+            <h3>El agua llega desde fuera</h3>
+            <p>
+              La escorrentía procede de zonas adyacentes y entra al casco urbano.
+              INDECI 2009 la separa del desborde, de la lluvia local y del drenaje
+              insuficiente: son fenómenos distintos.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#indeci-piura-castilla-2009")}>INDECI / OEA / PNUD, 2009</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" id="cuencas-ciegas">
+        <div class="chapter-head">
+          <div class="chapter-year">03</div>
+          <div>
+            <div class="chapter-kicker">El dato que falta</div>
+            <h2>Qué es una cuenca ciega y por qué no se dibuja</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              Una <strong>cuenca ciega</strong> es una depresión urbana sin salida
+              superficial: el agua se acumula hasta infiltrarse, evaporarse o
+              bombearse. En una ciudad plana, cualquier depresión puede funcionar
+              como cuenca ciega; no hace falta que esté conectada al río.
+            </p>
+            <p>
+              INDECI 2009 delimita cuencas ciegas y lagunas de retención en sus
+              planos 1–16. El estudio menciona que elaboró <em>shapes</em>, pero no
+              los publica: los planos son PDF o JPG y no están georreferenciados de
+              forma directa. Tampoco declara una licencia de reutilización.
+            </p>
+            <p>
+              Por eso el atlas no las dibuja. Un polígono inventado sería peor que
+              un vacío: haría creer que existe una delimitación oficial donde solo
+              hay una lectura aproximada.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status pending"><span class="mark"></span>sin geometría pública</span>
+            <p class="margin-note">
+              <strong>Qué haría falta:</strong> vectores oficiales de INDECI, la
+              Municipalidad o ARCC, con escala, fecha y método; o una
+              reconstrucción documentada con puntos de control y RMSE, marcada
+              como interpretación.
+            </p>
+            <p class="margin-note">
+              <strong>Fuente:</strong> INDECI / OEA / PNUD, <em>Mapa de peligros de
+              la ciudad de Piura</em>, Vol. I y II, 2009. <a href={withBase("/fuentes#indeci-piura-castilla-2009")}>Ver ficha</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="dos-mil-diecisiete">
+        <div class="chapter-head">
+          <div class="chapter-year">04</div>
+          <div>
+            <div class="chapter-kicker">La única mancha vectorial oficial</div>
+            <h2>Lo que el satélite vio en 2017 —y lo que no</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              La mancha de 2017 es la única geometría de inundación oficial del
+              catálogo. Viene de Copernicus EMSR199: el AOI10 se llama «Piura,
+              Catacaos y La Unión» y el AOI11, «Parachique y llanura baja». La
+              capa publica la <strong>unión de las observaciones</strong> del 26 y
+              el 30 de marzo, no una mancha simultánea.
+            </p>
+            <p>
+              En la ventana urbana, la mancha se detiene al sur del casco de Piura
+              y Castilla y aparece fragmentada. No resuelve calles, drenaje ni
+              lluvia local. Eso no significa que la ciudad no se haya inundado:
+              significa que este vector no es un mapa de la inundación urbana.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status"><span class="mark"></span>observación satelital</span>
+            <span class="status documented"><span class="mark"></span>documentado</span>
+            <p class="margin-note">
+              <strong>Fuente:</strong> Copernicus EMSR199, productos 10PIURA v2 y
+              11PARACHIQUE v1. <a href={withBase("/fuentes#copernicus-ems-emsr199")}>Ver ficha</a>.
+            </p>
+            <p class="margin-note">
+              <strong>Escala:</strong> 1:76 000–1:80 000. Es una delineación
+              satelital, no un levantamiento ni una predicción.
+            </p>
+          </aside>
+        </div>
+
+        <figure class="city-figure">
+          <a href={withBase("/data/ciudad-contexto.jpg")} aria-label="Abrir la figura de contexto en tamaño completo">
+            <img
+              src={withBase("/data/ciudad-contexto.jpg")}
+              width="1200"
+              height="1201"
+              decoding="async"
+              alt="Ventana urbana de Piura, Castilla y Catacaos: la red hídrica derivada aparece como línea discontinua y, al sur, fragmentos de la mancha observada en marzo de 2017. La mancha no cubre el casco urbano y no resuelve calles."
+            />
+          </a>
+          <figcaption>
+            <span class="fig">Lámina 03</span>
+            Piura, Castilla y Catacaos en la llanura. La línea discontinua es la red
+            derivada de HydroRIVERS (~500 m), no un eje oficial. La mancha azul es
+            la unión de observaciones de Copernicus EMSR199; se detiene al sur del
+            casco urbano y no resuelve calles. Fuente:
+            <a href={withBase("/fuentes#copernicus-ems-emsr199")}>© European Union, Copernicus EMS</a>.
+            <a href={withBase("/mapa?capa=inundacion")}>Ver la capa en el mapa</a>.
+            <a href={withBase("/data/ciudad-contexto.jpg")}>Abrir la figura completa</a>.
+          </figcaption>
+        </figure>
+
+        <div class="chapter-data">
+          <div>
+            <div class="v">96 507 <small>km²</small></div>
+            <div class="l">AOI10 · unión publicada</div>
+            <div class="s">Piura, Catacaos y La Unión. No es el área de la ciudad.</div>
+          </div>
+          <div>
+            <div class="v">555 477 <small>km²</small></div>
+            <div class="l">total publicado</div>
+            <div class="s">Dos AOI, no una mancha simultánea.</div>
+          </div>
+          <div>
+            <div class="v">1:80 000</div>
+            <div class="l">escala de la delineación</div>
+            <div class="s">No sirve para decidir qué calle se inunda.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="eventos">
+        <div class="chapter-head">
+          <div class="chapter-year">05</div>
+          <div>
+            <div class="chapter-kicker">La cuenta de los eventos</div>
+            <h2>Qué se sabe de 1983, 1998, 2017 y 2023</h2>
+          </div>
+        </div>
+        <div class="evidence">
+          <div class="evidence-head">
+            <h3>Lectura rápida</h3>
+            <span class="source-line">No es un ranking ni un pronóstico</span>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Eventos de inundación documentados en Piura y Castilla">
+            <table>
+              <caption>Eventos documentados. La ausencia de una cifra se declara; no se completa con una estimación propia.</caption>
+              <thead>
+                <tr><th>Año</th><th>Qué documenta</th><th>Qué falta</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1983</td>
+                  <td>3 200 m³/s el 21/04 en Puente Sánchez Cerro; el río reocupa el cauce antiguo y llega al mar.</td>
+                  <td>Duración diaria del episodio.</td>
+                </tr>
+                <tr>
+                  <td>1998</td>
+                  <td>4 424 m³/s; la fuente discrepa entre el 12 y el 16 de marzo. La Niña alcanza 2 326 km².</td>
+                  <td>Serie diaria oficial y fecha única del pico.</td>
+                </tr>
+                <tr>
+                  <td>2017</td>
+                  <td>Mancha oficial EMSR199; unión de observaciones del 26 y 30 de marzo.</td>
+                  <td>Geometría urbana de la inundación pluvial y de drenaje.</td>
+                </tr>
+                <tr>
+                  <td>2023</td>
+                  <td>Desborde de La Niña; 120 m de la carretera Bayóvar–Chiclayo destruidos.</td>
+                  <td>Informe hidrológico con área o volumen.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source-line" style="margin-top:14px;">
+            El relato completo, con sus fuentes y discrepancias, está en
+            <a href={withBase("/escenarios")}>Escenarios</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter" id="lo-que-no-hay">
+        <div class="chapter-head">
+          <div class="chapter-year">06</div>
+          <div>
+            <div class="chapter-kicker">El mapa de lo que falta</div>
+            <h2>Tres objetos, tres vacíos declarados</h2>
+          </div>
+        </div>
+        <div class="chapter-prose">
+          <p>
+            La ausencia también es un dato. Esta tabla dice qué existe, qué falta y
+            quién custodia la información. No se rellena con una geometría
+            inventada ni se convierte un documento en una capa.
+          </p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Datos disponibles y faltantes para el módulo ciudad">
+          <table>
+            <caption>Estado de los tres objetos del módulo ciudad.</caption>
+            <thead>
+              <tr><th>Objeto</th><th>Qué existe</th><th>Qué falta</th><th>Quién lo custodia</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cuencas ciegas</td>
+                <td>Delimitación en los planos 1–16 de INDECI 2009; sin shapefiles públicos.</td>
+                <td>Vectores con escala, fecha, método y licencia.</td>
+                <td>INDECI, Municipalidad Provincial de Piura, ARCC.</td>
+              </tr>
+              <tr>
+                <td>Zonas de inundación urbana</td>
+                <td>Mapas PDF de 2009; ZEE 2012 a 1:100 000 con semántica ambigua; INGEMMET a 1:1 000 000, que no es una probabilidad hidrológica.</td>
+                <td>Estudio municipal o modelo hidráulico 2D con topografía local.</td>
+                <td>Municipalidad, CENEPRED, ANA.</td>
+              </tr>
+              <tr>
+                <td>Zonas y rutas de evacuación</td>
+                <td>No hay un plan vigente en el catálogo de fuentes.</td>
+                <td>Plan oficial con fecha de vigencia y autoridad responsable.</td>
+                <td>INDECI, Municipalidad, CENEPRED.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line" style="margin-top:14px;">
+          Contexto de las capas bloqueadas:
+          <a href={withBase("/fuentes#ana-zee-piura")}>ZEE Piura</a> ·
+          <a href={withBase("/fuentes#ingemmet-susceptibilidad-inundacion-vector")}>susceptibilidad INGEMMET</a> ·
+          <a href={withBase("/fuentes#sigrid-piura-peligros-inundacion")}>mapas SIGRID</a>.
+        </p>
+      </section>
+
+      <section class="chapter" id="como-seguir">
+        <div class="chapter-head">
+          <div class="chapter-year">07</div>
+          <div>
+            <div class="chapter-kicker">Cómo usar este módulo</div>
+            <h2>Para entender, no para evacuar</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              Si buscas la forma de la cuenca y la mancha de 2017, abre el
+              <a href={withBase("/mapa")}>mapa</a>. Si buscas la historia de los
+              eventos, abre <a href={withBase("/escenarios")}>Escenarios</a>. Si
+              buscas la ficha de cada dato, abre <a href={withBase("/fuentes")}>Fuentes</a>.
+            </p>
+            <p>
+              Si tu institución tiene los shapefiles de cuencas ciegas, drenaje o
+              evacuación, el atlas puede incorporarlos con escala, fecha, método y
+              licencia. El procedimiento y las compuertas están en
+              <a href="https://github.com/joseamaya/rio-piura-atlas/blob/main/docs/18-modulo-ciudad.md">docs/18</a>.
+            </p>
+            <p>
+              Para una decisión operativa —una ruta, un refugio, una alerta— no uses
+              este atlas: consulta a la autoridad competente.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status pending"><span class="mark"></span>no operativo</span>
+            <p class="margin-note">
+              <strong>En emergencia:</strong> INDECI y la Municipalidad Provincial
+              de Piura son las autoridades de protección civil. El atlas no emite
+              avisos ni recomendaciones de evacuación.
+            </p>
+            <p class="margin-note">
+              <strong>Revisión:</strong> 27/11/2026. Si cambia una fuente o aparece
+              un vector oficial, esta página se actualiza con su fecha.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="evidence" aria-labelledby="fuentes-ciudad">
+        <div class="evidence-head">
+          <h3 id="fuentes-ciudad">Fuentes de este módulo</h3>
+          <span class="source-line">Todas enlazan a su ficha</span>
+        </div>
+        <ul class="city-sources">
+          <li><a href={withBase("/fuentes#indeci-piura-castilla-2009")}>INDECI / OEA / PNUD — Mapa de peligros de Piura y Castilla (2009)</a>: las cuatro categorías, drenaje y cuencas ciegas.</li>
+          <li><a href={withBase("/fuentes#copernicus-ems-emsr199")}>Copernicus EMSR199</a>: la mancha observada en marzo de 2017.</li>
+          <li><a href={withBase("/fuentes#siar-piura")}>SIAR Piura</a> y <a href={withBase("/fuentes#siar-evaluacion-200")}>evaluación hidrológica</a>: caudales de 1983 y 1998.</li>
+          <li><a href={withBase("/fuentes#ana-zee-piura")}>ZEE Piura</a> y <a href={withBase("/fuentes#ingemmet-susceptibilidad-inundacion-vector")}>susceptibilidad INGEMMET</a>: por qué no se publican como capas.</li>
+          <li><a href={withBase("/fuentes#andina-la-nina-2023")}>Andina</a> y <a href={withBase("/fuentes#nasa-la-nina-2023")}>NASA</a>: la reactivación de La Niña en 2023.</li>
+                  </ul>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .note a {
+      color: var(--brand);
+    }
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0;
+      margin: 26px 0 8px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .city-card {
+      padding: 18px 22px 20px 0;
+    }
+    .city-card:nth-child(even) {
+      border-left: 1px solid var(--line);
+      padding-left: 22px;
+    }
+    .city-card:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+    .city-card h3 {
+      font-size: 1.12rem;
+      line-height: 1.25;
+      margin: 4px 0 8px;
+    }
+    .city-card p {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+    .city-card .source-line {
+      margin-top: 10px;
+    }
+    .city-figure {
+      margin: 26px 0 0;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+    }
+    .city-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .city-figure figcaption {
+      padding: 12px 14px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .city-figure .fig {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--brand);
+      margin-right: 8px;
+    }
+    .city-figure a,
+    .city-sources a {
+      color: var(--brand);
+    }
+    .city-sources {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    @media (max-width: 720px) {
+      .city-grid {
+        grid-template-columns: 1fr;
+      }
+      .city-card,
+      .city-card:nth-child(even) {
+        padding: 16px 0;
+        border-left: 0;
+      }
+      .city-card + .city-card {
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</Base>

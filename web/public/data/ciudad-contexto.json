@@ -1,0 +1,21 @@
+{
+  "archivo": "ciudad-contexto.jpg",
+  "bbox": [
+    -80.85,
+    -5.43,
+    -80.52,
+    -5.14
+  ],
+  "ancho": 1200,
+  "alto": 1201,
+  "crs": "EPSG:4326",
+  "escala_aproximada": "no aplica: figura de contexto, no cartografía a escala",
+  "fuentes": [
+    "copernicus-ems-emsr199",
+    "hydrorivers",
+    "osm-lugares"
+  ],
+  "metodo": "composición estática de capas publicadas: mancha EMSR199 (unión de observaciones), red HydroRIVERS y nodos de localidad OSM; sin geometría nueva",
+  "limitaciones": "La ventana no es un límite administrativo ni un área urbana oficial. La mancha es una observación satelital de 1:76 000–1:80 000 y no resuelve calles, drenaje ni inundación pluvial. No es un mapa de riesgo.",
+  "advertencia": "No usar para evacuación ni para decisiones operativas. No se dibujan cuencas ciegas ni zonas de evacuación porque no hay geometría oficial pública."
+}

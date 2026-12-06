@@ -76,6 +76,13 @@ ser más valioso que una capa `validada` de baja resolución.
 | `cortes.geojson` | `copernicus-dem-30` | `validada` | Perfiles de referencia a resolución efectiva |
 | `flood_2017.geojson` | `copernicus-ems-emsr199` | `validada` | Unión de observaciones, no mancha simultánea |
 | `obras.geojson` | `obras-esquematicas` | `validada` | Punto en el dique y recta de referencia; interpretación |
+| `ciudad-contexto.jpg` | `copernicus-ems-emsr199` + `hydrorivers` + `osm-lugares` | `validada` | Figura de contexto del módulo ciudad; no es una capa nueva ni un mapa de riesgo |
+
+El módulo `/ciudad` no agrega geometría. La figura `ciudad-contexto.jpg` compone
+capas ya publicadas para mostrar que la mancha de 2017 se detiene al sur del casco
+urbano y no resuelve calles, drenaje ni inundación pluvial. Las cuencas ciegas y
+las rutas de evacuación quedan como vacíos declarados: no hay vector oficial
+público.
 
 ## 5. Registro de incertidumbres
 

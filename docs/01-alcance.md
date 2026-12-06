@@ -21,7 +21,10 @@ dato público» explícito.
 | Ciudad | 1:1 000 – 1:5 000 | calles afectadas, cotas locales | levantamiento local y modelo hidráulico |
 
 El atlas se compromete con el **nivel cuenca** y el **nivel valle**. El nivel ciudad
-solo si aparece dato y socio institucional.
+se publica como **módulo documental** (`/ciudad`) para Piura y Castilla: explica
+las cuatro categorías de inundación y declara los vacíos, pero no dibuja cuencas
+ciegas, zonas de inundación urbana ni rutas de evacuación. Las capas urbanas solo
+entran con dato oficial, escala, licencia y socio institucional.
 
 ## Dentro del alcance
 
@@ -30,6 +33,11 @@ solo si aparece dato y socio institucional.
   esquemática; diques y bocatomas solo si hay dato público).
 - Cortes transversales calculados del DEM, con la fuente declarada.
 - Escenarios **históricos** de inundación documentados.
+- Módulo documental de ciudad para Piura y Castilla: cuatro categorías de
+  inundación, cuencas ciegas y evacuación como vacíos declarados, sin geometría
+  urbana nueva.
+- Registro documental de eventos recientes, con fuentes oficiales, fecha de
+  revisión y sin geometría nueva.
 - Fichas de fuente navegables desde cada capa.
 - Versión accesible (texto alternativo, navegación por teclado, contraste).
 
@@ -39,6 +47,8 @@ solo si aparece dato y socio institucional.
 - Modelamiento hidráulico propio (HEC-RAS / IBER).
 - Datos en tiempo real.
 - Recomendaciones de evacuación o de ingeniería.
+- Cartografía urbana de cuencas ciegas, zonas de inundación o rutas de evacuación
+  sin fuente oficial.
 
 ## Criterios de éxito de la fase 1
 

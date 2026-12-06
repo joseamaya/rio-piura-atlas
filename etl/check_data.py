@@ -66,6 +66,7 @@ DISPONIBILIDADES = {
     "descartada",
 }
 PUBLICACIONES = {"autorizada", "bloqueada", "pendiente", "no_aplica"}
+AMBITOS = {"cuenca", "ciudad", "regional", "nacional"}
 TIPOS_EVIDENCIA = {
     "oficial",
     "academica",
@@ -285,6 +286,14 @@ def check_sources():
                     f"{fid}: no puede estar autorizada para publicación con "
                     f"disponibilidad '{disponibilidad}'"
                 )
+        ambito = fuente.get("ambito")
+        if ambito is not None:
+            if not isinstance(ambito, list) or not ambito:
+                error(f"{fid}: ambito debe ser una lista no vacía")
+            else:
+                for valor in ambito:
+                    if not isinstance(valor, str) or valor not in AMBITOS:
+                        error(f"{fid}: ambito inválido '{valor}'")
         tipo_evidencia = fuente.get("tipo_evidencia")
         if tipo_evidencia is not None:
             if not isinstance(tipo_evidencia, list) or not tipo_evidencia:
@@ -1359,7 +1368,13 @@ def check_model():
 def check_sync():
     # Estas imágenes se generan solo para la web; relieve_info.json es metadata
     # interna del ETL y no se publica.
-    web_only = {"flood_2017.jpg", "relieve.jpg", "relieve_info.json"}
+    web_only = {
+        "flood_2017.jpg",
+        "relieve.jpg",
+        "relieve_info.json",
+        "ciudad-contexto.jpg",
+        "ciudad-contexto.json",
+    }
     for path in sorted(WEB_DATA.glob("*")):
         if path.name in web_only:
             continue
@@ -1368,6 +1383,34 @@ def check_sync():
             aviso(f"{path.name}: no existe la copia en data/processed")
         elif twin.read_bytes() != path.read_bytes():
             error(f"{path.name}: data/processed y web/public/data difieren")
+
+
+def check_ciudad():
+    """Valida la figura de contexto del módulo ciudad y su contrato mínimo."""
+    img = WEB_DATA / "ciudad-contexto.jpg"
+    if not img.exists() or img.stat().st_size == 0:
+        error("falta web/public/data/ciudad-contexto.jpg o está vacío")
+        return
+    meta = cargar_json(WEB_DATA / "ciudad-contexto.json")
+    if meta is None:
+        return
+    bbox = meta.get("bbox")
+    if not (
+        isinstance(bbox, list)
+        and len(bbox) == 4
+        and all(isinstance(v, (int, float)) for v in bbox)
+    ):
+        error("ciudad-contexto.json: bbox debe tener cuatro números")
+    fuentes = meta.get("fuentes")
+    if not isinstance(fuentes, list) or not fuentes:
+        error("ciudad-contexto.json: fuentes debe ser una lista no vacía")
+    limitaciones = str(meta.get("limitaciones") or "")
+    advertencia = str(meta.get("advertencia") or "")
+    if "No es un mapa de riesgo" not in limitaciones:
+        error("ciudad-contexto.json: falta el límite 'No es un mapa de riesgo'")
+    if "No usar para evacuación" not in advertencia:
+        error("ciudad-contexto.json: falta la advertencia de no uso para evacuación")
+    print(f"  ciudad_contexto: {img.stat().st_size / 1e3:.0f} kB · bbox {bbox}")
 
 
 def check_presupuesto():
@@ -1395,6 +1438,7 @@ def main() -> int:
     check_cortes()
     check_grid()
     check_model()
+    check_ciudad()
     check_sync()
     check_presupuesto()
 

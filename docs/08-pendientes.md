@@ -61,6 +61,16 @@ tiene fuente, no se dibuja**.
   documental; no hay shapefiles y no se digitalizan.
 - Escenarios históricos documentados; la mancha de 2017 usa un vector oficial y
   1983/1998 siguen como texto. Sin manchas inventadas.
+- **Fase 3 (2026-11-27):** módulo documental `/ciudad` para Piura y Castilla. Publica
+  las cuatro categorías de inundación de INDECI 2009, explica qué es una cuenca
+  ciega y declara los tres vacíos (cuencas ciegas, zonas de inundación urbana y
+  evacuación). No agrega geometría urbana: la figura de contexto se compone de
+  capas ya publicadas. Ver `docs/18-modulo-ciudad.md`.
+- **Evento 2026-11 (2026-11-27):** registro documental `/evento/2026-11` de las
+  lluvias extremas del 26 y 27 de noviembre. Incorpora ocho fuentes oficiales y de
+  prensa (SENAMHI, ENFEN, INDECI/COEN, Municipalidad y CENEPRED), distingue lluvia,
+  drenaje, quebradas y desborde fluvial, y declara que no hay mapa urbano oficial ni
+  cifra consolidada del pico. No agrega geometría. Ver `docs/19-evento-2026-11.md`.
 - ETL reproducible para capas y cortes.
 - Scripts de descarga para ANA, HydroRIVERS, cuerpos de agua OSM y Copernicus
   EMSR199.
@@ -118,6 +128,13 @@ tiene fuente, no se dibuja**.
 | Leyenda completa de susceptibilidad (4 clases) | INGEMMET | publicar o no la susceptibilidad |
 | Coordenadas de la inspección 2026 | PECHP / ANA | georreferenciar el registro documental |
 | Series diarias 2017 y 2023 | SENAMHI | comparar con PISCO y notas de prensa |
+| Vectores de cuencas ciegas | INDECI / Municipalidad de Piura / ARCC | capa urbana del módulo ciudad |
+| Zonas de inundación urbana vectoriales | Municipalidad / CENEPRED / ANA | escenario a escala calle |
+| Plan de evacuación vigente | INDECI / Municipalidad | refugios y rutas; no se publican sin plan |
+| Reporte consolidado del pico del 26/11/2026 | INDECI / COEN | cifras oficiales del evento |
+| Capa de calles inundadas del evento | Municipalidad / INDECI | mapa urbano del evento |
+| Coordenadas y ocupación de albergues | Municipalidad / INDECI | punto de albergue y estado |
+| Shapefiles de las siete cuencas ciegas | Municipalidad / CENEPRED | capa urbana con escala y método |
 
 Mientras no lleguen, esas capas se muestran como «sin dato público» y no se dibujan.
 
@@ -282,3 +299,27 @@ Mientras no lleguen, esas capas se muestran como «sin dato público» y no se d
   1983/1998 e informe 2023 siguen declarados.
 - `check_data.py`, las pruebas Python y `npm run verify` pasan.
 - No se agregaron capas al mapa ni se cambió la dirección visual.
+
+## Criterios de cierre del módulo ciudad (2026-11-27)
+
+- `/ciudad` publica las cuatro categorías separadas y una fuente por afirmación.
+- La página declara que no es un mapa de riesgo ni una guía de evacuación.
+- No se agregó geometría urbana nueva; la figura de contexto se compone de capas
+  ya publicadas.
+- La figura es reproducible desde `etl/build_ciudad.py`.
+- Cuencas ciegas, zonas de inundación urbana y evacuación quedan como vacíos
+  declarados, con su custodio.
+- `check_data.py`, las pruebas Python y `npm run verify` pasan.
+- Hay captura real de `/ciudad` en escritorio y móvil.
+
+## Criterios de cierre del evento 2026-11
+
+- `/evento/2026-11` declara que no es una alerta ni una guía de evacuación.
+- Cada cifra tiene fuente y fecha; las preliminares se marcan como tales.
+- Se distingue lluvia local, drenaje, quebradas y desborde fluvial.
+- No se agregó geometría nueva ni se copió un caudal en tiempo real.
+- Se enlazan SENAMHI, ENFEN, INDECI/COEN y la Municipalidad.
+- El reporte consolidado del pico y la capa de calles inundadas quedan declarados
+  como pendientes.
+- `check_data.py`, las pruebas Python y `npm run verify` pasan.
+- Hay captura real de la página en escritorio y móvil.

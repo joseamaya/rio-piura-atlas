@@ -4,6 +4,8 @@ import { horizontalOverflow, viewports } from "./helpers";
 const pages = [
   { route: "/", name: "inicio" },
   { route: "/mapa/", name: "mapa" },
+  { route: "/ciudad/", name: "ciudad" },
+  { route: "/evento/2026-11/", name: "evento" },
   { route: "/escenarios/", name: "escenarios" },
   { route: "/fuentes/", name: "fuentes" },
   { route: "/maqueta/", name: "maqueta" },

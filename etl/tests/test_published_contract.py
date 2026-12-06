@@ -27,6 +27,13 @@ class TestDatosPublicados(unittest.TestCase):
         cls.cortes = load("cortes.geojson")["features"]
         cls.perfiles = load("cortes_perfiles.json")
 
+    def test_ciudad_contexto_es_figura_no_mapa_de_riesgo(self):
+        meta = load("ciudad-contexto.json")
+        self.assertEqual(len(meta["bbox"]), 4)
+        self.assertIn("copernicus-ems-emsr199", meta["fuentes"])
+        self.assertIn("No es un mapa de riesgo", meta["limitaciones"])
+        self.assertIn("No usar para evacuación", meta["advertencia"])
+
     def test_cuenca_y_subcuencas_validas(self):
         self.assertTrue(self.cuenca.is_valid)
         self.assertTrue(all(geom.is_valid for geom in self.subs))

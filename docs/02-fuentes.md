@@ -49,6 +49,19 @@ ficha completa está en el catálogo y en [`11-auditoria-fuentes-ampliacion.md`]
 | ANA — Tratamiento del cauce del río Piura (2014) | tramos críticos, erosión, sedimentación, propuestas | ✅ documental; CC BY-NC-ND |
 | ANA / ARCC — Plan de Control de Inundaciones Río Piura (2018) | obras y diagnóstico | ❗ |
 
+### Evento de noviembre de 2026
+
+| Fuente | Uso | Estado |
+|---|---|---|
+| SENAMHI — Aviso Meteorológico N.° 486-2026 | alerta roja y vigencia del 27 al 29/11/2026 | ✅ documental |
+| SENAMHI — umbrales del río Piura | caudales de referencia por estación | ✅ documental |
+| ENFEN — Comunicado N.° 20-2026 | El Niño costero de magnitud extraordinaria | ✅ documental |
+| INDECI / COEN — reportes de Piura, noviembre 2026 | eventos y daños; el reporte disponible es del 25/11 | ✅ documental |
+| Municipalidad de Piura — albergue Los Algarrobos | 26 carpas y ~130 personas; sin coordenadas | ✅ documental |
+| Municipalidad de Piura — Plan de contingencia 2023–2025 | albergues, rutas y responsabilidades | ✅ documental; plan no vigente 2026 |
+| CENEPRED — Plan GRD Piura 2023–2030 | siete cuencas ciegas del distrito; sin shapefile verificado | ✅ documental |
+| Infobae — cobertura del 27/11/2026 | récords de lluvia, quebradas y ~700 familias | ✅ prensa; cifras preliminares |
+
 ## Estudios de referencia
 
 | Fuente | Uso | Estado |

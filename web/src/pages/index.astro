@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import EventBanner from "../components/EventBanner.astro";
 import { withBase } from "../lib/url";
 import fs from "node:fs";
 import yaml from "js-yaml";
@@ -79,6 +80,10 @@ const counts = {
           </figure>
         </div>
       </section>
+    </div>
+
+    <div class="container">
+      <EventBanner />
     </div>
 
     <div class="container">

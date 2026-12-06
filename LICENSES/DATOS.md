@@ -54,6 +54,14 @@ licencia de su fuente original.
 | `cenepred-riesgo` | CENEPRED | por definir | **no** hasta confirmar |
 | `udep-estudios` | Universidad de Piura | uso académico con atribución | citar; no reutilizar figuras |
 | `banco-mundial-gfdrr` | Banco Mundial / GFDRR | por definir | **no** hasta confirmar |
+| `senamhi-aviso-486-2026` | SENAMHI — Aviso Meteorológico N.° 486-2026 | documento público; citar | citar; no copiar el aviso como propio |
+| `senamhi-umbrales-piura-2026` | SENAMHI — umbrales hidrológicos del río Piura | documento público; citar | citar; no copiar como capa |
+| `enfen-comunicado-20-2026` | ENFEN — Comunicado Oficial N.° 20-2026 | documento público; citar | citar |
+| `indeci-coen-piura-2026-11` | INDECI / COEN — reportes por lluvias en Piura, noviembre 2026 | documento público; citar; no reutilizar imágenes | citar; no reutilizar imágenes |
+| `munipiura-albergue-2026-11` | Municipalidad de Piura — albergue Los Algarrobos | documento público; citar; fotografía municipal | citar; no reutilizar la fotografía |
+| `munipiura-plan-contingencia-2023-2025` | Municipalidad de Piura — Plan de contingencia 2023–2025 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
+| `cenepred-plan-grd-piura-2023-2030` | CENEPRED — Plan GRD Piura 2023–2030 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
+| `infobae-piura-2026-11-27` | Infobae — cobertura del 27/11/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 
 ## Regla
 

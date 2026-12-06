@@ -30,7 +30,16 @@ const MIME = {
   ".glb": "model/gltf-binary",
 };
 
-const routes = ["/", "/mapa/", "/maqueta/", "/escenarios/", "/fuentes/", "/404.html"];
+const routes = [
+  "/",
+  "/mapa/",
+  "/ciudad/",
+  "/evento/2026-11/",
+  "/maqueta/",
+  "/escenarios/",
+  "/fuentes/",
+  "/404.html",
+];
 const pages = routes.map((route) => ({
   route: `${base}${route}`,
   label: route,

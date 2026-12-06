@@ -27,6 +27,7 @@ meta:
 fuentes:
   - id: ana-subcuencas
     titulo: Unidades Hidrográficas del Perú (Pfafstetter)
+    ambito: [cuenca]
     institucion: Autoridad Nacional del Agua
     url: https://geoservidorperu.minam.gob.pe/arcgis/rest/services/ZEE_VISOR/09_CARACTERIZACI%C3%93N_DEL_TERRITORIO_PIURA/MapServer/18
     fecha: "2008-01-05"
@@ -84,6 +85,7 @@ fuentes:
 
   - id: copernicus-dem-30
     titulo: Copernicus DEM GLO-30 (tiles Terrarium)
+    ambito: [cuenca]
     institucion: ESA / Airbus (AWS Open Data)
     url: https://registry.opendata.aws/copernicus-dem/
     fecha: "2021-01-01"
@@ -111,6 +113,7 @@ fuentes:
 
   - id: hydrorivers
     titulo: HydroRIVERS v1.0 (archivos v10)
+    ambito: [cuenca, ciudad]
     institucion: HydroSHEDS / WWF
     url: https://www.hydrosheds.org/products/hydrorivers
     fecha: "2020-01-01"
@@ -181,6 +184,7 @@ fuentes:
 
   - id: osm-lugares
     titulo: Coordenadas de ciudades del valle
+    ambito: [cuenca, ciudad]
     institucion: OpenStreetMap contributors
     url: https://www.openstreetmap.org/
     fecha: null
@@ -404,6 +408,7 @@ fuentes:
 
   - id: copernicus-ems-emsr199
     titulo: Delineación de la inundación de marzo de 2017 (EMSR199, AOI10 y AOI11)
+    ambito: [cuenca, ciudad]
     institucion: Copernicus Emergency Management Service / Comisión Europea
     url: https://mapping.emergency.copernicus.eu/activations/EMSR199/
     fecha: "2017-03-30"
@@ -518,6 +523,7 @@ fuentes:
 
   - id: siar-piura
     titulo: SIAR Piura — hidrología de la cuenca (Apéndice D)
+    ambito: [cuenca, ciudad]
     institucion: Proyecto PNUD / CTAR Piura (repositorio SIAR Piura)
     url: https://siar.regionpiura.gob.pe/documentos/normativa/204.pdf
     fecha: "2000-05"
@@ -542,6 +548,7 @@ fuentes:
 
   - id: siar-evaluacion-200
     titulo: SIAR Piura — evaluación hidrológica y erosión-sedimentación
+    ambito: [cuenca, ciudad]
     institucion: SIAR Piura / Gobierno Regional Piura
     url: https://siar.regionpiura.gob.pe/documentos/normativa/200.pdf
     fecha: null
@@ -775,6 +782,7 @@ fuentes:
 
   - id: indeci-piura-castilla-2009
     titulo: Estudio Mapa de peligros de la ciudad de Piura (con la ciudad de Castilla)
+    ambito: [ciudad]
     institucion: INDECI / OEA / PNUD / Municipalidades de Piura y Castilla
     url: https://sigrid.cenepred.gob.pe/sigridv3/documento/2594
     fecha: "2009-06-01"
@@ -1154,6 +1162,7 @@ fuentes:
 
   - id: zee-piura-memoria-2012
     titulo: "Gobierno Regional de Piura — Memoria Final de la ZEE Piura (2012)"
+    ambito: [regional]
     institucion: Gobierno Regional de Piura — Gerencia Regional de Recursos Naturales y Gestión del Medio Ambiente
     url: https://sinia.minam.gob.pe/metadatos/295867
     fecha: "2012-11"
@@ -1229,6 +1238,7 @@ fuentes:
 
   - id: ingemmet-susceptibilidad-inundacion-vector
     titulo: INGEMMET — Susceptibilidad a inundación fluvial (servicio vectorial)
+    ambito: [nacional]
     institucion: Instituto Geológico, Minero y Metalúrgico (INGEMMET)
     url: https://geocatmin.ingemmet.gob.pe/arcgis/rest/services/SERV_SUSCEPTIBILIDAD_INUNDACION_FLUVIAL_MIL1/MapServer
     fecha: "2018-12"
@@ -1268,6 +1278,7 @@ fuentes:
 
   - id: ana-zee-piura
     titulo: "Gobierno Regional de Piura / MINAM — ZEE Piura: geología, geomorfología y peligro de inundación"
+    ambito: [regional]
     institucion: Gobierno Regional de Piura — Gerencia Regional de Recursos Naturales y Gestión del Medio Ambiente / MINAM — Geoservidor
     url: https://geoservidorperu.minam.gob.pe/arcgis/rest/services/ZEE_VISOR/09_POTENCIALIDADES_Y_LIMITACIONES_PIURA/MapServer
     fecha: "2012-11"
@@ -1374,6 +1385,7 @@ fuentes:
 
   - id: sigrid-piura-peligros-inundacion
     titulo: SIGRID — Mapas de peligros por inundación de la ciudad de Piura
+    ambito: [ciudad]
     institucion: CENEPRED / SIGRID (documentos)
     url: https://sigrid.cenepred.gob.pe/sigridv3/documento/676
     fecha: null
@@ -1429,3 +1441,255 @@ fuentes:
     notas: >
       Las notas de 2024 y 2026 documentan estudios de batimetría en Poechos.
       No sustituyen la topobatimetría del río Piura, que sigue pendiente.
+
+  # Evento de lluvias extremas de noviembre de 2026. Se registran fuentes
+  # oficiales y de prensa para el registro documental; no habilitan capas nuevas.
+  - id: senamhi-aviso-486-2026
+    titulo: "SENAMHI — Aviso Meteorológico N.° 486-2026"
+    ambito: [cuenca, ciudad]
+    institucion: Servicio Nacional de Meteorología e Hidrología del Perú
+    url: https://www.senamhi.gob.pe/?p=avisos-meteorologicos
+    fecha: "2026-11-25"
+    escala: "departamental / provincial"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del aviso vigente y de su ficha de emisión, inicio y fin
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-11-27/29"
+    formato: "web"
+    descarga: null
+    documento: "Aviso Meteorológico N.° 486-2026"
+    pagina: "aviso vigente"
+    consultado: "2026-11-27"
+    limitaciones: >
+      El aviso describe precipitaciones esperadas y niveles de peligro; no es
+      un mapa de inundación ni un pronóstico local por calle. La vigencia y el
+      nivel pueden cambiar. El aviso 486 declara alerta roja del 27 al 29 de
+      noviembre de 2026.
+    capas: []
+    notas: >
+      La página de avisos registra el aviso 486 como vigente, emitido el
+      25/11/2026, con inicio el 27/11/2026 y fin el 29/11/2026, nivel rojo.
+
+  - id: senamhi-umbrales-piura-2026
+    titulo: SENAMHI — umbrales hidrológicos de inundación del río Piura
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI — Dirección Zonal 1
+    url: https://www.gob.pe/institucion/senamhi/noticias/1467344-senamhi-da-a-conocer-umbrales-de-inundacion-en-la-cuenca-del-rio-piura
+    fecha: "2026-11-02"
+    escala: "punto de control / estación"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la nota institucional y de los umbrales por estación
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-11"
+    formato: "nota web"
+    descarga: null
+    documento: SENAMHI da a conocer umbrales de inundación en la cuenca del río Piura
+    pagina: "nota completa"
+    consultado: "2026-11-27"
+    limitaciones: >
+      Los umbrales son por estación y no una predicción. La nota no publica un
+      caudal actual. En Sánchez Cerro: 900 m³/s amarilla, 1 300 naranja y
+      1 900 roja; en Tambogrande, 500/700/1 200; en Puente Ñácara,
+      500/800/1 100; en Puente Salitral, 370/420/560.
+    capas: []
+    notas: >
+      Umbrales validados en la Mesa Técnica del 25/08/2026, Acta Técnica
+      N.° 03-2026-COER-PIURA. Sirven para leer el río, no para sustituir el
+      monitoreo oficial.
+
+  - id: enfen-comunicado-20-2026
+    titulo: "ENFEN — Comunicado Oficial N.° 20-2026"
+    ambito: [cuenca]
+    institucion: Comisión Multisectorial ENFEN
+    url: https://enfen.imarpe.gob.pe/2026/11/13/comunicado-oficial-enfen-n20-2026
+    fecha: "2026-11-13"
+    escala: "nacional / cuenca"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del comunicado oficial
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial, cientifica]
+    periodo: "2026-11-13"
+    formato: "web/PDF"
+    descarga: null
+    documento: "Comunicado Oficial ENFEN N.° 20-2026"
+    pagina: "comunicado"
+    consultado: "2026-11-27"
+    limitaciones: >
+      Es un comunicado de alcance nacional; no es un pronóstico local ni una
+      alerta por distrito. El ENFEN mantiene el estado de «Alerta de El Niño
+      Costero» y describe una magnitud extraordinaria hasta febrero de 2027.
+      El próximo comunicado se emite el 30/11/2026.
+    capas: []
+    notas: >
+      El comunicado no usa el término «meganiño». El atlas usa el término
+      oficial: El Niño costero de magnitud extraordinaria.
+
+  - id: indeci-coen-piura-2026-11
+    titulo: COEN INDECI — reportes por lluvias intensas en Piura (noviembre 2026)
+    ambito: [ciudad, regional]
+    institucion: Instituto Nacional de Defensa Civil — COEN
+    url: https://portal.indeci.gob.pe/emergencias/
+    fecha: "2026-11-25"
+    escala: "distrito / centro poblado"
+    licencia: documento público; citar; no reutilizar imágenes sin permiso
+    estado: disponible
+    metodo: consulta de reportes preliminares y complementarios del COEN
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-10/11"
+    formato: "PDF/web"
+    descarga: https://portal.indeci.gob.pe/wp-content/uploads/2026/11/REPORTE-COMPLEMENTARIO-N.%C2%BA-16423-25NOV2026-LLUVIAS-INTENSAS-EN-EL-DEPARTAMENTO-DE-PIURA-18.pdf
+    documento: "Reporte Complementario N.º 16423 - 25/11/2026 / COEN - INDECI / 04:00 horas"
+    pagina: "1–32"
+    consultado: "2026-11-27"
+    limitaciones: >
+      El reporte complementario localizado al 27/11 es del 25/11 y no cubre el
+      pico del 26/11. Las cifras son preliminares y pueden actualizarse. No es
+      un mapa de inundación ni una evaluación de daños consolidada.
+    capas: []
+    notas: >
+      El reporte documenta eventos de octubre y noviembre en Ayabaca,
+      Morropón, Piura, Castilla, Veintiséis de Octubre, Catacaos y otros
+      distritos. Se usa como registro oficial, no como cifra final.
+
+  - id: munipiura-albergue-2026-11
+    titulo: Municipalidad de Piura e INDECI habilitarán albergue temporal en Los Algarrobos
+    ambito: [ciudad]
+    institucion: Municipalidad Provincial de Piura / INDECI
+    url: https://www.gob.pe/institucion/munipiura/noticias/1481911-municipalidad-de-piura-e-indeci-habilitaran-albergue-temporal-en-los-algarrobos-ante-emergencias-por-lluvias
+    fecha: "2026-11-27"
+    escala: "punto / equipamiento"
+    licencia: documento público; citar; fotografía municipal
+    estado: disponible
+    metodo: consulta de la nota institucional
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [oficial, prensa_documentacion_secundaria]
+    periodo: "2026-11-27"
+    formato: "nota web; sin coordenadas"
+    descarga: null
+    documento: "Nota de prensa municipal del 27/11/2026"
+    pagina: "nota completa"
+    consultado: "2026-11-27"
+    limitaciones: >
+      No publica coordenadas del coliseo ni un censo de ocupación. Las 26
+      carpas y la capacidad de ~130 personas son una capacidad estimada, no
+      personas albergadas. El albergue se habilita en previsión de nuevas
+      emergencias.
+    capas: []
+    notas: >
+      Coliseo municipal Reverendo Padre Alberto Álvarez Good, sector Los
+      Algarrobos. Carpas instaladas por el Ejército en coordinación con INDECI.
+
+  - id: munipiura-plan-contingencia-2023-2025
+    titulo: Plan de contingencia ante lluvias intensas de la provincia de Piura 2023–2025
+    ambito: [ciudad]
+    institucion: Municipalidad Provincial de Piura
+    url: https://www.gob.pe/institucion/munipiura/informes-publicaciones/8789333-plan-de-contingencia-ante-lluvias-intensas-de-la-provincia-de-piura-2023-2025
+    fecha: "2024-01-11"
+    escala: "provincia / distrito"
+    licencia: documento público; citar; no reutilizar mapas sin permiso
+    estado: disponible
+    metodo: consulta de la ficha de publicación y de los tres tomos PDF
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2023–2025"
+    formato: "PDF (3 tomos, 186 pp.)"
+    descarga: null
+    documento: "Plan de contingencia ante lluvias intensas de la provincia de Piura 2023–2025 (A.M. 007-2024-C/CPP)"
+    pagina: "tomos I–III"
+    consultado: "2026-11-27"
+    limitaciones: >
+      Aprobado en enero de 2024 para 2023–2025; no es el plan vigente 2026.
+      No se verificó si contiene shapefiles; los mapas son PDF. No se
+      digitaliza sin permiso ni se convierte en capa publicada.
+    capas: []
+    notas: >
+      Es el instrumento municipal más cercano para albergues, rutas y
+      responsabilidades. Se auditará antes de publicar cualquier geometría.
+
+  - id: cenepred-plan-grd-piura-2023-2030
+    titulo: CENEPRED — Plan de prevención y reducción del riesgo de desastres 2023–2030 (Piura)
+    ambito: [regional, ciudad]
+    institucion: CENEPRED / Gobierno Regional de Piura (SIGRID)
+    url: https://sigrid.cenepred.gob.pe/sigridv3/storage/biblioteca//17408_plan-de-prevencion-y-reduccion-del-riesgo-de-desastres-frente-a-peligros-de-origen-natural-2023-2030.pdf
+    fecha: null
+    escala: "regional / distrital"
+    licencia: documento público; citar; no reutilizar mapas sin permiso
+    estado: disponible
+    metodo: consulta del PDF en SIGRID; lectura de fichas de cuencas ciegas
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2023–2030"
+    formato: "PDF"
+    descarga: https://sigrid.cenepred.gob.pe/sigridv3/storage/biblioteca//17408_plan-de-prevencion-y-reduccion-del-riesgo-de-desastres-frente-a-peligros-de-origen-natural-2023-2030.pdf
+    documento: Plan de prevención y reducción del riesgo de desastres frente a peligros de origen natural 2023–2030
+    pagina: "fichas de cuencas ciegas y puntos críticos"
+    consultado: "2026-11-27"
+    limitaciones: >
+      El plan menciona siete cuencas ciegas del distrito de Piura; entre ellas
+      Tres Culturas, Los Rosales, El Golf y La Rinconada. No se verificó si
+      publica shapefiles. No se dibujan polígonos ni se convierten fichas de
+      inversión en obras ejecutadas.
+    capas: []
+    notas: >
+      Es una fuente clave para nombrar las cuencas ciegas y entender las
+      medidas propuestas. Cualquier capa futura exige escala, fecha, método y
+      licencia.
+
+  - id: infobae-piura-2026-11-27
+    titulo: "Infobae — Lluvias extremas en Piura y Tumbes EN VIVO (27/11/2026)"
+    ambito: [ciudad, regional]
+    institucion: Infobae Perú
+    url: https://www.infobae.com/peru/2026/11/26/piura-bajo-agua-lluvias-extremas-inundan-el-centro-de-la-ciudad-y-activan-quebradas
+    fecha: "2026-11-27"
+    escala: "ciudad / regional"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la cobertura en vivo y de las notas enlazadas
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-11-26/27"
+    formato: "web"
+    descarga: null
+    documento: "Cobertura en vivo de Infobae, 27/11/2026"
+    pagina: "cobertura"
+    consultado: "2026-11-27"
+    limitaciones: >
+      Cifras preliminares y no consolidadas; algunas provienen de SENAMHI y
+      otras de cobertura propia. No sustituye un reporte oficial. La página
+      puede cambiar y las cifras pueden actualizarse.
+    capas: []
+    notas: >
+      Se usa para los récords de lluvia (143 L/m² en Miraflores y 109 L/m² en
+      Mallares), las diez quebradas y las ~700 familias de Ignacio Merino.
+      Las cifras se marcan como preliminares.
+

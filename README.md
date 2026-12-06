@@ -8,12 +8,15 @@ funciona, dónde se desborda y qué se construyó para contenerlo.
 > **Estado:** fase 2.2 completada. El sitio mantiene las capas verificadas (cuenca,
 > subcuencas, red, agua, relieve, cortes transversales y maqueta 3D), la mancha
 > oficial de la inundación de 2017 y las obras esquemáticas de Poechos y el canal
-> Daniel Escobar. El catálogo reúne **49 fuentes** con disponibilidad y tipo de
+> Daniel Escobar. El catálogo reúne **57 fuentes** con disponibilidad y tipo de
 > evidencia. La fase 2.2 auditó las 20 series de SENAMHI y los servicios
 > vectoriales de INGEMMET y la ZEE Piura: ninguna de esas tres fuentes se publicó
 > porque su licencia o su semántica siguen bloqueadas. No se agregaron capas
 > nuevas al mapa. Faltan caudales diarios, batimetría, ejes de infraestructura,
-> vector 1983/1998 e informe 2023.
+> vector 1983/1998 e informe 2023. La fase 3 abrió un **módulo documental de
+> ciudad** (`/ciudad`) para Piura y Castilla: cuatro formas de inundación y los
+> vacíos de cuencas ciegas, zonas urbanas y evacuación, sin geometría nueva. El
+> evento de lluvias extremas del 26–27/11/2026 se registra en `/evento/2026-11`.
 
 ## Para quién
 
@@ -56,6 +59,8 @@ docs/14-historia-y-funcionamiento-cuenca-baja.md  rutas, sedimentación y vacío
 docs/15-validacion-series-senamhi.md  cobertura, calidad y límites de las series
 docs/16-auditoria-vectorial-ingemmet-ana.md  geometría, escala y límites de INGEMMET y ZEE
 docs/17-licencias-y-reutilizacion.md  evidencia y preguntas de licencia
+docs/18-modulo-ciudad.md  alcance, fuentes y límites del módulo Piura y Castilla
+docs/19-evento-2026-11.md  registro documental del evento de noviembre de 2026
 data/sources.yml      registro maestro de fuentes
 data/raw/             datos tal como llegan (inmutables)
 data/processed/       datos derivados, reproducibles
@@ -89,6 +94,10 @@ python3 etl/audit_geoservicios.py --insecure
 # capas (requiere el DEM del laboratorio de modelos)
 python3 etl/build_layers.py
 python3 etl/build_cortes.py
+
+# figura de contexto del módulo ciudad (solo PIL; no requiere el DEM)
+python3 etl/build_ciudad.py
+
 python3 etl/check_data.py
 
 # sitio
@@ -117,7 +126,7 @@ solo se descarga al abrir esa página.
   superficie fuera por subcuenca, huecos por componente y agujeros interiores**, áreas
   geodésicas, cortes, resolución efectiva, malla de elevación, GLB y presupuesto de
   datos. Las tolerancias están justificadas a escala 1:100 000.
-- `python3 -m unittest discover -s etl/tests -v` ejecuta **136 pruebas** de geometría,
+- `python3 -m unittest discover -s etl/tests -v` ejecuta **138 pruebas** de geometría,
   validación antes de reparar, topología sintética, fidelidad, esquema de fuentes,
   ETL histórico de SENAMHI, calidad y cobertura de series, geografía de estaciones,
   auditoría de servicios geoespaciales y contrato de datos publicados. Tres pruebas
@@ -135,9 +144,11 @@ solo se descarga al abrir esa página.
 |---|---|
 | `/` | qué es el atlas y qué no es |
 | `/mapa` | relieve, cuenca ANA, 8 subcuencas + Bajo Piura derivado, red hídrica, inundación 2017, referencias de obras, cortes transversales, lagunas y ciudades |
+| `/ciudad` | Piura y Castilla: cuatro formas de inundación, cuencas ciegas y evacuación como vacíos declarados; figura de contexto de 2017 |
+| `/evento/2026-11` | registro documental de las lluvias extremas del 26–27/11/2026: qué se sabe, qué falta y enlaces oficiales |
 | `/maqueta` | la cuenca, el desierto y el mar en un bloque 3D (Three.js + Draco) |
 | `/escenarios` | los eventos documentados, la mancha de 2017, los registros de la cuenca baja (2002, 2024, 2026) y lo que falta |
-| `/fuentes` | catálogo de 49 fuentes generado desde `data/sources.yml`, con disponibilidad, tipo de evidencia, licencia y enlaces |
+| `/fuentes` | catálogo de 57 fuentes generado desde `data/sources.yml`, con disponibilidad, tipo de evidencia, licencia y enlaces |
 
 ## Fase 2
 
@@ -195,7 +206,26 @@ La validación científica de la fase 2.2 está en `docs/15`–`docs/17`:
   comercial incompatible con la licencia CC BY 4.0 del atlas; la ZEE no declara
   licencia. Las tres fuentes quedan con `publicacion: bloqueada`.
 - No se agregó ninguna capa ni se publicó ningún dato nuevo. El catálogo pasó a
-  49 fuentes y las pruebas de Python a 136.
+  49 fuentes y las pruebas de Python a 136; hoy son 138 con el módulo ciudad.
+
+## Fase 3
+
+El primer entregable de la fase 3 es el **módulo documental de ciudad**
+(`/ciudad`), documentado en `docs/18`:
+
+- Piura y Castilla, las cuatro categorías de inundación de INDECI 2009 y una
+  explicación de qué es una cuenca ciega.
+- La mancha de 2017 como contexto, con su escala y sus límites.
+- Una tabla de lo que falta: cuencas ciegas, zonas de inundación urbana y
+  evacuación, con el custodio de cada dato.
+- Ninguna geometría urbana nueva. La figura se compone de la mancha de 2017, la
+  red derivada de HydroRIVERS y los nodos de localidad de OSM.
+- Las rutas y refugios de evacuación no se publican sin un plan oficial vigente.
+- El evento de lluvias extremas del 26–27/11/2026 se registra en
+  `/evento/2026-11`, con ocho fuentes oficiales y de prensa, y sin geometría
+  nueva. Ver `docs/19-evento-2026-11.md`.
+- `check_data.py` y las 138 pruebas de Python pasan; el módulo y el registro del
+  evento tienen pruebas Playwright propias y se auditan con axe en CI.
 
 ## Cómo citar
 

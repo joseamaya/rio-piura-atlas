@@ -33,6 +33,7 @@ const ogImage = image
 const nav = [
   { href: "/", label: "Inicio", key: "inicio" },
   { href: "/mapa", label: "Mapa", key: "mapa" },
+  { href: "/ciudad", label: "Ciudad", key: "ciudad" },
   { href: "/maqueta", label: "Maqueta 3D", key: "maqueta" },
   { href: "/escenarios", label: "Escenarios", key: "escenarios" },
   { href: "/fuentes", label: "Fuentes", key: "fuentes" },
@@ -102,6 +103,8 @@ const nav = [
             <div class="footer-title">Explorar</div>
             <ul>
               <li><a href={withBase("/mapa")}>Mapa de la cuenca</a></li>
+              <li><a href={withBase("/ciudad")}>Piura y Castilla</a></li>
+              <li><a href={withBase("/evento/2026-11")}>Evento 2026</a></li>
               <li><a href={withBase("/maqueta")}>Maqueta 3D</a></li>
               <li><a href={withBase("/escenarios")}>Escenarios</a></li>
               <li><a href={withBase("/fuentes")}>Fuentes</a></li>

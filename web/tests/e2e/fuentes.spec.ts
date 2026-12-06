@@ -1,12 +1,22 @@
 import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import yaml from "js-yaml";
+
+const sourcesFile = new URL("../../../data/sources.yml", import.meta.url);
+const sourcesData = yaml.load(fs.readFileSync(sourcesFile, "utf8")) as {
+  fuentes?: unknown[];
+};
+const sourceCount = sourcesData.fuentes?.length ?? 0;
 
 test.describe("catálogo de fuentes y registros documentales", () => {
   test("filtra por disponibilidad y busca una fuente", async ({ page }) => {
     await page.goto("fuentes/");
-    await expect(page.locator(".record")).toHaveCount(49);
+    await expect(page.locator(".record")).toHaveCount(sourceCount);
 
     await page.selectOption("#availabilityFilter", "documental");
-    await expect(page.locator("#filterCount")).toContainText("de 49 fuentes visibles");
+    await expect(page.locator("#filterCount")).toContainText(
+      `de ${sourceCount} fuentes visibles`,
+    );
     await expect(page.locator("#pechp-inspeccion-2026")).toBeVisible();
     await expect(page.locator("#ana-subcuencas")).toBeHidden();
 

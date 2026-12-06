@@ -53,6 +53,24 @@ Ciudadano. Conviene registrar la solicitud con número de expediente.
 >
 > Domicilio electrónico: [CORREO].
 
+## Plantilla · cuencas ciegas y evacuación (INDECI / Municipalidad)
+
+> **Asunto:** Solicitud de acceso a información pública — cartografía urbana de
+> Piura y Castilla
+>
+> Yo, [NOMBRE], con DNI [NÚMERO], solicito:
+>
+> 1. Delimitación vectorial de las cuencas ciegas y lagunas de retención de Piura
+>    y Castilla, en shapefile o GeoPackage, con escala, fecha de levantamiento,
+>    CRS y diccionario de campos.
+> 2. Zonas de inundación por desborde fluvial, lluvia local, drenaje insuficiente
+>    y escorrentía, separadas por categoría, con el mismo nivel de metadatos.
+> 3. Plan de evacuación vigente, con zonas de refugio, rutas y fecha de vigencia,
+>    en formato vectorial o PDF georreferenciable.
+> 4. Método de elaboración y licencia de reutilización de cada producto.
+>
+> Domicilio electrónico: [CORREO].
+
 ## Pedidos específicos de la auditoría v0.2.1
 
 Estos son los datos que aún no están en el catálogo. No se envían automáticamente:
@@ -87,6 +105,13 @@ firma, datos personales y registro de expediente.
 | Serie diaria 2017 y 2023 | SENAMHI | Caudales y niveles diarios de Puente Sánchez Cerro y estaciones del Bajo Piura | Comparar con PISCO y con las notas de prensa |
 | Serie diaria 1983 y 1998 | SENAMHI | Caudales y niveles diarios, con hora del máximo instantáneo | Resolver la fecha de 1998 y la duración de 1983 |
 | Cartografía vectorial 1983/1998 | ANA / INDECI | Manchas oficiales en shapefile o GeoPackage, con metadatos y método | Publicar geometrías históricas |
+| Cuencas ciegas vectoriales | INDECI / Municipalidad de Piura / ARCC | Delimitación de cuencas ciegas y lagunas de retención, en shapefile o GeoPackage, con escala, fecha, CRS y método | Capa urbana del módulo ciudad |
+| Zonas de inundación urbana | Municipalidad / CENEPRED / ANA | Zonas separadas por categoría (fluvial, pluvial, drenaje, escorrentía), con metadatos | Escenario a escala calle |
+| Plan de evacuación vigente | INDECI / Municipalidad | Zonas de refugio, rutas y fecha de vigencia, en vector o PDF georreferenciable | Refugios y rutas; no se publican sin plan |
+| Reporte consolidado del evento 26/11/2026 | INDECI / COEN | Informe consolidado con daños, damnificados, sectores y fecha de corte | Sustituir cifras preliminares de prensa |
+| Capa de calles inundadas del evento | Municipalidad / INDECI | Polígonos o ejes con escala, fecha y método | Mapa urbano del evento, si se autoriza |
+| Coordenadas y ocupación de albergues | Municipalidad / INDECI | Puntos de albergue, capacidad, ocupación y vigencia | Punto de albergue con fuente oficial |
+| Shapefiles de cuencas ciegas | Municipalidad / CENEPRED | Las siete cuencas ciegas del distrito de Piura, con metadatos | Capa urbana con escala y método |
 
 ## Seguimiento
 
@@ -109,5 +134,12 @@ firma, datos personales y registro de expediente.
 | 15 | INGEMMET | licencia WFS/WMTS, registro ISO 19115, escala y leyenda | — | — | pendiente | — |
 | 16 | Gobierno Regional de Piura / MINAM | semántica de `Nivel_Vuln`, licencia y ordenanza de la ZEE | — | — | pendiente | — |
 | 17 | INGEMMET | registro IDEP del servicio de geología | — | — | pendiente | — |
+| 18 | INDECI / Municipalidad / ARCC | cuencas ciegas vectoriales de Piura y Castilla | — | — | pendiente | — |
+| 19 | Municipalidad / CENEPRED / ANA | zonas de inundación urbana por categoría | — | — | pendiente | — |
+| 20 | INDECI / Municipalidad | plan de evacuación vigente | — | — | pendiente | — |
+| 21 | INDECI / COEN | reporte consolidado del evento 26/11/2026 | — | — | pendiente | — |
+| 22 | Municipalidad / INDECI | capa de calles inundadas del evento | — | — | pendiente | — |
+| 23 | Municipalidad / INDECI | coordenadas y ocupación de albergues | — | — | pendiente | — |
+| 24 | Municipalidad / CENEPRED | shapefiles de las siete cuencas ciegas | — | — | pendiente | — |
 
 Actualizar esta tabla al enviar y al recibir cada respuesta.

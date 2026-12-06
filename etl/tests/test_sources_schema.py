@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from etl.check_data import (
+    AMBITOS,
     DISPONIBILIDADES,
     ESTADOS,
     PUBLICACIONES,
@@ -74,6 +75,15 @@ class TestSourcesSchema(unittest.TestCase):
                 self.assertIn(
                     fuente["publicacion"], PUBLICACIONES, fuente["id"]
                 )
+
+    def test_ambito_valido(self):
+        for fuente in self.fuentes:
+            if "ambito" not in fuente:
+                continue
+            self.assertIsInstance(fuente["ambito"], list, fuente["id"])
+            self.assertTrue(fuente["ambito"], fuente["id"])
+            for valor in fuente["ambito"]:
+                self.assertIn(valor, AMBITOS, fuente["id"])
 
     def test_fuentes_bloqueadas(self):
         for fid in FUENTES_BLOQUEADAS:
