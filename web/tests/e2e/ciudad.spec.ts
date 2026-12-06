@@ -9,7 +9,7 @@ test.describe("módulo ciudad", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Cuatro formas de inundarse",
     );
-    await expect(page.locator(".note.warn")).toContainText(
+    await expect(page.locator(".note.warn").first()).toContainText(
       "no es un mapa de riesgo ni una guía de evacuación",
     );
 
@@ -30,11 +30,39 @@ test.describe("módulo ciudad", () => {
     expect(errors).toEqual([]);
   });
 
+  test("publica la lectura pluvial sin prometer un mapa de riesgo", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(String(error)));
+
+    await page.goto("ciudad/");
+
+    await expect(page.locator("#lluvia")).toContainText(
+      "Por qué Piura se inunda aunque el río no se desborde",
+    );
+    await expect(page.locator("#lluvia")).toContainText("0,4 ‰");
+    await expect(page.locator("#lluvia")).toContainText(
+      "No se pueden delimitar depresiones urbanas",
+    );
+    await expect(page.locator("#eventos tbody tr")).toHaveCount(5);
+    await expect(page.locator("#eventos")).toContainText("Pluvial + drenaje insuficiente");
+    await expect(page.locator("#eventos")).toContainText("No confirmado");
+
+    const limits = page.locator(".pluvial-figure svg");
+    await limits.scrollIntoViewIfNeeded();
+    await expect(limits).toBeVisible();
+    await expect(limits).toHaveAttribute("aria-labelledby", /lim-title/);
+
+    await expect(
+      page.getByRole("link", { name: /ANA 2014/ }).first(),
+    ).toHaveAttribute("href", /fuentes#ana-tratamiento-cauce-2014/);
+    expect(errors).toEqual([]);
+  });
+
   test("no desborda en móvil y mantiene las cuatro categorías separadas", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("ciudad/");
 
-    await expect(page.locator(".city-card")).toHaveCount(4);
+    await expect(page.locator("#cuatro-formas .city-card")).toHaveCount(4);
     await expect(page.locator("#cuencas-ciegas")).toContainText(
       "sin geometría pública",
     );

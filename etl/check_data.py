@@ -1374,6 +1374,8 @@ def check_sync():
         "relieve_info.json",
         "ciudad-contexto.jpg",
         "ciudad-contexto.json",
+        "pluvial-contexto.jpg",
+        "pluvial-contexto.json",
     }
     for path in sorted(WEB_DATA.glob("*")):
         if path.name in web_only:
@@ -1413,6 +1415,45 @@ def check_ciudad():
     print(f"  ciudad_contexto: {img.stat().st_size / 1e3:.0f} kB · bbox {bbox}")
 
 
+def check_pluvial(ids: dict[str, dict]):
+    """Valida la lámina de contexto pluvial y su contrato mínimo."""
+    img = WEB_DATA / "pluvial-contexto.jpg"
+    if not img.exists() or img.stat().st_size == 0:
+        error("falta web/public/data/pluvial-contexto.jpg o está vacío")
+        return
+    meta = cargar_json(WEB_DATA / "pluvial-contexto.json")
+    if meta is None:
+        return
+    bbox = meta.get("bbox")
+    if not (
+        isinstance(bbox, list)
+        and len(bbox) == 4
+        and all(isinstance(v, (int, float)) for v in bbox)
+    ):
+        error("pluvial-contexto.json: bbox debe tener cuatro números")
+    fuentes = meta.get("fuentes")
+    if not isinstance(fuentes, list) or not fuentes:
+        error("pluvial-contexto.json: fuentes debe ser una lista no vacía")
+    else:
+        for fid in fuentes:
+            if fid not in ids:
+                error(f"pluvial-contexto.json: fuente desconocida '{fid}'")
+            elif ids[fid].get("publicacion") == "bloqueada":
+                error(f"pluvial-contexto.json: usa la fuente bloqueada '{fid}'")
+    limitaciones = str(meta.get("limitaciones") or "")
+    advertencia = str(meta.get("advertencia") or "")
+    if "No es un mapa de riesgo" not in limitaciones:
+        error("pluvial-contexto.json: falta el límite 'No es un mapa de riesgo'")
+    if "No usar para evacuación" not in advertencia:
+        error("pluvial-contexto.json: falta la advertencia de no uso para evacuación")
+    if "drenaje" not in limitaciones.lower():
+        error("pluvial-contexto.json: el límite debe declarar el drenaje incompleto")
+    print(
+        f"  pluvial_contexto: {img.stat().st_size / 1e3:.0f} kB · "
+        f"fuentes {len(fuentes)} · bbox {bbox}"
+    )
+
+
 def check_presupuesto():
     pesos = [p.stat().st_size for p in WEB_DATA.glob("*") if p.name not in {"dem_grid.bin"}]
     total = sum(pesos)
@@ -1439,6 +1480,7 @@ def main() -> int:
     check_grid()
     check_model()
     check_ciudad()
+    check_pluvial(ids)
     check_sync()
     check_presupuesto()
 

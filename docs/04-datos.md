@@ -58,6 +58,12 @@ de origen quedan en `reparaciones`. Las obras esquemáticas (Poechos y canal Dan
 Escobar) se generan en `build_layers.py` desde `water.json` y el eje manual del canal;
 no se descargan de ANA/PECHP.
 
+La línea pluvial usa `download_osm_drainage.py` para guardar una consulta Overpass
+en `data/raw/osm_drenaje/` (ignorada por Git) y `build_pluvial.py` para componer
+`web/public/data/pluvial-contexto.jpg` y su JSON. La lámina usa relieve, mancha de
+2017, drenaje OSM y nodos de localidad; no crea geometría nueva. El drenaje OSM se
+declara incompleto y no se publica como capa oficial.
+
 ## Formatos
 
 | Tipo | Formato | Motivo |

@@ -71,6 +71,10 @@ tiene fuente, no se dibuja**.
   prensa (SENAMHI, ENFEN, INDECI/COEN, Municipalidad y CENEPRED), distingue lluvia,
   drenaje, quebradas y desborde fluvial, y declara que no hay mapa urbano oficial ni
   cifra consolidada del pico. No agrega geometría. Ver `docs/19-evento-2026-11.md`.
+- **Línea pluvial (2026-12-06):** capítulo `#lluvia` en `/ciudad`, tabla de eventos
+  con lluvia, caudal, desborde y causa, figura de límites (pendiente 0,4 ‰ vs.
+  error del DEM < 4 m) y lámina de contexto con drenaje colaborativo OSM. Se añaden
+  diez fuentes. No agrega geometría urbana ni capa interactiva. Ver `docs/20`.
 - ETL reproducible para capas y cortes.
 - Scripts de descarga para ANA, HydroRIVERS, cuerpos de agua OSM y Copernicus
   EMSR199.
@@ -135,6 +139,8 @@ tiene fuente, no se dibuja**.
 | Capa de calles inundadas del evento | Municipalidad / INDECI | mapa urbano del evento |
 | Coordenadas y ocupación de albergues | Municipalidad / INDECI | punto de albergue y estado |
 | Shapefiles de las siete cuencas ciegas | Municipalidad / CENEPRED | capa urbana con escala y método |
+| DTM o LiDAR local 1–5 m | Municipalidad / ANIN / ARCC / MVCS | depresiones y rutas de escorrentía con topografía real |
+| Red de drenaje oficial (drenes, colectores, bombeo) | Municipalidad / ANIN / ARCC | capa de drenaje con escala y fecha |
 
 Mientras no lleguen, esas capas se muestran como «sin dato público» y no se dibujan.
 

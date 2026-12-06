@@ -144,9 +144,37 @@ Si falta una, la capa queda como documento o como `pendiente`, no como geometrí
 - La figura de contexto es reproducible desde `etl/build_ciudad.py`.
 - `check_data.py`, las pruebas Python y `npm run verify` pasan.
 - La página tiene captura real en escritorio y móvil.
-- `docs/01`, `docs/08`, `docs/12` y `README.md` reflejan el módulo.
+- La línea pluvial publica tabla de eventos, figura de límites y lámina; no agrega
+  geometría urbana ni capa interactiva.
+- `docs/01`, `docs/08`, `docs/12`, `docs/20` y `README.md` reflejan el módulo y la
+  línea pluvial.
 
-## 11. Registro
+## 11. Línea pluvial (2026-12-06)
+
+Se abre la línea de inundaciones pluviales dentro del módulo, documentada en
+`docs/20`. Publica:
+
+- un capítulo `#lluvia` con la pregunta «por qué Piura se inunda aunque el río no
+  se desborde»;
+- una tabla de eventos que separa lluvia, caudal, desborde y causa;
+- una figura de límites que compara la pendiente urbana (0,4 ‰) con el error del
+  DEM (< 4 m);
+- una lámina de contexto con relieve, drenaje colaborativo de OpenStreetMap,
+  mancha de 2017 y ciudades.
+
+No agrega geometría urbana nueva ni una capa interactiva. No dibuja cuencas
+ciegas, depresiones, rutas de escorrentía ni zonas de riesgo. La razón está en
+`docs/20`: el DEM es un DSM de 30 m, la malla de trabajo es ~143 m, la malla
+interactiva ~467 m y el error vertical supera la pendiente urbana. Sin un DTM o
+LiDAR local, un mapa de depresiones sería un artefacto.
+
+Las compuertas de la sección 9 siguen vigentes. Las fuentes nuevas
+(`imerg-final-v07`, `ghsl-built-s`, `osm-drenaje`, `arcc-plan-drenaje-2022`,
+`anin-drenaje-2026`, `cenepred-evar-piura-2017`, `cenepred-evar-castilla-2017`,
+`munipiura-plan-operaciones-2024-2026`, `udep-drenaje-pluvial-2025`,
+`senamhi-idf-peru`) están en `data/sources.yml` y en `LICENSES/DATOS.md`.
+
+## 12. Registro
 
 - 2026-11-27: se abre el módulo documental de Piura y Castilla. Se publica
   `/ciudad`, se genera la figura de contexto y se declaran los tres vacíos:
@@ -154,3 +182,6 @@ Si falta una, la capa queda como documento o como `pendiente`, no como geometrí
 - 2026-11-27: el evento de lluvias extremas del 26–27/11 se documenta en
   `/evento/2026-11` y `docs/19-evento-2026-11.md`. El módulo ciudad aporta el
   marco de cuatro categorías; el evento no agrega geometría ni rutas.
+- 2026-12-06: se abre la línea pluvial (`docs/20`). Se publican el capítulo
+  `#lluvia`, la tabla de eventos, la figura de límites y la lámina de contexto;
+  se añaden diez fuentes. No se agrega geometría urbana nueva.

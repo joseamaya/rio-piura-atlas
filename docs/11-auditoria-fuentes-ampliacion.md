@@ -621,3 +621,27 @@ API pública de series históricas por estación de SENAMHI.
 - Cartografía vectorial de las inundaciones de 1983 y 1998 para toda la cuenca.
 - Informe hidrológico de La Niña 2023 con área y volumen.
 - Metadatos, fecha, escala y licencia de las capas INGEMMET y ZEE Piura.
+
+## 16. Línea pluvial (2026-12-06)
+
+Se añadieron diez fuentes para la lectura documental y la lámina de contexto. No
+habilitan una capa urbana nueva.
+
+| Fuente | Estado | Decisión |
+|---|---|---|
+| `imerg-final-v07` | Descargable; publicación pendiente | Contexto de lluvia 2017/2023; 0,1°, no medición local |
+| `ghsl-built-s` | Descargable; publicación pendiente | Superficie construida 100 m; no es impermeabilidad |
+| `osm-drenaje` | Descargable; ODbL | Solo auditoría y lámina; incompleto, no red oficial |
+| `arcc-plan-drenaje-2022` | Documental | 21 sistemas, 50 intervenciones; sin shapefiles |
+| `anin-drenaje-2026` | Documental | 52 sistemas, 7 621 ha; nota de prensa |
+| `cenepred-evar-piura-2017` | Documental | Peligro pluvial/fluvial; AHP, no modelo |
+| `cenepred-evar-castilla-2017` | Documental | Peligro pluvial/fluvial; AHP, no modelo |
+| `munipiura-plan-operaciones-2024-2026` | Documental | Cuencas ciegas en figuras PDF |
+| `udep-drenaje-pluvial-2025` | Documental; CC BY-ND | IDF y drenaje del cercado; citar, no derivar |
+| `senamhi-idf-peru` | Documental | Intensidades derivadas; no serie observada |
+
+La conclusión de la auditoría es la misma que la de `docs/20`: hay evidencia
+suficiente para explicar la inundación pluvial y comparar eventos, pero no para
+dibujar depresiones, rutas de escorrentía o un mapa de riesgo con el DEM actual.
+El drenaje oficial, las cuencas ciegas y un DTM/LiDAR local siguen pendientes de
+solicitud.

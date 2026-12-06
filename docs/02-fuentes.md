@@ -62,6 +62,21 @@ ficha completa está en el catálogo y en [`11-auditoria-fuentes-ampliacion.md`]
 | CENEPRED — Plan GRD Piura 2023–2030 | siete cuencas ciegas del distrito; sin shapefile verificado | ✅ documental |
 | Infobae — cobertura del 27/11/2026 | récords de lluvia, quebradas y ~700 familias | ✅ prensa; cifras preliminares |
 
+## Fase 3 — línea pluvial (2026-12-06)
+
+| Fuente | Uso | Estado | Licencia |
+|---|---|---|---|
+| NASA / JAXA — GPM IMERG Final V07 | lluvia de 30 min a 0,1°; contexto de 2017/2023 | ⚠️ descargable; publicación pendiente | abierta con atribución; confirmar EOSDIS |
+| JRC — GHSL GHS-BUILT-S | superficie construida 100 m, 1975–2030 | ⚠️ descargable; publicación pendiente | CC BY 4.0 |
+| OpenStreetMap — drenaje | auditoría de `drain / ditch / canal`; lámina de contexto | ✅ con reservas | ODbL 1.0; incompleto |
+| ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | 21 sistemas, 50 intervenciones | ✅ documental | documento público; no reutilizar mapas |
+| ANIN — viabilidad del drenaje pluvial 2026 | 52 sistemas, 7 621 ha | ✅ documental | documento público; sin shapefiles |
+| CENEPRED — EVAR Piura 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
+| CENEPRED — EVAR Castilla 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
+| Municipalidad de Piura — Plan de Operaciones 2024–2026 | cuencas ciegas en figuras PDF | ✅ documental | documento público; no digitalizar |
+| Universidad de Piura — drenaje pluvial del cercado 2025 | IDF 1982–2023; 47 ha | ✅ documental | CC BY-ND 4.0; citar, no derivar |
+| SENAMHI — módulo IDF | intensidades de 1–24 h | ✅ documental | documento público; sin licencia abierta |
+
 ## Estudios de referencia
 
 | Fuente | Uso | Estado |

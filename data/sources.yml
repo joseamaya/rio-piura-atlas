@@ -18,7 +18,7 @@
 
 meta:
   proyecto: rio-piura-atlas
-  actualizado: "2026-11-16"
+  actualizado: "2026-12-06"
   notas: >
     La licencia se refiere al dato original, no a este repositorio. «fecha» es
     la fecha del documento o del producto; «consultado» es la fecha de consulta
@@ -1693,3 +1693,317 @@ fuentes:
       Mallares), las diez quebradas y las ~700 familias de Ignacio Merino.
       Las cifras se marcan como preliminares.
 
+  # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
+  # documental y para dos productos derivados: la auditoría del drenaje
+  # colaborativo y la serie de lluvia. Ninguna habilita una capa urbana nueva.
+  - id: imerg-final-v07
+    titulo: GPM IMERG Final V07 — precipitación cada 30 minutos
+    ambito: [cuenca, ciudad]
+    institucion: NASA / JAXA — Global Precipitation Measurement (GPM)
+    url: https://www.earthdata.nasa.gov/data/catalog/ges-disc-gpm-3imerghh-07
+    fecha: "2024-06-01"
+    escala: "0,1° (~10 km); paso de 30 minutos"
+    licencia: "abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar la ficha de uso de EOSDIS"
+    estado: disponible
+    metodo: descarga por bounding box desde GES DISC; recorte y agregación diaria
+    grupo: Agua
+    certeza: derivado
+    tipo: dataset
+    disponibilidad: descargable
+    publicacion: pendiente
+    tipo_evidencia: [cientifica, observacion_satelital]
+    periodo: "1998-01-01–2025-09-30 (Final); Early y Late hasta la fecha"
+    formato: "HDF5/NetCDF4"
+    crs: "EPSG:4326 (malla regular de 0,1°)"
+    descarga: https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGHH_07/summary
+    documento: "Huffman, G. J. et al. (2024). GPM IMERG Final Precipitation L3 Half Hourly 0.1 degree x 0.1 degree V07. NASA GES DISC. DOI 10.5067/GPM/IMERG/3B-HH/07"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Es una estimación satelital, no una medición local. La celda de 0,1°
+      (~10 km) no resuelve la ciudad ni una calle. La corrida Final no cubre
+      2026; para ese evento solo hay Early/Late, con menos calibración. No se
+      publica una serie derivada hasta confirmar la licencia y la ficha de uso.
+    capas: []
+    notas: >
+      Se usará para el contexto de lluvia de 2017 y 2023, no para atribuir
+      anegamientos. La comparación con los récords de estación de 2026 debe
+      declarar que son fuentes distintas.
+
+  - id: ghsl-built-s
+    titulo: GHSL GHS-BUILT-S R2023A — superficie construida
+    ambito: [ciudad]
+    institucion: European Commission — Joint Research Centre (JRC)
+    url: https://human-settlement.emergency.copernicus.eu/datasets.php
+    fecha: "2023-01-01"
+    escala: "100 m; 1975–2030 en pasos de 5 años"
+    licencia: CC BY 4.0
+    estado: disponible
+    metodo: descarga por tile; recorte a la ventana urbana; suma de superficie construida
+    grupo: Estudios
+    certeza: derivado
+    tipo: dataset
+    disponibilidad: descargable
+    publicacion: pendiente
+    tipo_evidencia: [cientifica, observacion_satelital]
+    periodo: "1975–2030"
+    formato: "GeoTIFF"
+    crs: "EPSG:54009 (Mollweide) / EPSG:4326"
+    descarga: https://registry.opendata.aws/ghs-built-s/
+    documento: "GHSL Data Package 2023 (JRC133256); GHS-BUILT-S R2023A"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Mide superficie construida estimada, no impermeabilidad ni coeficiente de
+      escorrentía. Es un modelo de 100 m, no un catastro. No distingue materiales,
+      techos ni infiltración. No se usa para atribuir causas.
+    capas: []
+    notas: >
+      Permite decir «la superficie construida aumentó», no «la impermeabilización
+      causó la inundación». La ventana de comparación debe ser la misma que la
+      figura de contexto urbano.
+
+  - id: osm-drenaje
+    titulo: OpenStreetMap — drenaje, zanjas y canales (waterway=drain|ditch|canal)
+    ambito: [ciudad]
+    institucion: OpenStreetMap contributors
+    url: https://www.openstreetmap.org/
+    fecha: null
+    escala: variable; digitalización colaborativa
+    licencia: ODbL 1.0
+    estado: disponible
+    metodo: consulta Overpass por bounding box; auditoría de completitud y nombres
+    grupo: Agua
+    certeza: documentado
+    tipo: dataset
+    disponibilidad: descargable
+    tipo_evidencia: [colaborativa]
+    periodo: "2026-12-06 (consulta de auditoría)"
+    formato: "GeoJSON"
+    crs: "EPSG:4326"
+    descarga: https://overpass-api.de/api/interpreter
+    documento: "Consulta Overpass waterway=drain|ditch|canal en la ventana urbana de Piura"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Cobertura incompleta: 217 tramos y ~309 km en la ventana urbana, de los
+      cuales solo 16 tienen nombre. Mezcla canales de riego y drenaje pluvial.
+      No es la red oficial ni un inventario municipal. Es ODbL: una base derivada
+      debe compartirse bajo la misma licencia; una lámina producida se atribuye.
+    capas: []
+    notas: >
+      119 canales (~251,5 km), 83 zanjas (~49,5 km) y 15 drenes (~7,9 km).
+      La consulta se hizo el 2026-12-06; el espejo devolvió un sello OSM del
+      2026-07-28. Se conserva ese sello en `auditoria.json` y en la lámina.
+      La figura lo dibuja discontinuo y con aviso visible. No se publica como
+      capa interactiva hasta auditar completitud y licencia.
+
+  - id: arcc-plan-drenaje-2022
+    titulo: Plan Maestro de Drenaje Pluvial Urbano de Piura, Castilla y Veintiséis de Octubre
+    ambito: [ciudad]
+    institucion: Autoridad para la Reconstrucción con Cambios (ARCC) / UKDT
+    url: https://www3.congreso.gob.pe/Docs/comisiones2021/cems-reconstruccion-fenomeno-nino-c/files/arcc_9_desc.pdf
+    fecha: "2022-10-27"
+    escala: "urbana; por confirmar"
+    licencia: "documento público; citar; no reutilizar mapas sin permiso"
+    estado: disponible
+    metodo: consulta de la presentación de avances y del plan aprobado
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2022"
+    formato: "PDF (presentación); plan de 455 pp. por confirmar"
+    descarga: https://www3.congreso.gob.pe/Docs/comisiones2021/cems-reconstruccion-fenomeno-nino-c/files/arcc_9_desc.pdf
+    documento: "Plan Maestro de Drenaje Pluvial de Piura, Castilla y Veintiséis de Octubre (ARCC, octubre de 2022)"
+    consultado: "2026-12-06"
+    limitaciones: >
+      No publica shapefiles. El estudio usó un DEM Vricon de 1 m que no es
+      público. No se digitalizan sus mapas ni se convierten sus propuestas en
+      obras ejecutadas. La presentación no es el plan completo.
+    capas: []
+    notas: >
+      21 sistemas y 50 intervenciones, ~S/ 2 612 millones; aprobado en diciembre
+      de 2022. Incluye colectores, canales, reservorios, bombeo y drenajes
+      Japón–Turquía, Petroperú, Maldonado y Cinco Esquinas.
+
+  - id: anin-drenaje-2026
+    titulo: ANIN — viabilidad del proyecto de drenaje pluvial de Piura, Castilla, Veintiséis de Octubre y Catacaos
+    ambito: [ciudad]
+    institucion: Autoridad Nacional de Infraestructura (ANIN)
+    url: https://www.gob.pe/institucion/anin/noticias/1412429-anin-logra-viabilidad-de-proyecto-de-drenaje-pluvial-para-piura-castilla-veintiseis-de-octubre-y-catacaos
+    fecha: "2026-06-27"
+    escala: "urbana / distrital"
+    licencia: "documento público; citar"
+    estado: disponible
+    metodo: consulta de la nota institucional
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial, prensa_documentacion_secundaria]
+    periodo: "2026"
+    formato: "nota web; sin datos descargables"
+    descarga: null
+    documento: "ANIN logra viabilidad de proyecto de drenaje pluvial para Piura, Castilla, Veintiséis de Octubre y Catacaos"
+    consultado: "2026-12-06"
+    limitaciones: >
+      No publica shapefiles, perfil ni expediente. Las cifras de 52 sistemas,
+      7 621,23 ha y 726 376 habitantes son de la nota, no de un dataset.
+    capas: []
+    notas: >
+      Es el instrumento más reciente para dimensionar la brecha de drenaje;
+      no sustituye el inventario de la red existente.
+
+  - id: cenepred-evar-piura-2017
+    titulo: CENEPRED — evaluación de riesgo por inundación pluvial y fluvial en el área urbana de Piura (2017)
+    ambito: [ciudad]
+    institucion: CENEPRED / SIGRID
+    url: https://sigrid.cenepred.gob.pe/sigridv3/documento/4023
+    fecha: "2017-05-05"
+    escala: "urbana; mapas 1:35 000"
+    licencia: "documento público; citar; no reutilizar mapas sin permiso"
+    estado: disponible
+    metodo: consulta del informe y de sus mapas de peligro
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2017"
+    formato: "PDF"
+    crs: "UTM WGS84 17S en los mapas"
+    descarga: https://sigrid.cenepred.gob.pe/sigridv3/documento/4023/descargar
+    documento: "Informe de evaluación del riesgo de inundación pluvial y fluvial originado por lluvias intensas en el área urbana del distrito de Piura"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Los mapas de peligro usan una metodología de análisis jerárquico (AHP),
+      no un modelo hidráulico ni una mancha observada. No se verificó que el
+      SHP del ámbito incluya las capas de peligro. No se digitaliza.
+    capas: []
+    notas: >
+      Separa inundación pluvial y fluvial; es la fuente oficial más cercana a la
+      pregunta. Sus clases no son probabilidades hidrológicas.
+
+  - id: cenepred-evar-castilla-2017
+    titulo: CENEPRED — evaluación de riesgo por desborde del río Piura e inundación pluvial en Castilla (2017)
+    ambito: [ciudad]
+    institucion: CENEPRED / SIGRID
+    url: https://sigrid.cenepred.gob.pe/sigridv3/documento/4094
+    fecha: "2017-06-01"
+    escala: "urbana; mapas 1:35 000"
+    licencia: "documento público; citar; no reutilizar mapas sin permiso"
+    estado: disponible
+    metodo: consulta del informe y de sus mapas de peligro
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2017"
+    formato: "PDF"
+    crs: "UTM WGS84 17S en los mapas"
+    descarga: https://sigrid.cenepred.gob.pe/sigridv3/documento/4094/descargar
+    documento: "Informe de evaluación del riesgo por desborde del río Piura e inundación pluvial en el centro poblado de Castilla"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Mapas de peligro con AHP; no son un modelo hidráulico ni una mancha
+      observada. No se digitalizan. Cubre Castilla, no toda la ciudad.
+    capas: []
+    notas: >
+      Complementa la EVAR de Piura para el ámbito Piura–Castilla del módulo
+      ciudad.
+
+  - id: munipiura-plan-operaciones-2024-2026
+    titulo: Plan de Operaciones de Emergencias de la Municipalidad Provincial de Piura 2024–2026
+    ambito: [ciudad]
+    institucion: Municipalidad Provincial de Piura
+    url: https://cdn.www.gob.pe/uploads/document/file/10908347/8789359-plan-de-operaciones-de-emergencias-de-la-municipalidad-provincial-de-piura-2024-2026.pdf
+    fecha: "2024-01-01"
+    escala: "provincia / distrito"
+    licencia: "documento público; citar; no reutilizar mapas sin permiso"
+    estado: disponible
+    metodo: consulta del PDF; lectura de las fichas de cuencas ciegas
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2024–2026"
+    formato: "PDF (78 pp.)"
+    descarga: https://cdn.www.gob.pe/uploads/document/file/10908347/8789359-plan-de-operaciones-de-emergencias-de-la-municipalidad-provincial-de-piura-2024-2026.pdf
+    documento: "Plan de Operaciones de Emergencias de la Provincia de Piura 2024–2026"
+    pagina: "figuras 13 y 14 (cuencas ciegas de Piura y Castilla)"
+    consultado: "2026-12-06"
+    limitaciones: >
+      No publica shapefiles; los mapas de cuencas ciegas son figuras PDF y no
+      se digitalizan. Es un plan de operaciones, no un estudio hidráulico.
+    capas: []
+    notas: >
+      Nombra cuencas ciegas y coincide con el Plan de Contingencia 2023–2025;
+      no se convierte una figura en polígono.
+
+  - id: udep-drenaje-pluvial-2025
+    titulo: Factibilidad de drenaje pluvial por gravedad para el cercado de la ciudad de Piura
+    ambito: [ciudad]
+    institucion: Universidad de Piura — Albert Eisten Nuñez Fernandez
+    url: https://pirhua.udep.edu.pe/item/f7f5a48d-8deb-4c54-84c9-9f662638d7ce
+    fecha: "2025-07-01"
+    escala: "cercado urbano; ~47 ha"
+    licencia: "CC BY-ND 4.0"
+    estado: disponible
+    metodo: consulta de la tesis; curvas IDF 1982–2023; método racional y SCS
+    grupo: Estudios
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [academica]
+    periodo: "2025"
+    formato: "PDF (4,85 MB)"
+    descarga: https://pirhua.udep.edu.pe/backend/api/core/bitstreams/c5e1f042-5011-43bb-9aa3-0e7089118ba2/content
+    documento: "Nuñez Fernandez, A. E. (2025). Factibilidad de drenaje pluvial por gravedad para el cercado de la ciudad de Piura. Universidad de Piura."
+    consultado: "2026-12-06"
+    limitaciones: >
+      Tesis de pregrado, no un modelo oficial. La licencia CC BY-ND impide
+      adaptar o crear derivados; se cita y no se reutilizan figuras. Usa Google
+      Earth para la topografía, no un LiDAR local.
+    capas: []
+    notas: >
+      Estudia ~47 ha del cercado y propone un colector de 2 530 m al dren
+      Sullana. Las curvas IDF son una referencia académica, no una serie
+      oficial publicada.
+
+  - id: senamhi-idf-peru
+    titulo: SENAMHI — módulo de curvas Intensidad-Duración-Frecuencia (IDF)
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI — Dirección de Hidrología
+    url: https://idesep.senamhi.gob.pe/dhi-idf/
+    fecha: "2023-09-15"
+    escala: "punto; duraciones de 1 a 24 h; periodos de retorno de 2 a 1000 años"
+    licencia: "documento público; uso con atribución; sin licencia abierta"
+    estado: disponible
+    metodo: consulta del módulo web y del informe metodológico
+    grupo: Agua
+    certeza: derivado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial, cientifica]
+    periodo: "referencia 1969–2019; escenarios históricos y al 2050"
+    formato: "web / Excel"
+    descarga: https://idesep.senamhi.gob.pe/dhi-idf/
+    documento: "SENAMHI — Desarrollo de curvas pluviométricas Intensidad-Duración-Frecuencia (IDF) en Perú"
+    pagina: "informe técnico"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Las intensidades subdiarias se derivan por desagregación de datos diarios.
+      El propio SENAMHI advierte sobre la incertidumbre en zonas con pocas
+      estaciones. No es una serie observada ni una predicción local.
+    capas: []
+    notas: >
+      Se usa para explicar por qué una curva IDF no sustituye una serie
+      subdiaria local. No se publica como capa.

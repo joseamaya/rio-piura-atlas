@@ -112,6 +112,8 @@ firma, datos personales y registro de expediente.
 | Capa de calles inundadas del evento | Municipalidad / INDECI | Polígonos o ejes con escala, fecha y método | Mapa urbano del evento, si se autoriza |
 | Coordenadas y ocupación de albergues | Municipalidad / INDECI | Puntos de albergue, capacidad, ocupación y vigencia | Punto de albergue con fuente oficial |
 | Shapefiles de cuencas ciegas | Municipalidad / CENEPRED | Las siete cuencas ciegas del distrito de Piura, con metadatos | Capa urbana con escala y método |
+| DTM o LiDAR local 1–5 m | Municipalidad / ANIN / ARCC / MVCS | Modelo digital del terreno bare-earth, con fecha, método y cobertura; no un DSM satelital | Depresiones y rutas de escorrentía con topografía real |
+| Red de drenaje pluvial oficial | Municipalidad / ANIN / ARCC | Drenes, colectores, canales y estaciones de bombeo, con escala, fecha, CRS y diccionario | Capa de drenaje; dejar de usar OSM como referencia |
 
 ## Seguimiento
 
@@ -141,5 +143,7 @@ firma, datos personales y registro de expediente.
 | 22 | Municipalidad / INDECI | capa de calles inundadas del evento | — | — | pendiente | — |
 | 23 | Municipalidad / INDECI | coordenadas y ocupación de albergues | — | — | pendiente | — |
 | 24 | Municipalidad / CENEPRED | shapefiles de las siete cuencas ciegas | — | — | pendiente | — |
+| 25 | Municipalidad / ANIN / ARCC / MVCS | DTM o LiDAR local 1–5 m | — | — | pendiente | — |
+| 26 | Municipalidad / ANIN / ARCC | red de drenaje pluvial oficial | — | — | pendiente | — |
 
 Actualizar esta tabla al enviar y al recibir cada respuesta.

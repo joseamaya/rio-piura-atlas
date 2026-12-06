@@ -283,44 +283,287 @@ import "../styles/editorial.css";
           </div>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Eventos de inundación documentados en Piura y Castilla">
             <table>
-              <caption>Eventos documentados. La ausencia de una cifra se declara; no se completa con una estimación propia.</caption>
+              <caption>
+                Eventos documentados. La columna «causa» es una lectura con fuente, no una
+                atribución causal cerrada; la ausencia de una cifra se declara y no se completa
+                con una estimación propia. En 1998 se dejan visibles el pico de 4 424 m³/s y la
+                capacidad de 4 000 m³/s: la fuente afirma que el encauzamiento protegió la ciudad,
+                y esa tensión no se promedia.
+              </caption>
               <thead>
-                <tr><th>Año</th><th>Qué documenta</th><th>Qué falta</th></tr>
+                <tr>
+                  <th>Año</th>
+                  <th>Lluvia documentada</th>
+                  <th>Caudal del río</th>
+                  <th>¿Desborde?</th>
+                  <th>Causa documentada</th>
+                  <th>Qué falta</th>
+                </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>1983</td>
-                  <td>3 200 m³/s el 21/04 en Puente Sánchez Cerro; el río reocupa el cauce antiguo y llega al mar.</td>
+                  <td>No localizada como serie diaria.</td>
+                  <td>3 200 m³/s el 21/04 en Puente Sánchez Cerro.</td>
+                  <td>Sí; el río reocupa el cauce antiguo y llega al mar.</td>
+                  <td>Fluvial.</td>
                   <td>Duración diaria del episodio.</td>
                 </tr>
                 <tr>
                   <td>1998</td>
-                  <td>4 424 m³/s; la fuente discrepa entre el 12 y el 16 de marzo. La Niña alcanza 2 326 km².</td>
+                  <td>Lluvias locales intensas; INDECI 2009 y ANA 2014 las describen.</td>
+                  <td>4 424 m³/s.</td>
+                  <td>El encauzamiento de 4 000 m³/s protegió de los desbordes en la ciudad.</td>
+                  <td><strong>Pluvial + drenaje insuficiente</strong>, con componente fluvial.</td>
                   <td>Serie diaria oficial y fecha única del pico.</td>
                 </tr>
                 <tr>
                   <td>2017</td>
-                  <td>Mancha oficial EMSR199; unión de observaciones del 26 y 30 de marzo.</td>
+                  <td>No localizada como serie diaria en el catálogo; el evento está documentado por CENEPRED 2017 y prensa.</td>
+                  <td>3 468 m³/s (calibración de Lund, no serie oficial).</td>
+                  <td>La mancha EMSR199 cubre la llanura baja, no el casco urbano.</td>
+                  <td><strong>Mixto</strong>: fluvial en la llanura, pluvial y de drenaje en la ciudad.</td>
                   <td>Geometría urbana de la inundación pluvial y de drenaje.</td>
                 </tr>
                 <tr>
                   <td>2023</td>
-                  <td>Desborde de La Niña; 120 m de la carretera Bayóvar–Chiclayo destruidos.</td>
+                  <td>No cuantificada en el catálogo.</td>
+                  <td>No localizado.</td>
+                  <td>Desborde de la laguna La Niña.</td>
+                  <td>Fluvial / lagunar.</td>
                   <td>Informe hidrológico con área o volumen.</td>
+                </tr>
+                <tr>
+                  <td>2026</td>
+                  <td>143 L/m² en Miraflores y 109 L/m² en Mallares (preliminar).</td>
+                  <td>No consolidado al cierre.</td>
+                  <td><strong>No confirmado.</strong></td>
+                  <td><strong>Pluvial, drenaje y escorrentía</strong>; quebradas activadas en la sierra.</td>
+                  <td>Reporte consolidado del pico y capa de calles inundadas.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p class="source-line" style="margin-top:14px;">
-            El relato completo, con sus fuentes y discrepancias, está en
+            Caudales y fechas:
+            <a href={withBase("/fuentes#siar-piura")}>SIAR</a> y
+            <a href={withBase("/fuentes#ana-tratamiento-cauce-2014")}>ANA 2014</a>.
+            2017: <a href={withBase("/fuentes#lund-sediment-2024")}>Lund</a>,
+            <a href={withBase("/fuentes#copernicus-ems-emsr199")}>Copernicus EMSR199</a> y
+            <a href={withBase("/fuentes#cenepred-evar-piura-2017")}>CENEPRED 2017</a>.
+            2023: <a href={withBase("/fuentes#andina-la-nina-2023")}>Andina</a> y
+            <a href={withBase("/fuentes#nasa-la-nina-2023")}>NASA</a>.
+            2026: <a href={withBase("/fuentes#senamhi-umbrales-piura-2026")}>SENAMHI</a>,
+            <a href={withBase("/fuentes#indeci-coen-piura-2026-11")}>INDECI/COEN</a> e
+            <a href={withBase("/fuentes#infobae-piura-2026-11-27")}>Infobae</a>.
+            El relato completo, con sus discrepancias, está en
             <a href={withBase("/escenarios")}>Escenarios</a>.
           </p>
         </div>
       </section>
 
-      <section class="chapter" id="lo-que-no-hay">
+      <section class="chapter" id="lluvia">
         <div class="chapter-head">
           <div class="chapter-year">06</div>
+          <div>
+            <div class="chapter-kicker">La ciudad sin el río</div>
+            <h2>Por qué Piura se inunda aunque el río no se desborde</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              Piura y Castilla ocupan una llanura que casi no tiene pendiente. En los
+              últimos 130 km, el terreno baja <strong>0,4 ‰</strong>: cuatro décimas de
+              metro por kilómetro. Con esa pendiente, el agua de lluvia no corre hacia
+              el río; se extiende, se detiene y se acumula en las partes bajas.
+            </p>
+            <p>
+              Por eso la ciudad puede inundarse <strong>sin un desborde</strong>. La
+              lluvia local, un drenaje que no alcanza a evacuar, el agua que llega desde
+              zonas vecinas y las quebradas producen anegamientos con causas y escalas
+              distintas. INDECI 2009 las separa; el atlas las mantiene separadas.
+            </p>
+            <p>
+              La evidencia más clara es de 1998. ANA documenta que la ciudad se inundó
+              por lluvias locales y drenes insuficientes, mientras el encauzamiento de
+              4 000 m³/s protegía de los desbordes. El río no fue la única causa. En
+              2017 la mancha satelital cubrió la llanura baja, pero no el casco urbano;
+              en 2026 los reportes describen anegamientos y quebradas, sin un desborde
+              confirmado. Son tres situaciones distintas y no se pueden leer con una
+              sola capa.
+            </p>
+            <p>
+              Lo que falta es igual de importante: no hay una serie de lluvia subdiaria
+              local, no hay una red de drenaje oficial publicada en formato vectorial, no hay
+              polígonos públicos de cuencas ciegas y no hay un DEM bare-earth público de
+              escala urbana.
+              Sin esos datos se puede explicar el fenómeno, pero no dibujar un mapa de
+              calles inundadas ni un mapa de riesgo.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status documented"><span class="mark"></span>documentado</span>
+            <span class="status pending"><span class="mark"></span>sin geometría oficial</span>
+            <p class="margin-note">
+              <strong>Pendiente:</strong> 0,4 ‰ = 0,4 m por kilómetro. En 1 km, la
+              ciudad baja menos de medio metro. <a href={withBase("/fuentes#copernicus-dem-30")}>Ver DEM</a>.
+            </p>
+            <p class="margin-note">
+              <strong>1998:</strong> lluvia local y drenes insuficientes; el
+              encauzamiento protegió de los desbordes. <a href={withBase("/fuentes#ana-tratamiento-cauce-2014")}>Ver ANA 2014</a>.
+            </p>
+            <p class="margin-note">
+              <strong>Límite:</strong> el DEM es un DSM de 30 m con error vertical
+              &lt; 4 m. No sirve para derivar depresiones urbanas.
+            </p>
+          </aside>
+        </div>
+
+        <div class="city-grid">
+          <article class="city-card">
+            <div class="chapter-kicker">01 · Lluvia</div>
+            <h3>La lluvia no se mide a escala de calle</h3>
+            <p>
+              Las estaciones de SENAMHI son diarias y no tienen licencia abierta. Las
+              grillas de 0,1° (~10 km) no resuelven la ciudad. El módulo IDF de
+              SENAMHI deriva intensidades subdiarias de datos diarios y advierte sobre
+              su incertidumbre. No hay una serie local de 5 minutos publicada y abierta en el
+              catálogo.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#senamhi-idf-peru")}>SENAMHI · IDF</a> · <a href={withBase("/fuentes#imerg-final-v07")}>IMERG</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">02 · Drenaje</div>
+            <h3>La red no es una capa pública</h3>
+            <p>
+              INDECI 2009 dibuja el sistema de drenaje en PDF; ARCC 2022 y ANIN 2026
+              describen sistemas y obras, pero no publican shapefiles. OSM tiene 217
+              tramos y ~309 km en la ventana urbana, solo 16 con nombre: es
+              colaborativo, incompleto y mezcla riego con drenaje pluvial.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#osm-drenaje")}>OSM · drenaje</a> · <a href={withBase("/fuentes#arcc-plan-drenaje-2022")}>ARCC 2022</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">03 · Ciudad construida</div>
+            <h3>La ciudad creció sobre la llanura</h3>
+            <p>
+              GHSL permite estimar la superficie construida a 100 m entre 1975 y 2030.
+              Es un proxy de expansión urbana, no de impermeabilidad: no distingue
+              techos, materiales ni infiltración. Sirve para decir «la ciudad creció»,
+              no para atribuir la inundación a esa causa.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#ghsl-built-s")}>GHSL · superficie construida</a></p>
+          </article>
+
+          <article class="city-card">
+            <div class="chapter-kicker">04 · Escorrentía</div>
+            <h3>El agua también llega de fuera</h3>
+            <p>
+              Las quebradas Pajaritos, El Gallo y Las Monjas aparecen en los estudios
+              locales, pero no hay un eje oficial publicado. La escorrentía desde
+              zonas adyacentes es una categoría propia; no se debe confundir con el
+              desborde del río ni con la lluvia que cae sobre el techo.
+            </p>
+            <p class="source-line"><a href={withBase("/fuentes#indeci-piura-castilla-2009")}>INDECI / OEA / PNUD, 2009</a></p>
+          </article>
+        </div>
+
+        <figure class="pluvial-figure">
+          <a href={withBase("/data/pluvial-contexto.jpg")} aria-label="Abrir la lámina de contexto pluvial en tamaño completo">
+            <img
+              src={withBase("/data/pluvial-contexto.jpg")}
+              width="1200"
+              height="1225"
+              loading="lazy"
+              decoding="async"
+              alt="Ventana urbana de Piura, Castilla y Catacaos sobre el relieve: el drenaje colaborativo de OpenStreetMap aparece como línea discontinua y la mancha de 2017 como fragmentos al sur. El drenaje es incompleto y no es la red oficial."
+            />
+          </a>
+          <figcaption>
+            <span class="fig">Lámina 04</span>
+            Piura, Castilla y Catacaos sobre el relieve. La línea discontinua es el
+            drenaje colaborativo de OpenStreetMap: incluye canales de riego, no es la
+            red oficial y está incompleto. La mancha azul es la unión de observaciones
+            de Copernicus EMSR199. No se dibujan cuencas ciegas, depresiones ni rutas
+            de escorrentía porque no hay geometría oficial pública. Fuente:
+            <a href={withBase("/fuentes#osm-drenaje")}>© OpenStreetMap, ODbL</a> ·
+            <a href={withBase("/fuentes#copernicus-ems-emsr199")}>Copernicus EMS</a>.
+            <a href={withBase("/data/pluvial-contexto.jpg")}>Abrir la lámina completa</a>.
+          </figcaption>
+        </figure>
+
+        <figure class="pluvial-figure">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="lim-title lim-desc">
+            <title id="lim-title">La pendiente urbana es menor que el error del DEM</title>
+            <desc id="lim-desc">
+              En cinco kilómetros la llanura baja dos metros, mientras el DEM puede
+              errar cuatro metros. Por eso no se pueden derivar depresiones urbanas
+              con este dato.
+            </desc>
+            <rect width="720" height="300" fill="#fbf8f0"></rect>
+            <rect x="72" y="28" width="610" height="210" fill="#4c93a8" opacity=".16"></rect>
+            <text x="84" y="48" font-size="13" fill="#17566b">Error vertical del DEM: ±4 m (LE90)</text>
+            <g stroke="#d5cebd" stroke-width=".7">
+              <line x1="72" y1="196" x2="682" y2="196"></line>
+              <line x1="72" y1="154" x2="682" y2="154"></line>
+              <line x1="72" y1="112" x2="682" y2="112"></line>
+              <line x1="72" y1="70" x2="682" y2="70"></line>
+            </g>
+            <line x1="72" y1="238" x2="682" y2="238" stroke="#6f6555" stroke-width="1"></line>
+            <line x1="72" y1="28" x2="72" y2="238" stroke="#6f6555" stroke-width="1"></line>
+            <line x1="72" y1="238" x2="682" y2="154" stroke="#a24e2e" stroke-width="3"></line>
+            <circle cx="682" cy="154" r="4" fill="#a24e2e"></circle>
+            <text x="600" y="142" font-size="13" fill="#a24e2e">0,4 ‰ = 0,4 m/km</text>
+            <text x="84" y="78" font-size="13" fill="#16201e">En 5 km, la ciudad baja 2 m.</text>
+            <text x="84" y="96" font-size="13" fill="#16201e">El error del DEM es el doble.</text>
+            <g font-size="12" fill="#55605b">
+              <text x="72" y="258" text-anchor="middle">0</text>
+              <text x="194" y="258" text-anchor="middle">1</text>
+              <text x="316" y="258" text-anchor="middle">2</text>
+              <text x="438" y="258" text-anchor="middle">3</text>
+              <text x="560" y="258" text-anchor="middle">4</text>
+              <text x="682" y="258" text-anchor="end">5 km</text>
+              <text x="62" y="238" text-anchor="end">0</text>
+              <text x="62" y="196" text-anchor="end">1</text>
+              <text x="62" y="154" text-anchor="end">2</text>
+              <text x="62" y="112" text-anchor="end">3</text>
+              <text x="62" y="70" text-anchor="end">4</text>
+              <text x="62" y="28" text-anchor="end">5 m</text>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="fig">Figura 05</span>
+            La pendiente se calcula sobre ANA 1:100 000 y el DEM de trabajo. El error
+            vertical proviene de la ficha del Copernicus DEM. La comparación no es un
+            mapa: es la razón por la que el atlas no deriva depresiones ni rutas de
+            escorrentía de este DEM. <a href={withBase("/fuentes#copernicus-dem-30")}>Ver ficha</a>.
+          </figcaption>
+        </figure>
+
+        <div class="note warn" style="margin-top:28px;">
+          <div class="note-title">Qué no se puede afirmar con este DEM</div>
+          <ul>
+            <li>No se pueden delimitar depresiones urbanas: el DSM incluye edificios y el error vertical supera la pendiente.</li>
+            <li>No se pueden trazar rutas de escorrentía: en una llanura de 0,4 ‰ el flujo cambia con errores mínimos.</li>
+            <li>No se puede convertir una correlación espacial —ciudad construida, lluvia, anegamiento— en una explicación causal.</li>
+            <li>No se puede llamar «mapa de riesgo» a una composición de capas sin profundidad, velocidad ni probabilidad.</li>
+          </ul>
+        </div>
+
+        <p class="source-line" style="margin-top:18px;">
+          El método, las fuentes y las compuertas están en
+          <a href="https://github.com/joseamaya/rio-piura-atlas/blob/main/docs/20-linea-inundaciones-pluviales.md">docs/20</a>.
+          Las solicitudes de drenaje, cuencas ciegas, LiDAR y manchas históricas están en
+          <a href="https://github.com/joseamaya/rio-piura-atlas/blob/main/docs/07-solicitudes.md">docs/07</a>.
+        </p>
+      </section>
+
+      <section class="chapter" id="lo-que-no-hay">
+        <div class="chapter-head">
+          <div class="chapter-year">07</div>
           <div>
             <div class="chapter-kicker">El mapa de lo que falta</div>
             <h2>Tres objetos, tres vacíos declarados</h2>
@@ -371,7 +614,7 @@ import "../styles/editorial.css";
 
       <section class="chapter" id="como-seguir">
         <div class="chapter-head">
-          <div class="chapter-year">07</div>
+          <div class="chapter-year">08</div>
           <div>
             <div class="chapter-kicker">Cómo usar este módulo</div>
             <h2>Para entender, no para evacuar</h2>
@@ -404,7 +647,7 @@ import "../styles/editorial.css";
               avisos ni recomendaciones de evacuación.
             </p>
             <p class="margin-note">
-              <strong>Revisión:</strong> 27/11/2026. Si cambia una fuente o aparece
+              <strong>Revisión:</strong> 06/12/2026. Si cambia una fuente o aparece
               un vector oficial, esta página se actualiza con su fecha.
             </p>
           </aside>
@@ -422,7 +665,12 @@ import "../styles/editorial.css";
           <li><a href={withBase("/fuentes#siar-piura")}>SIAR Piura</a> y <a href={withBase("/fuentes#siar-evaluacion-200")}>evaluación hidrológica</a>: caudales de 1983 y 1998.</li>
           <li><a href={withBase("/fuentes#ana-zee-piura")}>ZEE Piura</a> y <a href={withBase("/fuentes#ingemmet-susceptibilidad-inundacion-vector")}>susceptibilidad INGEMMET</a>: por qué no se publican como capas.</li>
           <li><a href={withBase("/fuentes#andina-la-nina-2023")}>Andina</a> y <a href={withBase("/fuentes#nasa-la-nina-2023")}>NASA</a>: la reactivación de La Niña en 2023.</li>
-                  </ul>
+          <li><a href={withBase("/fuentes#ana-tratamiento-cauce-2014")}>ANA 2014</a>: la cita de 1998 sobre lluvia local y drenes insuficientes.</li>
+          <li><a href={withBase("/fuentes#cenepred-evar-piura-2017")}>CENEPRED 2017 (Piura)</a> y <a href={withBase("/fuentes#cenepred-evar-castilla-2017")}>Castilla</a>: evaluaciones de riesgo pluvial y fluvial; mapas AHP, no modelos hidráulicos.</li>
+          <li><a href={withBase("/fuentes#osm-drenaje")}>OpenStreetMap — drenaje</a>: auditoría colaborativa; 217 tramos, 16 con nombre, incompleta.</li>
+          <li><a href={withBase("/fuentes#arcc-plan-drenaje-2022")}>ARCC 2022</a> y <a href={withBase("/fuentes#anin-drenaje-2026")}>ANIN 2026</a>: planes y proyectos de drenaje pluvial; sin shapefiles públicos.</li>
+          <li><a href={withBase("/fuentes#ghsl-built-s")}>GHSL</a> e <a href={withBase("/fuentes#imerg-final-v07")}>IMERG</a>: superficie construida y lluvia satelital; no son impermeabilidad ni medición local.</li>
+        </ul>
       </section>
     </div>
   </main>
@@ -481,7 +729,8 @@ import "../styles/editorial.css";
       color: var(--muted);
       border-top: 1px solid var(--line);
     }
-    .city-figure .fig {
+    .city-figure .fig,
+    .pluvial-figure .fig {
       font-family: var(--font-mono);
       font-size: 0.62rem;
       color: var(--brand);
@@ -490,6 +739,38 @@ import "../styles/editorial.css";
     .city-figure a,
     .city-sources a {
       color: var(--brand);
+    }
+    .pluvial-figure {
+      margin: 26px 0 0;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+    }
+    .pluvial-figure img,
+    .pluvial-figure svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .pluvial-figure figcaption {
+      padding: 12px 14px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+    .pluvial-figure a {
+      color: var(--brand);
+    }
+    .note.warn ul {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+    .note.warn li + li {
+      margin-top: 6px;
     }
     .city-sources {
       list-style: none;

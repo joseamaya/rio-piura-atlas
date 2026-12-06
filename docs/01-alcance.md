@@ -36,6 +36,9 @@ entran con dato oficial, escala, licencia y socio institucional.
 - Módulo documental de ciudad para Piura y Castilla: cuatro categorías de
   inundación, cuencas ciegas y evacuación como vacíos declarados, sin geometría
   urbana nueva.
+- Lectura documental y analítica de inundaciones pluviales: tabla de eventos que
+  separa lluvia, caudal, desborde y causa, figura de límites del DEM y lámina de
+  contexto. No publica depresiones, rutas de escorrentía ni un mapa de riesgo.
 - Registro documental de eventos recientes, con fuentes oficiales, fecha de
   revisión y sin geometría nueva.
 - Fichas de fuente navegables desde cada capa.
@@ -49,6 +52,8 @@ entran con dato oficial, escala, licencia y socio institucional.
 - Recomendaciones de evacuación o de ingeniería.
 - Cartografía urbana de cuencas ciegas, zonas de inundación o rutas de evacuación
   sin fuente oficial.
+- Mapas de depresiones o rutas de escorrentía derivados de un DSM de 30 m: el
+  error vertical supera la pendiente urbana.
 
 ## Criterios de éxito de la fase 1
 
