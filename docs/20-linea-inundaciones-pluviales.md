@@ -99,8 +99,11 @@ didáctica, no un mapa.
 | `imerg-final-v07` | 0,1° (~10 km), 30 min, 1998–2025 | Abierta con atribución; confirmar EOSDIS | Contexto de lluvia 2017/2023 | Evaluar; no publicar hasta confirmar |
 | `ghsl-built-s` | 100 m, 1975–2030 | CC BY 4.0 | Superficie construida | Evaluar; no es impermeabilidad |
 | `osm-drenaje` | Variable; consulta 2026 | ODbL 1.0 | Auditoría de drenaje; lámina | Usar con aviso; no es red oficial |
-| `arcc-plan-drenaje-2022` | Urbana; 2022 | Documento público; citar | 21 sistemas, 50 intervenciones | Documental |
-| `anin-drenaje-2026` | Urbana; 2026 | Documento público; citar | 52 sistemas, 7 621 ha | Documental |
+| `arcc-plan-drenaje-2022` | Urbana; presentado 27/10/2022, emitido 18/11/2022 | Documento público; citar | Plan Maestro en 3 volúmenes; 3 sistemas; sin shapefiles | Documental; no es la obra |
+| `arcc-avance-drenaje-2023` | Urbana; 2023 | Documento público; citar | 21 sistemas, 50 intervenciones, S/ 2 612 M | Documental; avance, no el plan |
+| `anin-drenaje-2026` | Urbana; 2026 | Documento público; citar | CUI 2667637: 52 sistemas, 10 paquetes, 7 621,23 ha | Documental; proyecto vigente |
+| `anin-comunicado-2026-07` | Cuenca / ciudad; 2026 | Documento público; citar | El Plan Maestro no es habilitante; el proyecto es el CUI 2667637 | Documental |
+| `contraloria-informe-001-2025-oci` | Cuenca / ciudad; 2025 | Documento público; citar | Plan concluido el 18/11/2022; procura detenida en enero de 2025 | Documental |
 | `cenepred-evar-piura-2017` | Urbana; 1:35 000 | Documento público; citar | Peligro pluvial y fluvial | Documental |
 | `cenepred-evar-castilla-2017` | Urbana; 1:35 000 | Documento público; citar | Peligro pluvial y fluvial | Documental |
 | `munipiura-plan-operaciones-2024-2026` | Provincia; 2024–2026 | Documento público; citar | Cuencas ciegas | Documental |
@@ -110,6 +113,12 @@ didáctica, no un mapa.
 No se usan para capas publicadas: FABDEM (CC BY-NC-SA 4.0), INGEMMET (no
 comercial), ZEE Piura (sin licencia), mapas de CENEPRED/INDECI/ARCC/ANIN sin
 permiso de reutilización, ni figuras de UDEP (CC BY-ND).
+
+El **Plan Maestro de 2022 no es el proyecto vigente**. La ANIN amplió el ámbito a
+Catacaos y reorganizó la solución en 52 sistemas y 10 paquetes (CUI 2667637), con
+viabilidad en junio de 2026. El plan de 2022 es evidencia documental; el proyecto
+de 2026 es el objeto de inversión. No se presentan como equivalentes ni se suman
+sus cifras.
 
 ## 7. Qué se puede demostrar
 

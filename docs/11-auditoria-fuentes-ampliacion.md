@@ -624,16 +624,19 @@ API pública de series históricas por estación de SENAMHI.
 
 ## 16. Línea pluvial (2026-12-06)
 
-Se añadieron diez fuentes para la lectura documental y la lámina de contexto. No
-habilitan una capa urbana nueva.
+Se añadieron diez fuentes para la lectura documental y la lámina de contexto, y
+tres de seguimiento del plan maestro. No habilitan una capa urbana nueva.
 
 | Fuente | Estado | Decisión |
 |---|---|---|
 | `imerg-final-v07` | Descargable; publicación pendiente | Contexto de lluvia 2017/2023; 0,1°, no medición local |
 | `ghsl-built-s` | Descargable; publicación pendiente | Superficie construida 100 m; no es impermeabilidad |
 | `osm-drenaje` | Descargable; ODbL | Solo auditoría y lámina; incompleto, no red oficial |
-| `arcc-plan-drenaje-2022` | Documental | 21 sistemas, 50 intervenciones; sin shapefiles |
-| `anin-drenaje-2026` | Documental | 52 sistemas, 7 621 ha; nota de prensa |
+| `arcc-plan-drenaje-2022` | Documental | Plan Maestro 2022; 3 volúmenes; sin shapefiles; no es la obra |
+| `arcc-avance-drenaje-2023` | Documental | 21 sistemas, 50 intervenciones; avance, no el plan |
+| `anin-drenaje-2026` | Documental | CUI 2667637: 52 sistemas, 10 paquetes, 7 621 ha |
+| `anin-comunicado-2026-07` | Documental | El plan no es habilitante; el proyecto es el CUI 2667637 |
+| `contraloria-informe-001-2025-oci` | Documental | Plan concluido el 18/11/2022; procura detenida en enero de 2025 |
 | `cenepred-evar-piura-2017` | Documental | Peligro pluvial/fluvial; AHP, no modelo |
 | `cenepred-evar-castilla-2017` | Documental | Peligro pluvial/fluvial; AHP, no modelo |
 | `munipiura-plan-operaciones-2024-2026` | Documental | Cuencas ciegas en figuras PDF |

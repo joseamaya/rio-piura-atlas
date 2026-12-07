@@ -1796,15 +1796,15 @@ fuentes:
       capa interactiva hasta auditar completitud y licencia.
 
   - id: arcc-plan-drenaje-2022
-    titulo: Plan Maestro de Drenaje Pluvial Urbano de Piura, Castilla y Veintiséis de Octubre
+    titulo: Plan Maestro de Drenaje Pluvial Urbano de Piura, Castilla y Veintiséis de Octubre (2022)
     ambito: [ciudad]
     institucion: Autoridad para la Reconstrucción con Cambios (ARCC) / UKDT
     url: https://www3.congreso.gob.pe/Docs/comisiones2021/cems-reconstruccion-fenomeno-nino-c/files/arcc_9_desc.pdf
-    fecha: "2022-10-27"
+    fecha: "2022-11-18"
     escala: "urbana; por confirmar"
     licencia: "documento público; citar; no reutilizar mapas sin permiso"
     estado: disponible
-    metodo: consulta de la presentación de avances y del plan aprobado
+    metodo: consulta de la presentación de avances, del plan emitido y de las copias completas localizadas
     grupo: Inundaciones y riesgo
     certeza: documentado
     tipo: documento
@@ -1812,22 +1812,127 @@ fuentes:
     publicacion: no_aplica
     tipo_evidencia: [oficial]
     periodo: "2022"
-    formato: "PDF (presentación); plan de 455 pp. por confirmar"
+    formato: "PDF (3 volúmenes; copia completa en español de 434 pp. y en inglés de 455 pp.)"
+    crs: "no aplica al documento; el plan usó DEM Vricon de 1 m y LIDAR 2019"
     descarga: https://www3.congreso.gob.pe/Docs/comisiones2021/cems-reconstruccion-fenomeno-nino-c/files/arcc_9_desc.pdf
-    documento: "Plan Maestro de Drenaje Pluvial de Piura, Castilla y Veintiséis de Octubre (ARCC, octubre de 2022)"
+    documento: "Plan Maestro de Drenaje Pluvial Urbano de Piura, Castilla y Veintiséis de Octubre. Presentado el 27/10/2022; concluido y emitido el 18/11/2022."
+    pagina: "Vol. I Diagnóstico; Vol. II Medidas estructurales; Vol. III Plan de Drenaje Pluvial"
     consultado: "2026-12-06"
     limitaciones: >
-      No publica shapefiles. El estudio usó un DEM Vricon de 1 m que no es
-      público. No se digitalizan sus mapas ni se convierten sus propuestas en
-      obras ejecutadas. La presentación no es el plan completo.
+      El texto completo no está en un repositorio oficial. Las copias completas
+      localizadas son cargas de usuario en Scribd (434 pp. en español y 455 pp. en
+      inglés) y no se usan como fuente de una capa. No publica shapefiles. El plan
+      usó un DEM Vricon de 1 m y un LIDAR 2019 que no son públicos. No se
+      digitalizan sus mapas ni se convierten sus propuestas en obras ejecutadas.
     capas: []
     notas: >
-      21 sistemas y 50 intervenciones, ~S/ 2 612 millones; aprobado en diciembre
-      de 2022. Incluye colectores, canales, reservorios, bombeo y drenajes
-      Japón–Turquía, Petroperú, Maldonado y Cinco Esquinas.
+      Presentado el 27/10/2022; concluido y emitido el 18/11/2022; aprobado en
+      diciembre de 2022. Tres volúmenes: I Diagnóstico, II Medidas estructurales,
+      III Plan de Drenaje Pluvial. La presentación de 2022 describe tres sistemas
+      de drenaje (Piura, Castilla y Veintiséis de Octubre). La nota de la ARCC de
+      2023 habla de 21 sistemas y 50 intervenciones (S/ 2 612 millones); el
+      proyecto de la ANIN de 2026 habla de 52 sistemas y 10 paquetes (CUI
+      2667637). No son el mismo objeto. Las cifras de inversión discrepan:
+      S/ 2 900 millones (ARCC 2022), S/ 1 341,3 millones (desglose de prensa) y
+      S/ 2 612 millones (ARCC 2023); no se promedian. Copias completas no
+      oficiales: https://es.scribd.com/document/652487166/Plan-Maestro-de-Drenaje-Pluvial-Piura
+      y https://www.scribd.com/document/680357992/piura-urban-drainage-masterplan.
+
+  - id: arcc-avance-drenaje-2023
+    titulo: ARCC — avance de los proyectos de drenaje pluvial (2023)
+    ambito: [ciudad]
+    institucion: Autoridad para la Reconstrucción con Cambios (ARCC)
+    url: https://www.gob.pe/institucion/rcc/noticias/700510-autoridad-para-la-reconstruccion-con-cambios-agiliza-proyectos-de-accion-rapida-frente-a-las-inundaciones-y-lluvias-en-piura
+    fecha: "2023-02-15"
+    escala: "urbana / distrital"
+    licencia: "documento público; citar"
+    estado: disponible
+    metodo: consulta de la nota institucional
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial, prensa_documentacion_secundaria]
+    periodo: "2023"
+    formato: "nota web; sin datos descargables"
+    descarga: null
+    documento: "Autoridad para la Reconstrucción con Cambios agiliza proyectos de acción rápida frente a las inundaciones y lluvias en Piura"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Es una nota de avance, no el plan ni un dataset. Las cifras de 21 sistemas,
+      50 intervenciones y S/ 2 612 millones son de la nota y no sustituyen el
+      proyecto vigente de la ANIN (CUI 2667637).
+    capas: []
+    notas: >
+      La nota describe 21 sistemas de drenaje urbano con 50 intervenciones y una
+      inversión de S/ 2 612 millones, en el marco del Plan Maestro de 2022.
+
+  - id: contraloria-informe-001-2025-oci
+    titulo: Contraloría — Informe de Orientación de Oficio N.° 001-2025-OCI/7176-SOO
+    ambito: [cuenca, ciudad]
+    institucion: Contraloría General de la República — Órgano de Control Institucional
+    url: https://www.gob.pe/institucion/contraloria/noticias/1126249-retraso-en-la-ejecucion-del-plan-maestro-integral-del-rio-piura-incrementa-riesgo-de-desbordes-ante-eventual-aumento-del-caudal
+    fecha: "2025-03-14"
+    escala: "cuenca / ciudad"
+    licencia: "documento público; citar"
+    estado: disponible
+    metodo: consulta de la nota institucional y del informe de Orientación de Oficio
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2025"
+    formato: "nota web; informe PDF enlazado"
+    descarga: http://apps8.contraloria.gob.pe/SPIC/srvDownload/ViewPDF?CRES_CODIGO=2025CSI717600004&TIPOARCHIVO=ADJUNTO
+    documento: "Informe de Orientación de Oficio N.° 001-2025-OCI/7176-SOO"
+    pagina: "informe"
+    consultado: "2026-12-06"
+    limitaciones: >
+      Es un informe de control, no un estudio hidráulico. Confirma fechas y
+      estado del plan; no publica geometría, modelos ni shapefiles.
+    capas: []
+    notas: >
+      El plan fue concluido y emitido el 18/11/2022. En febrero de 2024 se asignó
+      a la Dirección de Estudios y Obras de la ANIN. En enero de 2025 se comunicó
+      que no continuaría la procura de los estudios de preinversión y se dejó de
+      lado el contrato operativo con el UKDT.
+
+  - id: anin-comunicado-2026-07
+    titulo: ANIN — comunicado sobre el estado de los proyectos para el control integral de inundaciones en la cuenca del río Piura
+    ambito: [cuenca, ciudad]
+    institucion: Autoridad Nacional de Infraestructura (ANIN)
+    url: https://www.gob.pe/institucion/anin/noticias/1414967-comunicado
+    fecha: "2026-07-04"
+    escala: "cuenca / ciudad"
+    licencia: "documento público; citar"
+    estado: disponible
+    metodo: consulta del comunicado institucional
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    publicacion: no_aplica
+    tipo_evidencia: [oficial]
+    periodo: "2026"
+    formato: "web"
+    descarga: null
+    documento: "Comunicado sobre el estado de los proyectos para el control integral de inundaciones en la cuenca del río Piura"
+    consultado: "2026-12-06"
+    limitaciones: >
+      No publica shapefiles, perfil ni expediente. Declara que el Plan Maestro no
+      es un documento habilitante para la ejecución de obras; el proyecto vigente
+      es el CUI 2667637.
+    capas: []
+    notas: >
+      52 sistemas, 10 paquetes, 726 376 habitantes, incluye Catacaos; viabilidad
+      el 26/06/2026. El perfil del río Piura estaba al 95 % y su viabilidad se
+      preveía para el 15/07/2026.
 
   - id: anin-drenaje-2026
-    titulo: ANIN — viabilidad del proyecto de drenaje pluvial de Piura, Castilla, Veintiséis de Octubre y Catacaos
+    titulo: ANIN — viabilidad del proyecto de drenaje pluvial CUI 2667637 (Piura, Castilla, Veintiséis de Octubre y Catacaos)
     ambito: [ciudad]
     institucion: Autoridad Nacional de Infraestructura (ANIN)
     url: https://www.gob.pe/institucion/anin/noticias/1412429-anin-logra-viabilidad-de-proyecto-de-drenaje-pluvial-para-piura-castilla-veintiseis-de-octubre-y-catacaos
@@ -1849,11 +1954,14 @@ fuentes:
     consultado: "2026-12-06"
     limitaciones: >
       No publica shapefiles, perfil ni expediente. Las cifras de 52 sistemas,
-      7 621,23 ha y 726 376 habitantes son de la nota, no de un dataset.
+      7 621,23 ha y 726 376 habitantes son de la nota, no de un dataset. El
+      proyecto amplía el ámbito del Plan Maestro 2022 e incluye Catacaos; no es
+      la ejecución del plan de 2022.
     capas: []
     notas: >
-      Es el instrumento más reciente para dimensionar la brecha de drenaje;
-      no sustituye el inventario de la red existente.
+      CUI 2667637; viabilidad el 26/06/2026; 52 sistemas, 10 paquetes; 7 621,23 ha;
+      726 376 habitantes. Es el proyecto vigente, distinto del Plan Maestro de
+      2022 y del avance de 21 sistemas de 2023.
 
   - id: cenepred-evar-piura-2017
     titulo: CENEPRED — evaluación de riesgo por inundación pluvial y fluvial en el área urbana de Piura (2017)

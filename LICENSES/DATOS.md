@@ -66,7 +66,10 @@ licencia de su fuente original.
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
 | `arcc-plan-drenaje-2022` | ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
-| `anin-drenaje-2026` | ANIN — viabilidad del drenaje pluvial 2026 | documento público; citar | citar; no hay shapefiles |
+| `anin-drenaje-2026` | ANIN — viabilidad del drenaje pluvial CUI 2667637 (2026) | documento público; citar | citar; no hay shapefiles |
+| `arcc-avance-drenaje-2023` | ARCC — avance de drenaje pluvial 2023 | documento público; citar | citar; no es el plan ni un dataset |
+| `contraloria-informe-001-2025-oci` | Contraloría — Informe de Orientación de Oficio N.° 001-2025-OCI/7176-SOO | documento público; citar | citar; no publica geometría |
+| `anin-comunicado-2026-07` | ANIN — comunicado del 04/07/2026 | documento público; citar | citar; no publica shapefiles |
 | `cenepred-evar-piura-2017` | CENEPRED — EVAR Piura 2017 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
 | `cenepred-evar-castilla-2017` | CENEPRED — EVAR Castilla 2017 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
 | `munipiura-plan-operaciones-2024-2026` | Municipalidad de Piura — Plan de Operaciones 2024–2026 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |

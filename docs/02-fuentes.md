@@ -69,8 +69,11 @@ ficha completa está en el catálogo y en [`11-auditoria-fuentes-ampliacion.md`]
 | NASA / JAXA — GPM IMERG Final V07 | lluvia de 30 min a 0,1°; contexto de 2017/2023 | ⚠️ descargable; publicación pendiente | abierta con atribución; confirmar EOSDIS |
 | JRC — GHSL GHS-BUILT-S | superficie construida 100 m, 1975–2030 | ⚠️ descargable; publicación pendiente | CC BY 4.0 |
 | OpenStreetMap — drenaje | auditoría de `drain / ditch / canal`; lámina de contexto | ✅ con reservas | ODbL 1.0; incompleto |
-| ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | 21 sistemas, 50 intervenciones | ✅ documental | documento público; no reutilizar mapas |
-| ANIN — viabilidad del drenaje pluvial 2026 | 52 sistemas, 7 621 ha | ✅ documental | documento público; sin shapefiles |
+| ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | Plan de 2022 en 3 volúmenes; 3 sistemas; no es la obra | ✅ documental | documento público; no reutilizar mapas |
+| ARCC — avance de drenaje pluvial 2023 | 21 sistemas, 50 intervenciones; avance, no el plan | ✅ documental | documento público |
+| ANIN — viabilidad del drenaje pluvial 2026 | CUI 2667637: 52 sistemas, 10 paquetes, 7 621 ha | ✅ documental | documento público; sin shapefiles |
+| ANIN — comunicado del 04/07/2026 | el plan no es habilitante; el proyecto es el CUI 2667637 | ✅ documental | documento público |
+| Contraloría — Informe 001-2025-OCI/7176-SOO | plan concluido el 18/11/2022; procura detenida en enero de 2025 | ✅ documental | documento público |
 | CENEPRED — EVAR Piura 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
 | CENEPRED — EVAR Castilla 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
 | Municipalidad de Piura — Plan de Operaciones 2024–2026 | cuencas ciegas en figuras PDF | ✅ documental | documento público; no digitalizar |

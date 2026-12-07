@@ -43,6 +43,15 @@ test.describe("módulo ciudad", () => {
     await expect(page.locator("#lluvia")).toContainText(
       "No se pueden delimitar depresiones urbanas",
     );
+    await expect(page.locator("#lluvia .note").first()).toContainText(
+      "Plan de 2022 vs. proyecto de 2026",
+    );
+    await expect(page.locator("#lluvia .note").first()).toContainText(
+      "CUI 2667637",
+    );
+    await expect(page.locator("#lluvia .note").first()).toContainText(
+      "52 sistemas",
+    );
     await expect(page.locator("#eventos tbody tr")).toHaveCount(5);
     await expect(page.locator("#eventos")).toContainText("Pluvial + drenaje insuficiente");
     await expect(page.locator("#eventos")).toContainText("No confirmado");

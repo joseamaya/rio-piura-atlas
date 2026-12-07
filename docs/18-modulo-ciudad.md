@@ -170,9 +170,18 @@ LiDAR local, un mapa de depresiones sería un artefacto.
 
 Las compuertas de la sección 9 siguen vigentes. Las fuentes nuevas
 (`imerg-final-v07`, `ghsl-built-s`, `osm-drenaje`, `arcc-plan-drenaje-2022`,
-`anin-drenaje-2026`, `cenepred-evar-piura-2017`, `cenepred-evar-castilla-2017`,
-`munipiura-plan-operaciones-2024-2026`, `udep-drenaje-pluvial-2025`,
-`senamhi-idf-peru`) están en `data/sources.yml` y en `LICENSES/DATOS.md`.
+`arcc-avance-drenaje-2023`, `anin-drenaje-2026`, `anin-comunicado-2026-07`,
+`contraloria-informe-001-2025-oci`, `cenepred-evar-piura-2017`,
+`cenepred-evar-castilla-2017`, `munipiura-plan-operaciones-2024-2026`,
+`udep-drenaje-pluvial-2025`, `senamhi-idf-peru`) están en `data/sources.yml` y
+en `LICENSES/DATOS.md`.
+
+La ficha `arcc-plan-drenaje-2022` se amplió con la fecha de emisión
+(18/11/2022), los tres volúmenes y la cadena contractual. El plan de 2022 **no es
+el proyecto vigente**: la ANIN amplió el ámbito a Catacaos y reorganizó la
+solución en 52 sistemas y 10 paquetes (CUI 2667637), con viabilidad en junio de
+2026. El capítulo `#lluvia` publica un recuadro que separa ambos objetos y no suma
+sus cifras.
 
 ## 12. Registro
 

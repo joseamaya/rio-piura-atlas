@@ -8,7 +8,7 @@ funciona, dónde se desborda y qué se construyó para contenerlo.
 > **Estado:** fase 2.2 completada. El sitio mantiene las capas verificadas (cuenca,
 > subcuencas, red, agua, relieve, cortes transversales y maqueta 3D), la mancha
 > oficial de la inundación de 2017 y las obras esquemáticas de Poechos y el canal
-> Daniel Escobar. El catálogo reúne **67 fuentes** con disponibilidad y tipo de
+> Daniel Escobar. El catálogo reúne **70 fuentes** con disponibilidad y tipo de
 > evidencia. La fase 2.2 auditó las 20 series de SENAMHI y los servicios
 > vectoriales de INGEMMET y la ZEE Piura: ninguna de esas tres fuentes se publicó
 > porque su licencia o su semántica siguen bloqueadas. No se agregaron capas

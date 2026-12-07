@@ -28,6 +28,20 @@ NEW_SOURCES = {
     "pechp-hidrometeorologia-diaria",
     "pechp-topobatimetria-2026",
     "zee-piura-memoria-2012",
+    # Línea pluvial (2026-12-06)
+    "imerg-final-v07",
+    "ghsl-built-s",
+    "osm-drenaje",
+    "arcc-plan-drenaje-2022",
+    "arcc-avance-drenaje-2023",
+    "anin-drenaje-2026",
+    "anin-comunicado-2026-07",
+    "contraloria-informe-001-2025-oci",
+    "cenepred-evar-piura-2017",
+    "cenepred-evar-castilla-2017",
+    "munipiura-plan-operaciones-2024-2026",
+    "udep-drenaje-pluvial-2025",
+    "senamhi-idf-peru",
 }
 
 FUENTES_BLOQUEADAS = {
