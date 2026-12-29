@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 from shapely.geometry import LineString, Point, shape
 
+from etl.check_data import areas_excesivas
 from etl.topology import Tolerances, audit_partition
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +27,40 @@ class TestDatosPublicados(unittest.TestCase):
         cls.red = [shape(f["geometry"]) for f in load("red_hidrica.geojson")["features"]]
         cls.cortes = load("cortes.geojson")["features"]
         cls.perfiles = load("cortes_perfiles.json")
+
+    def test_ciudad_contexto_es_figura_no_mapa_de_riesgo(self):
+        meta = load("ciudad-contexto.json")
+        self.assertEqual(len(meta["bbox"]), 4)
+        self.assertIn("copernicus-ems-emsr199", meta["fuentes"])
+        self.assertIn("No es un mapa de riesgo", meta["limitaciones"])
+        self.assertIn("No usar para evacuación", meta["advertencia"])
+
+    def test_lugares_coinciden_con_su_nodo_osm(self):
+        nodos = json.loads((RAW / "lugares_osm.json").read_text(encoding="utf-8"))["lugares"]
+        lugares = load("lugares.geojson")["features"]
+        self.assertEqual({f["properties"]["nombre"] for f in lugares}, set(nodos))
+        for f in lugares:
+            nodo = nodos[f["properties"]["nombre"]]
+            with self.subTest(f["properties"]["nombre"]):
+                lon, lat = f["geometry"]["coordinates"]
+                self.assertAlmostEqual(lon, nodo["lon"], places=4)
+                self.assertAlmostEqual(lat, nodo["lat"], places=4)
+
+    def test_castilla_esta_al_este_de_piura_y_contigua(self):
+        punto = {
+            f["properties"]["nombre"]: f["geometry"]["coordinates"]
+            for f in load("lugares.geojson")["features"]
+        }
+        delta_lon = punto["Castilla"][0] - punto["Piura"][0]
+        self.assertGreater(delta_lon, 0)
+        self.assertLess(delta_lon, 0.02)  # ~2 km
+
+    def test_areas_excesivas_detecta_la_coma_como_miles(self):
+        self.assertEqual(areas_excesivas("555 477 <small>km²</small>"), ["555 477"])
+        self.assertEqual(areas_excesivas("40 + 73 = 153 825 km²"), ["153 825"])
+        self.assertEqual(areas_excesivas("56.772 km²"), ["56.772"])
+        for bien in ("10 938 km²", "11 022 km²", "56,772 km²", "555,5 km²", "2 326 <small>km²"):
+            self.assertEqual(areas_excesivas(bien), [], bien)
 
     def test_cuenca_y_subcuencas_validas(self):
         self.assertTrue(self.cuenca.is_valid)

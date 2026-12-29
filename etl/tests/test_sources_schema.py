@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 
 from etl.check_data import (
+    AMBITOS,
     DISPONIBILIDADES,
     ESTADOS,
     PUBLICACIONES,
@@ -27,6 +28,20 @@ NEW_SOURCES = {
     "pechp-hidrometeorologia-diaria",
     "pechp-topobatimetria-2026",
     "zee-piura-memoria-2012",
+    # Línea pluvial (2026-12-06)
+    "imerg-final-v07",
+    "ghsl-built-s",
+    "osm-drenaje",
+    "arcc-plan-drenaje-2022",
+    "arcc-avance-drenaje-2023",
+    "anin-drenaje-2026",
+    "anin-comunicado-2026-07",
+    "contraloria-informe-001-2025-oci",
+    "cenepred-evar-piura-2017",
+    "cenepred-evar-castilla-2017",
+    "munipiura-plan-operaciones-2024-2026",
+    "udep-drenaje-pluvial-2025",
+    "senamhi-idf-peru",
 }
 
 FUENTES_BLOQUEADAS = {
@@ -74,6 +89,15 @@ class TestSourcesSchema(unittest.TestCase):
                 self.assertIn(
                     fuente["publicacion"], PUBLICACIONES, fuente["id"]
                 )
+
+    def test_ambito_valido(self):
+        for fuente in self.fuentes:
+            if "ambito" not in fuente:
+                continue
+            self.assertIsInstance(fuente["ambito"], list, fuente["id"])
+            self.assertTrue(fuente["ambito"], fuente["id"])
+            for valor in fuente["ambito"]:
+                self.assertIn(valor, AMBITOS, fuente["id"])
 
     def test_fuentes_bloqueadas(self):
         for fid in FUENTES_BLOQUEADAS:

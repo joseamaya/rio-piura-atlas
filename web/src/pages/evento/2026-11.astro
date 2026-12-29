@@ -1,0 +1,547 @@
+---
+import Base from "../../layouts/Base.astro";
+import { withBase } from "../../lib/url";
+import "../../styles/editorial.css";
+---
+
+<Base
+  title="Lluvias extremas en Piura y Tumbes"
+  description="Registro documental del evento de lluvias extremas del 26 y 27 de noviembre de 2026 en Piura y Tumbes: qué se sabe, qué falta y enlaces oficiales. No es un sistema de alerta."
+>
+  <main id="main" class="wide">
+    <div class="container">
+      <header class="page-hero">
+        <p class="kicker">Registro documental · 26–27/11/2026</p>
+        <h1>Lluvias extremas en Piura y Tumbes</h1>
+        <p class="lead">
+          Entre la tarde del jueves 26 y la mañana del viernes 27 de noviembre
+          de 2026, lluvias de intensidad extrema anegaron calles de Piura,
+          Castilla y Veintiséis de Octubre, activaron quebradas en la sierra y
+          obligaron a preparar un albergue temporal. Este es un registro
+          documental de lo que las fuentes públicas permiten afirmar; no es un
+          sistema de alerta ni una guía de evacuación.
+        </p>
+        <div class="hero-foot">
+          <span class="status documented"><span class="mark"></span>documentado</span>
+          <span class="status pending"><span class="mark"></span>cifras preliminares</span>
+          <span class="status pending"><span class="mark"></span>sin mapa urbano oficial</span>
+        </div>
+      </header>
+
+      <div class="note warn" id="emergencia-continua" style="margin-top:28px;">
+        <div class="note-title">La emergencia no terminó en noviembre</div>
+        <p>
+          Este registro cubre solo el 26 y 27 de noviembre. Las lluvias siguieron en
+          diciembre y <strong>el río Piura se desbordó en Tambogrande el 26 de
+          diciembre</strong> (<a href={withBase("/fuentes#eltiempo-tambogrande-2026-12-26")}>El Tiempo</a>).
+          El 28 de diciembre, con el río por encima del umbral naranja en la ciudad,
+          el Gobierno Regional y el PECHP pidieron a quienes viven cerca del cauce
+          trasladarse a zonas seguras
+          (<a href={withBase("/fuentes#infobae-rio-piura-2026-12-28")}>Infobae</a>).
+        </p>
+        <p class="source-line" style="margin-top:8px;">
+          Situación al 28/12/2026; puede haber cambiado. Consulta los canales
+          oficiales, no esta página.
+        </p>
+      </div>
+
+      <div class="note warn">
+        <div class="note-title">No es una alerta ni una guía de evacuación</div>
+        <p>
+          La alerta vigente y las instrucciones las emiten
+          <a href="https://www.senamhi.gob.pe/?p=avisos-meteorologicos">SENAMHI</a>,
+          <a href="https://portal.indeci.gob.pe/emergencias/">INDECI / COEN</a> y la
+          <a href="https://www.gob.pe/munipiura">Municipalidad Provincial de Piura</a>.
+          Este atlas solo ordena lo publicado, con su fecha y su fuente. No emite
+          avisos, no pronostica y no reemplaza a ninguna autoridad.
+        </p>
+        <p class="source-line" style="margin-top:8px;">
+          Última revisión: 28/12/2026. Si una cifra cambia, se actualiza con su fuente.
+        </p>
+      </div>
+
+      <div class="note">
+        <div class="note-title">«Meganiño» no es el término oficial</div>
+        <p>
+          En noviembre, el ENFEN mantenía el estado de <strong>«Alerta de El Niño
+          Costero»</strong> y describía una magnitud <strong>extraordinaria</strong>
+          hasta febrero de 2027. El 14 de diciembre estimó que, durante el verano,
+          superaría en intensidad a otros eventos extraordinarios. «Meganiño» es una etiqueta de prensa y redes. El atlas usa el
+          término oficial y enlaza el
+          <a href={withBase("/fuentes#enfen-comunicado-20-2026")}>comunicado N.° 20-2026</a>
+          y el <a href={withBase("/fuentes#enfen-comunicado-22-2026")}>N.° 22-2026</a>.
+        </p>
+      </div>
+
+      <section class="chapter" id="que-paso">
+        <div class="chapter-head">
+          <div class="chapter-year">01</div>
+          <div>
+            <div class="chapter-kicker">Lo confirmado</div>
+            <h2>Una tormenta de récord, una ciudad que no drena</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              El aviso meteorológico <strong>N.° 486-2026</strong> declaró alerta
+              roja para Piura y Tumbes del viernes 27 al domingo 29 de noviembre.
+              La lluvia del jueves 26 llegó con truenos, ráfagas y acumulados que
+              el SENAMHI calificó como récord: <strong>143 litros por metro
+              cuadrado en Miraflores</strong> y <strong>109 en Mallares</strong>.
+              Fue un récord para un mes de noviembre
+              (<a href={withBase("/fuentes#comercio-piura-2026-12-03")}>El Comercio</a>). Dos
+              semanas después, entre el 10 y el 11 de diciembre, la misma estación midió
+              <strong>150,4</strong> (<a href={withBase("/fuentes#andina-lluvia-2026-12-11")}>Andina, con datos de SENAMHI</a>).
+            </p>
+            <p>
+              En la ciudad, los reportes describen calles anegadas en el centro,
+              Castilla y Veintiséis de Octubre; la urbanización
+              <strong>Ignacio Merino</strong> con unas <strong>700 familias
+              afectadas</strong> y agua de hasta <strong>1,5 m</strong> en algunos
+              sectores; también Los Olivos, Los Tallanes, el campus de la UNP y la
+              sede de la Región Policial. La Municipalidad e INDECI alistaron el
+              albergue temporal <strong>Los Algarrobos</strong>, con 26 carpas y
+              capacidad para unas 130 personas.
+            </p>
+            <p>
+              Al 17 de diciembre, la Municipalidad había empadronado
+              <strong>645 familias</strong> solo en Ignacio Merino y
+              <strong>1 143 viviendas</strong> en trece sectores del distrito de
+              Piura, 1 141 de ellas consideradas inhabitables. Es el acumulado de la
+              temporada, no el daño de una sola noche
+              (<a href={withBase("/fuentes#munipiura-empadronamiento-2026-12")}>Municipalidad</a>).
+            </p>
+            <p>
+              En <strong>Catacaos</strong>, el COEN registra aniegos y la activación
+              de cuencas ciegas el 26, y el desborde de una parte del
+              <strong>dren Sechura</strong> el 27, que afectó a La Legua, San Jacinto
+              y Simbilá. Es un desborde de dren, no del río
+              (<a href={withBase("/fuentes#indeci-coen-catacaos-2026-11")}>COEN</a>).
+            </p>
+            <p>
+              En la sierra, al menos <strong>diez quebradas</strong> se activaron
+              en Morropón, Ayabaca y Huancabamba, con afectación de rutas. En
+              Sapillica (Ayabaca), el COEN identifica las quebradas Coletas, Timbes
+              Huabal y Huancan (<a href={withBase("/fuentes#indeci-coen-sapillica-2026-11")}>COEN</a>). Es un
+              fenómeno distinto de la inundación urbana, aunque ambos ocurran en
+              la misma región y en las mismas horas.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status documented"><span class="mark"></span>documentado</span>
+            <span class="status pending"><span class="mark"></span>preliminar</span>
+            <p class="margin-note">
+              <strong>Cifras:</strong> la lluvia y las quebradas provienen de
+              SENAMHI y de la cobertura de prensa; el albergue, de la nota
+              municipal. <a href={withBase("/fuentes#infobae-piura-2026-11-27")}>Ver ficha de prensa</a>.
+            </p>
+            <p class="margin-note">
+              <strong>Límite:</strong> los reportes del COEN que cubren el 26 y 27/11
+              son por distrito. No localizamos una cifra oficial única de
+              damnificados para este evento.
+            </p>
+          </aside>
+        </div>
+
+        <div class="chapter-data">
+          <div>
+            <div class="v">143 <small>L/m²</small></div>
+            <div class="l">Miraflores · récord para noviembre</div>
+            <div class="s">SENAMHI, difundido por prensa. Cifra preliminar.</div>
+          </div>
+          <div>
+            <div class="v">10</div>
+            <div class="l">quebradas activadas</div>
+            <div class="s">Morropón, Ayabaca y Huancabamba.</div>
+          </div>
+          <div>
+            <div class="v">645</div>
+            <div class="l">familias empadronadas en Ignacio Merino</div>
+            <div class="s">Municipalidad, al 17/12. Acumulado de la temporada.</div>
+          </div>
+          <div>
+            <div class="v">130</div>
+            <div class="l">personas · capacidad del albergue</div>
+            <div class="s">26 carpas en Los Algarrobos. Capacidad, no ocupación.</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Balances oficiales posteriores al evento" style="margin-top:28px;">
+          <table>
+            <caption>Balances publicados después del evento. Usan periodos y ámbitos distintos: no se suman ni se comparan entre sí.</caption>
+            <thead>
+              <tr><th>Corte</th><th>Ámbito y periodo</th><th>Balance</th><th>Fuente</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>30/11/2026</td>
+                <td>Distrito de Catacaos · 26 y 27/11</td>
+                <td>64 personas damnificadas y 63 afectadas; 13 viviendas afectadas, 17 inhabitables y 1 destruida. En evaluación.</td>
+                <td><a href={withBase("/fuentes#indeci-coen-catacaos-2026-11")}>COEN N.º 16696</a></td>
+              </tr>
+              <tr>
+                <td>03/12/2026</td>
+                <td>Distrito de Sapillica · 26/11</td>
+                <td>15 personas damnificadas y 277 afectadas; 90 viviendas afectadas y 9 inhabitables. En actualización.</td>
+                <td><a href={withBase("/fuentes#indeci-coen-sapillica-2026-11")}>COEN N.° 16904</a></td>
+              </tr>
+              <tr>
+                <td>03/12/2026</td>
+                <td>Región Piura · desde octubre</td>
+                <td>1 398 personas damnificadas y 10 698 afectadas; 5 323 viviendas dañadas.</td>
+                <td><a href={withBase("/fuentes#comercio-piura-2026-12-03")}>INDECI, en El Comercio</a></td>
+              </tr>
+              <tr>
+                <td>23/12/2026</td>
+                <td>Región Piura · desde el 26/11</td>
+                <td>Poco más de 40 000 personas entre afectadas y damnificadas; balance preliminar.</td>
+                <td><a href={withBase("/fuentes#canaln-balance-2026-12-23")}>INDECI Piura, en Canal N</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chapter" id="como-se-lee">
+        <div class="chapter-head">
+          <div class="chapter-year">02</div>
+          <div>
+            <div class="chapter-kicker">Cuatro categorías</div>
+            <h2>No todo lo que se ve como inundación es el río</h2>
+          </div>
+        </div>
+        <div class="chapter-prose">
+          <p>
+            El módulo de ciudad separa cuatro formas de inundarse. Aplicadas a
+            este evento, evitan una conclusión fácil pero falsa: que todo fue un
+            desborde del río Piura.
+          </p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Lectura del evento por categorías de inundación">
+          <table>
+            <caption>Lectura del evento del 26–27/11/2026 con las cuatro categorías de INDECI 2009.</caption>
+            <thead>
+              <tr><th>Categoría</th><th>Qué muestra este evento</th><th>Qué no dice</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Lluvia local</td>
+                <td>143 L/m² en Miraflores y 109 en Mallares; anegamientos por acumulación en calles y viviendas.</td>
+                <td>No es un desborde del río ni una prueba de que el cauce haya salido.</td>
+              </tr>
+              <tr>
+                <td>Drenaje insuficiente</td>
+                <td>Reportes de calles anegadas, ingreso de agua a viviendas y fallas de desagüe en Ignacio Merino, Los Olivos y otros sectores. En Catacaos se desbordó una parte del dren Sechura.</td>
+                <td>No dice si la red falló en toda la ciudad; falta el parte técnico municipal.</td>
+              </tr>
+              <tr>
+                <td>Escorrentía y quebradas</td>
+                <td>Al menos diez quebradas activadas en Morropón, Ayabaca y Huancabamba, con rutas afectadas.</td>
+                <td>No es la inundación urbana de Piura; son cuencas y tiempos distintos.</td>
+              </tr>
+              <tr>
+                <td>Desborde fluvial</td>
+                <td>No confirmado para el 26 y 27/11 en las fuentes revisadas. Sí hubo un desborde posterior, en Tambogrande, el 26/12.</td>
+                <td>Un anegamiento no prueba que el río se desbordó; hay que mirar el caudal y el umbral.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line" style="margin-top:14px;">
+          Marco de las cuatro categorías: INDECI / OEA / PNUD, <em>Mapa de peligros
+          de la ciudad de Piura</em> (2009). <a href={withBase("/ciudad")}>Ver el módulo ciudad</a>.
+        </p>
+      </section>
+
+      <section class="chapter" id="rio">
+        <div class="chapter-head">
+          <div class="chapter-year">03</div>
+          <div>
+            <div class="chapter-kicker">El río, aparte</div>
+            <h2>Los umbrales que separan el susto del desborde</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              La lluvia urbana puede inundar sin que el río llegue a su umbral.
+              Para no confundir una cosa con otra, SENAMHI publicó umbrales de
+              caudal por punto de control. Son la referencia para leer el río;
+              no son una predicción.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status documented"><span class="mark"></span>documentado</span>
+            <p class="margin-note">
+              <strong>Fuente:</strong> SENAMHI, umbrales del río Piura, 02/11/2026.
+              <a href={withBase("/fuentes#senamhi-umbrales-piura-2026")}>Ver ficha</a>.
+            </p>
+            <p class="margin-note">
+              <strong>No se publica un caudal actual:</strong> cambia cada hora.
+              Consulta el monitoreo de SENAMHI/ANA y los reportes del COER.
+            </p>
+          </aside>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Umbrales hidrológicos del río Piura">
+          <table>
+            <caption>Umbrales de caudal (m³/s) por punto de control. No son una predicción.</caption>
+            <thead>
+              <tr><th>Punto de control</th><th>Amarilla</th><th>Naranja</th><th>Roja</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sánchez Cerro (Piura)</td><td class="num">900</td><td class="num">1 300</td><td class="num">1 900</td></tr>
+              <tr><td>Tambogrande</td><td class="num">500</td><td class="num">700</td><td class="num">1 200</td></tr>
+              <tr><td>Chulucanas · Puente Ñácara</td><td class="num">500</td><td class="num">800</td><td class="num">1 100</td></tr>
+              <tr><td>Puente Salitral</td><td class="num">370</td><td class="num">420</td><td class="num">560</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line" style="margin-top:14px;">
+          Umbrales validados en la Mesa Técnica del 25/08/2026 (Acta Técnica
+          N.° 03-2026-COER-PIURA). El atlas no afirma que el río se haya desbordado
+          el 26 o 27/11. El desborde documentado es posterior: Tambogrande, 26/12/2026
+          (<a href={withBase("/fuentes#eltiempo-tambogrande-2026-12-26")}>El Tiempo</a>).
+        </p>
+      </section>
+
+      <section class="chapter" id="que-falta">
+        <div class="chapter-head">
+          <div class="chapter-year">04</div>
+          <div>
+            <div class="chapter-kicker">El mapa de lo que falta</div>
+            <h2>Lo que todavía no se puede mapear</h2>
+          </div>
+        </div>
+        <div class="chapter-prose">
+          <p>
+            La emergencia produce mucha información, pero no toda es un dato
+            georreferenciado. Esta tabla separa lo que existe de lo que falta.
+            No se rellena con geometría inventada.
+          </p>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Datos disponibles y faltantes del evento">
+          <table>
+            <caption>Estado de los datos del evento al 28/12/2026.</caption>
+            <thead>
+              <tr><th>Dato</th><th>Estado</th><th>Custodio</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Reporte consolidado del pico del 26/11</td>
+                <td>Hay reportes del COEN por distrito; no localizamos uno que consolide el evento en la ciudad o la región.</td>
+                <td>INDECI / COEN</td>
+              </tr>
+              <tr>
+                <td>Capa de calles inundadas</td>
+                <td>No hay una capa oficial localizada para este evento.</td>
+                <td>Municipalidad / INDECI</td>
+              </tr>
+              <tr>
+                <td>Albergues georreferenciados</td>
+                <td>La nota municipal informa el coliseo, pero no publica coordenadas.</td>
+                <td>Municipalidad / INDECI</td>
+              </tr>
+              <tr>
+                <td>Rutas de evacuación</td>
+                <td>Existe un plan municipal 2023–2025; no hay una capa pública vigente.</td>
+                <td>Municipalidad / INDECI</td>
+              </tr>
+              <tr>
+                <td>Cuencas ciegas</td>
+                <td>El plan de CENEPRED menciona siete en el distrito de Piura; sin shapefile público.</td>
+                <td>Municipalidad / CENEPRED</td>
+              </tr>
+              <tr>
+                <td>Caudal del río en tiempo real</td>
+                <td>Dato oficial en vivo; el atlas no lo copia ni lo congela.</td>
+                <td>SENAMHI / ANA / PECHP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="source-line" style="margin-top:14px;">
+          El plan municipal y el plan de CENEPRED ya están en el catálogo:
+          <a href={withBase("/fuentes#munipiura-plan-contingencia-2023-2025")}>Plan de contingencia 2023–2025</a> ·
+          <a href={withBase("/fuentes#cenepred-plan-grd-piura-2023-2030")}>Plan GRD Piura 2023–2030</a>.
+          Se auditarán antes de publicar cualquier geometría.
+        </p>
+      </section>
+
+      <section class="chapter" id="como-ayuda">
+        <div class="chapter-head">
+          <div class="chapter-year">05</div>
+          <div>
+            <div class="chapter-kicker">El papel del atlas</div>
+            <h2>Explicar, enlazar y registrar; no alertar</h2>
+          </div>
+        </div>
+        <div class="chapter-body">
+          <div class="chapter-prose">
+            <p>
+              El atlas no puede decir si va a llover mañana ni qué calle evacuar.
+              Sí puede explicar por qué se inunda una ciudad plana, separar las
+              cuatro causas, comparar con 2017 y dejar un registro fechado de lo
+              que dijeron las fuentes oficiales.
+            </p>
+            <p>
+              Si una institución publica los shapefiles de calles inundadas,
+              albergues, rutas o cuencas ciegas, el atlas puede incorporarlos con
+              escala, fecha, método y licencia. Mientras no existan, se dice que
+              no existen.
+            </p>
+            <p>
+              Para una decisión operativa —una ruta, un refugio, una alerta— usa
+              los canales oficiales. Este registro es contexto, no instrucción.
+            </p>
+          </div>
+          <aside class="chapter-margin">
+            <span class="status pending"><span class="mark"></span>no operativo</span>
+            <p class="margin-note">
+              <strong>En emergencia:</strong>
+              <a href="https://www.senamhi.gob.pe/?p=avisos-meteorologicos">SENAMHI</a>,
+              <a href="https://portal.indeci.gob.pe/emergencias/">INDECI / COEN</a> y
+              <a href="https://www.gob.pe/munipiura">Municipalidad de Piura</a>.
+            </p>
+            <p class="margin-note">
+              <strong>Contexto:</strong> <a href={withBase("/ciudad")}>Piura y Castilla, cuatro formas de inundarse</a> ·
+              <a href={withBase("/ciudad#lluvia")}>por qué la ciudad se inunda sin desborde</a> ·
+              <a href={withBase("/escenarios")}>eventos de 1983, 1998 y 2017</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="chapter" id="enlaces">
+        <div class="chapter-head">
+          <div class="chapter-year">06</div>
+          <div>
+            <div class="chapter-kicker">Para seguir</div>
+            <h2>Enlaces oficiales y una nota de prensa</h2>
+          </div>
+        </div>
+        <ul class="event-links">
+          <li>
+            <span class="event-link-label">SENAMHI · avisos vigentes</span>
+            <a href="https://www.senamhi.gob.pe/?p=avisos-meteorologicos">Avisos meteorológicos</a>
+            <span class="event-link-note">El aviso N.° 486-2026, el de este evento, rigió del 27 al 29/11.</span>
+          </li>
+          <li>
+            <span class="event-link-label">SENAMHI · umbrales del río</span>
+            <a href="https://www.gob.pe/institucion/senamhi/noticias/1467344-senamhi-da-a-conocer-umbrales-de-inundacion-en-la-cuenca-del-rio-piura">Umbrales por punto de control</a>
+          </li>
+          <li>
+            <span class="event-link-label">ENFEN · contexto climático</span>
+            <a href="https://enfen.imarpe.gob.pe/2026/11/13/comunicado-oficial-enfen-n20-2026">Comunicado Oficial N.° 20-2026</a>
+          </li>
+          <li>
+            <span class="event-link-label">ENFEN · actualización del 14/12</span>
+            <a href="https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026">Comunicado Oficial N.° 22-2026</a>
+          </li>
+          <li>
+            <span class="event-link-label">INDECI / COEN · emergencias</span>
+            <a href="https://portal.indeci.gob.pe/emergencias/">Reportes preliminares y complementarios</a>
+          </li>
+          <li>
+            <span class="event-link-label">Municipalidad de Piura · albergue</span>
+            <a href="https://www.gob.pe/institucion/munipiura/noticias/1481911-municipalidad-de-piura-e-indeci-habilitaran-albergue-temporal-en-los-algarrobos-ante-emergencias-por-lluvias">Albergue temporal Los Algarrobos</a>
+          </li>
+          <li>
+            <span class="event-link-label">Municipalidad de Piura · plan</span>
+            <a href="https://www.gob.pe/institucion/munipiura/informes-publicaciones/8789333-plan-de-contingencia-ante-lluvias-intensas-de-la-provincia-de-piura-2023-2025">Plan de contingencia 2023–2025</a>
+          </li>
+          <li>
+            <span class="event-link-label">CENEPRED · plan regional</span>
+            <a href="https://sigrid.cenepred.gob.pe/sigridv3/storage/biblioteca//17408_plan-de-prevencion-y-reduccion-del-riesgo-de-desastres-frente-a-peligros-de-origen-natural-2023-2030.pdf">Plan GRD Piura 2023–2030</a>
+          </li>
+          <li>
+            <span class="event-link-label">Prensa · cobertura del evento</span>
+            <a href="https://www.infobae.com/peru/2026/11/26/piura-bajo-agua-lluvias-extremas-inundan-el-centro-de-la-ciudad-y-activan-quebradas">Infobae, 27/11/2026</a>
+            <span class="event-link-note">Cifras preliminares; no sustituye un reporte oficial.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="evidence" aria-labelledby="fuentes-evento">
+        <div class="evidence-head">
+          <h3 id="fuentes-evento">Fuentes de este registro</h3>
+          <span class="source-line">Todas enlazan a su ficha</span>
+        </div>
+        <ul class="event-sources">
+          <li><a href={withBase("/fuentes#senamhi-aviso-486-2026")}>SENAMHI — Aviso Meteorológico N.° 486-2026</a>.</li>
+          <li><a href={withBase("/fuentes#senamhi-umbrales-piura-2026")}>SENAMHI — umbrales hidrológicos del río Piura</a>.</li>
+          <li><a href={withBase("/fuentes#enfen-comunicado-20-2026")}>ENFEN — Comunicado Oficial N.° 20-2026</a>.</li>
+          <li><a href={withBase("/fuentes#indeci-coen-piura-2026-11")}>INDECI / COEN — reportes por lluvias en Piura, noviembre 2026</a>.</li>
+          <li><a href={withBase("/fuentes#munipiura-albergue-2026-11")}>Municipalidad de Piura — albergue Los Algarrobos</a>.</li>
+          <li><a href={withBase("/fuentes#munipiura-plan-contingencia-2023-2025")}>Municipalidad de Piura — Plan de contingencia 2023–2025</a>.</li>
+          <li><a href={withBase("/fuentes#cenepred-plan-grd-piura-2023-2030")}>CENEPRED — Plan GRD Piura 2023–2030</a>.</li>
+          <li><a href={withBase("/fuentes#infobae-piura-2026-11-27")}>Infobae — cobertura del 27/11/2026</a> (prensa; cifras preliminares).</li>
+          <li><a href={withBase("/fuentes#indeci-coen-catacaos-2026-11")}>INDECI / COEN — Catacaos, reporte N.º 16696</a>.</li>
+          <li><a href={withBase("/fuentes#indeci-coen-sapillica-2026-11")}>INDECI / COEN — Sapillica, reporte N.° 16904</a>.</li>
+          <li><a href={withBase("/fuentes#munipiura-empadronamiento-2026-12")}>Municipalidad de Piura — empadronamiento al 17/12/2026</a>.</li>
+          <li><a href={withBase("/fuentes#enfen-comunicado-22-2026")}>ENFEN — Comunicado Oficial N.° 22-2026</a>.</li>
+          <li><a href={withBase("/fuentes#comercio-piura-2026-12-03")}>El Comercio — balance de INDECI, 03/12/2026</a> (prensa).</li>
+          <li><a href={withBase("/fuentes#andina-lluvia-2026-12-11")}>Andina — lluvia del 10 y 11/12/2026</a> (prensa).</li>
+          <li><a href={withBase("/fuentes#canaln-balance-2026-12-23")}>Canal N — balance de INDECI Piura, 23/12/2026</a> (prensa; preliminar).</li>
+          <li><a href={withBase("/fuentes#eltiempo-tambogrande-2026-12-26")}>El Tiempo — desborde en Tambogrande, 26/12/2026</a> (prensa).</li>
+          <li><a href={withBase("/fuentes#infobae-rio-piura-2026-12-28")}>Infobae — crecida del río, 28/12/2026</a> (prensa).</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <style>
+    .note a {
+      color: var(--brand);
+    }
+    .event-links,
+    .event-sources {
+      list-style: none;
+      margin: 20px 0 0;
+      padding: 0;
+      border-top: 2px solid var(--ink);
+    }
+    .event-links li {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 6px 24px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .event-link-label {
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .event-links a,
+    .event-sources a {
+      color: var(--brand);
+    }
+    .event-link-note {
+      grid-column: 2;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .event-sources {
+      display: grid;
+      gap: 8px;
+      padding-top: 12px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    @media (max-width: 640px) {
+      .event-links li {
+        grid-template-columns: 1fr;
+      }
+      .event-link-note {
+        grid-column: 1;
+      }
+    }
+  </style>
+</Base>

@@ -1,0 +1,72 @@
+---
+import { withBase } from "../lib/url";
+---
+
+<a class="event-banner" href={withBase("/evento/2026-11")}>
+  <span class="event-kicker">Evento documentado · 26–27/11/2026</span>
+  <span class="event-title">Lluvias extremas en Piura y Tumbes</span>
+  <span class="event-text">
+    La emergencia siguió en diciembre, con desborde del río en Tambogrande. Registro y
+    enlaces oficiales; no es un sistema de alerta.
+  </span>
+  <span class="event-arrow">Leer el registro →</span>
+</a>
+
+<style>
+  .event-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    align-items: center;
+    margin: 28px 0 0;
+    padding: 14px 0 15px;
+    border-top: 2px solid var(--clay);
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+  }
+  .event-kicker {
+    grid-column: 1;
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .event-title {
+    grid-column: 1;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .event-text {
+    grid-column: 1;
+    max-width: 64ch;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .event-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--brand);
+    white-space: nowrap;
+  }
+  .event-banner:hover .event-title {
+    color: var(--brand);
+  }
+  @media (max-width: 640px) {
+    .event-banner {
+      grid-template-columns: 1fr;
+    }
+    .event-arrow {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 6px;
+    }
+  }
+</style>

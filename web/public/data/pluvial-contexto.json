@@ -1,0 +1,29 @@
+{
+  "archivo": "pluvial-contexto.jpg",
+  "bbox": [
+    -80.85,
+    -5.43,
+    -80.52,
+    -5.14
+  ],
+  "ancho": 1200,
+  "alto": 1225,
+  "crs": "EPSG:4326",
+  "escala_aproximada": "no aplica: figura de contexto, no cartografía a escala",
+  "fuentes": [
+    "copernicus-dem-30",
+    "copernicus-ems-emsr199",
+    "osm-drenaje",
+    "osm-lugares"
+  ],
+  "metodo": "composición estática: relieve Copernicus DEM (DSM 30 m), mancha EMSR199 (unión de observaciones), drenaje OSM discontinuo y nodos de localidad; sin geometría nueva",
+  "limitaciones": "No es un mapa de riesgo. El relieve es un DSM de 30 m que incluye edificios y vegetación; no sirve para derivar depresiones urbanas. El drenaje es colaborativo e incompleto: mezcla riego y drenaje pluvial y no es la red oficial. La mancha de 2017 no resuelve calles ni lluvia local.",
+  "advertencia": "No usar para evacuación ni para decisiones operativas. No se dibujan cuencas ciegas, depresiones ni rutas de escorrentía porque no hay geometría oficial pública.",
+  "auditoria_drenaje": {
+    "tramos": 217,
+    "longitud_km": 308.9,
+    "tramos_con_nombre": 16,
+    "timestamp_osm": "2026-07-28T02:16:18Z",
+    "advertencia": "Digitalización colaborativa e incompleta; mezcla riego y drenaje pluvial; no es la red oficial ni un inventario municipal."
+  }
+}

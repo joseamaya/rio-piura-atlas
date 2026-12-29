@@ -74,6 +74,7 @@
   line-height: 1.45;
   color: var(--muted);
 }
+.map-app label + #rios-nota { margin-top: 7px; }
 .map-app .layer-kind {
   font-size: 0.56rem;
   letter-spacing: 0.08em;
@@ -379,6 +380,7 @@ body.corte-open .map-app .mobile-legend { display: none; }
   pointer-events: none;
 }
 .map-app .city .dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--ink); margin-right: 4px; vertical-align: middle; box-shadow: 0 0 0 2px var(--paper); }
+.map-app .city.city-left .dot { margin-left: 4px; margin-right: 0; }
 .map-app .city[data-jerarquia="1"] { font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
 .map-app .city[data-jerarquia="1"] .dot { width: 5px; height: 5px; }
 .map-app .city[data-jerarquia="3"] { font-size: 9.5px; color: var(--muted); }

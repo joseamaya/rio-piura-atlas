@@ -72,7 +72,9 @@ del terreno es una **rampa hipsométrica**: indica altitud, no cobertura vegetal
 ### Red hídrica
 HydroRIVERS, filtrada por área aportante y **recortada con intersección geométrica
 exacta** contra la cuenca ANA. En la llanura el DEM no resuelve el cauce: el trazo
-procede del vector, no del ráster. En la maqueta la red se eleva 45 m sobre el terreno
+procede del vector, no del ráster. La línea alcanza la costa cerca de Sechura porque
+así la modela HydroRIVERS; no indica que el río desemboque hoy en el mar, y el mapa lo
+advierte junto a la capa y en la ficha de cada tramo. En la maqueta la red se eleva 45 m sobre el terreno
 para que se lea; no es una cota real.
 
 ### Cortes transversales

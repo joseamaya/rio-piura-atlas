@@ -104,6 +104,8 @@ Salidas nuevas de `build_layers.py`:
   publicada en UTM y geodésica.
 - `web/public/data/obras.geojson` — Poechos y canal Daniel Escobar, esquemáticos.
 - `web/public/data/flood_2017.jpg` — figura estática para `/escenarios`.
+- `data/raw/lugares_osm.json` — nodos de localidad (`download_osm_places.py --force`);
+  `build_layers.py` lee de aquí las coordenadas de `lugares.geojson`.
 
 La mancha requiere `data/raw/emsr199/`; si falta, `build_layers.py` omite esa capa y
 conserva el GeoJSON ya publicado. Los ZIP oficiales no se versionan.

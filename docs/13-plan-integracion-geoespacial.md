@@ -324,3 +324,39 @@ Condiciones de la ruta de 2002:
 La segunda candidata es la **coherencia cromática 3D/2D**. Quedan diferidas la
 geología, la susceptibilidad, la infraestructura y las manchas de 1983/1998 hasta
 que lleguen licencias o geometrías oficiales.
+
+## 13. Módulo ciudad (2026-11-27)
+
+Se abre un módulo documental de ciudad para Piura y Castilla (`/ciudad`). No es
+una fase cartográfica: publica las cuatro categorías de inundación de INDECI 2009,
+explica qué es una cuenca ciega y declara los tres vacíos (cuencas ciegas, zonas
+de inundación urbana y evacuación). La figura de contexto compone la mancha de
+2017, la red derivada de HydroRIVERS y los nodos de localidad de OSM; no crea
+geometría nueva.
+
+Las capas urbanas siguen sujetas a las compuertas de la sección 10. Para
+incorporarlas hace falta un vector oficial con escala, fecha, CRS, método y
+licencia, o una reconstrucción documentada con puntos de control y RMSE. Las rutas
+de evacuación no se publican sin un plan oficial vigente. Ver
+`docs/18-modulo-ciudad.md`.
+
+## 14. Línea pluvial (2026-12-06)
+
+Se abre la línea de inundaciones pluviales dentro de `/ciudad`, documentada en
+`docs/20`. No agrega una capa urbana ni un segundo visor. Publica una tabla de
+eventos, una figura de límites y una lámina de contexto.
+
+Evaluación de las candidatas:
+
+| Candidata | Fuente | ¿Geometría? | Escala | Licencia | Decisión |
+|---|---|---|---|---|---|
+| Lluvia de episodios | IMERG Final V07 | No; serie derivada | 0,1° (~10 km), 30 min | Abierta con atribución; confirmar EOSDIS | **Diferir** hasta confirmar; no publicar serie |
+| Superficie construida | GHSL GHS-BUILT-S | Ráster | 100 m, 1975–2030 | CC BY 4.0 | **Evaluar**; no es impermeabilidad |
+| Drenaje colaborativo | OSM `drain / ditch / canal` | Líneas | Variable; incompleta | ODbL 1.0 | **Solo lámina y auditoría**; no capa oficial |
+| Drenaje oficial | ARCC 2022 / ANIN 2026 | No hay shapefile | Urbana | Documento público | **Solicitar**; no digitalizar |
+| Cuencas ciegas | INDECI 2009 / CENEPRED 2017 | PDF/JPG | Urbana | Sin licencia explícita | **Documental**; no digitalizar |
+| Depresiones / escorrentía | DEM Copernicus | Derivable, no fiable | 30 m / 143 m / 467 m | Libre con atribución | **No**; error > pendiente |
+
+La compuerta es la misma de la sección 10: sin escala, fecha, CRS, método y
+licencia, no hay capa. La línea se queda en documental y analítica hasta que
+lleguen drenaje oficial, cuencas ciegas o un DTM/LiDAR local.

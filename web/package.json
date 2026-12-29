@@ -10,6 +10,7 @@
     "check": "astro check",
     "check:links": "node scripts/check-links.mjs",
     "check:a11y": "node scripts/a11y.mjs",
+    "capture": "node scripts/capture-figures.mjs",
     "test:e2e": "playwright test",
     "verify": "npm run check && npm run build && npm run check:links && npm run check:a11y && npm run test:e2e"
   },

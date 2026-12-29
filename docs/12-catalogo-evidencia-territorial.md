@@ -76,6 +76,19 @@ ser más valioso que una capa `validada` de baja resolución.
 | `cortes.geojson` | `copernicus-dem-30` | `validada` | Perfiles de referencia a resolución efectiva |
 | `flood_2017.geojson` | `copernicus-ems-emsr199` | `validada` | Unión de observaciones, no mancha simultánea |
 | `obras.geojson` | `obras-esquematicas` | `validada` | Punto en el dique y recta de referencia; interpretación |
+| `ciudad-contexto.jpg` | `copernicus-ems-emsr199` + `hydrorivers` + `osm-lugares` | `validada` | Figura de contexto del módulo ciudad; no es una capa nueva ni un mapa de riesgo |
+| `pluvial-contexto.jpg` | `copernicus-dem-30` + `copernicus-ems-emsr199` + `osm-drenaje` + `osm-lugares` | `validada` / `descargable` | Lámina de contexto pluvial; el drenaje OSM es incompleto y no es la red oficial; no crea geometría |
+
+El módulo `/ciudad` no agrega geometría. La figura `ciudad-contexto.jpg` compone
+capas ya publicadas para mostrar que la mancha de 2017 se detiene al sur del casco
+urbano y no resuelve calles, drenaje ni inundación pluvial. Las cuencas ciegas y
+las rutas de evacuación quedan como vacíos declarados: no hay vector oficial
+público.
+
+La línea pluvial añade `pluvial-contexto.jpg`, que compone relieve, mancha de 2017,
+drenaje colaborativo OSM y nodos de localidad. Tampoco crea geometría: el drenaje
+se dibuja discontinuo y con aviso de incompletitud. La tabla de eventos y la figura
+de límites son texto y diagramas, no capas.
 
 ## 5. Registro de incertidumbres
 
@@ -93,6 +106,9 @@ ser más valioso que una capa `validada` de baja resolución.
 | ZEE Piura | `Nivel_Vuln` no tiene semántica confirmada; la capa «Peligro Inundación» no usa un campo de peligro | No se integra; queda como referencia documental |
 | Inspección 2026 | Sin coordenadas ni mapas; caudales puntuales | Registro documental, no geometría |
 | Expedición 2002 | Track GPS de estiaje, no eje oficial | Documento; reconstrucción solo con método explícito |
+| DEM urbano | DSM de 30 m, malla ~143 m, error vertical < 4 m; pendiente urbana 0,4 ‰ | No se derivan depresiones ni rutas; se explica el límite en una figura |
+| Drenaje OSM | 217 tramos y ~309 km; solo 16 con nombre; mezcla riego y drenaje | Lámina discontinua con aviso; no es capa oficial |
+| Lluvia local | Estaciones diarias sin licencia; grillas de 0,1°; IDF derivada | No se publica una serie como si fuera medición local |
 
 ## 6. Cómo se cita
 

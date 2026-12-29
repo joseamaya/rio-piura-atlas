@@ -1,5 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
+import EventBanner from "../components/EventBanner.astro";
+import { flood } from "../lib/flood";
 import { withBase } from "../lib/url";
 import fs from "node:fs";
 import yaml from "js-yaml";
@@ -79,6 +81,10 @@ const counts = {
           </figure>
         </div>
       </section>
+    </div>
+
+    <div class="container">
+      <EventBanner />
     </div>
 
     <div class="container">
@@ -259,7 +265,7 @@ const counts = {
           <div class="ss-title">Delineación de la inundación de marzo de 2017 (EMSR199, AOI10 y AOI11)</div>
           <div class="ss-meta">Copernicus Emergency Management Service / Comisión Europea · 30/03/2017 · 1:76 000–1:80 000 · reutilización con atribución</div>
           <div class="ss-row"><span class="status available"><span class="mark"></span>disponible</span><span class="status"><span class="mark"></span>dato medido</span></div>
-          <div class="ss-note">La capa publica la unión de las observaciones del 26 y 30 de marzo; no es una mancha simultánea. En AOI10, 56 772 km² se observaron en ambas fechas.</div>
+          <div class="ss-note">La capa publica la unión de las observaciones del 26 y 30 de marzo; no es una mancha simultánea. En AOI10, {flood.aoi10Solape} km² se observaron en ambas fechas.</div>
           <p class="source-line" style="margin-top:12px;"><a href={withBase("/fuentes#copernicus-ems-emsr199")}>Abrir la ficha completa →</a></p>
         </div>
       </div>

@@ -49,6 +49,37 @@ ficha completa está en el catálogo y en [`11-auditoria-fuentes-ampliacion.md`]
 | ANA — Tratamiento del cauce del río Piura (2014) | tramos críticos, erosión, sedimentación, propuestas | ✅ documental; CC BY-NC-ND |
 | ANA / ARCC — Plan de Control de Inundaciones Río Piura (2018) | obras y diagnóstico | ❗ |
 
+### Evento de noviembre de 2026
+
+| Fuente | Uso | Estado |
+|---|---|---|
+| SENAMHI — Aviso Meteorológico N.° 486-2026 | alerta roja y vigencia del 27 al 29/11/2026 | ✅ documental |
+| SENAMHI — umbrales del río Piura | caudales de referencia por estación | ✅ documental |
+| ENFEN — Comunicado N.° 20-2026 | El Niño costero de magnitud extraordinaria | ✅ documental |
+| INDECI / COEN — reportes de Piura, noviembre 2026 | eventos y daños; el reporte disponible es del 25/11 | ✅ documental |
+| Municipalidad de Piura — albergue Los Algarrobos | 26 carpas y ~130 personas; sin coordenadas | ✅ documental |
+| Municipalidad de Piura — Plan de contingencia 2023–2025 | albergues, rutas y responsabilidades | ✅ documental; plan no vigente 2026 |
+| CENEPRED — Plan GRD Piura 2023–2030 | siete cuencas ciegas del distrito; sin shapefile verificado | ✅ documental |
+| Infobae — cobertura del 27/11/2026 | récords de lluvia, quebradas y ~700 familias | ✅ prensa; cifras preliminares |
+
+## Fase 3 — línea pluvial (2026-12-06)
+
+| Fuente | Uso | Estado | Licencia |
+|---|---|---|---|
+| NASA / JAXA — GPM IMERG Final V07 | lluvia de 30 min a 0,1°; contexto de 2017/2023 | ⚠️ descargable; publicación pendiente | abierta con atribución; confirmar EOSDIS |
+| JRC — GHSL GHS-BUILT-S | superficie construida 100 m, 1975–2030 | ⚠️ descargable; publicación pendiente | CC BY 4.0 |
+| OpenStreetMap — drenaje | auditoría de `drain / ditch / canal`; lámina de contexto | ✅ con reservas | ODbL 1.0; incompleto |
+| ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | Plan de 2022 en 3 volúmenes; 3 sistemas; no es la obra | ✅ documental | documento público; no reutilizar mapas |
+| ARCC — avance de drenaje pluvial 2023 | 21 sistemas, 50 intervenciones; avance, no el plan | ✅ documental | documento público |
+| ANIN — viabilidad del drenaje pluvial 2026 | CUI 2667637: 52 sistemas, 10 paquetes, 7 621 ha | ✅ documental | documento público; sin shapefiles |
+| ANIN — comunicado del 04/07/2026 | el plan no es habilitante; el proyecto es el CUI 2667637 | ✅ documental | documento público |
+| Contraloría — Informe 001-2025-OCI/7176-SOO | plan concluido el 18/11/2022; procura detenida en enero de 2025 | ✅ documental | documento público |
+| CENEPRED — EVAR Piura 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
+| CENEPRED — EVAR Castilla 2017 | peligro pluvial y fluvial; mapas AHP | ✅ documental | documento público; no digitalizar |
+| Municipalidad de Piura — Plan de Operaciones 2024–2026 | cuencas ciegas en figuras PDF | ✅ documental | documento público; no digitalizar |
+| Universidad de Piura — drenaje pluvial del cercado 2025 | IDF 1982–2023; 47 ha | ✅ documental | CC BY-ND 4.0; citar, no derivar |
+| SENAMHI — módulo IDF | intensidades de 1–24 h | ✅ documental | documento público; sin licencia abierta |
+
 ## Estudios de referencia
 
 | Fuente | Uso | Estado |

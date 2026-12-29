@@ -66,6 +66,7 @@ DISPONIBILIDADES = {
     "descartada",
 }
 PUBLICACIONES = {"autorizada", "bloqueada", "pendiente", "no_aplica"}
+AMBITOS = {"cuenca", "ciudad", "regional", "nacional"}
 TIPOS_EVIDENCIA = {
     "oficial",
     "academica",
@@ -285,6 +286,14 @@ def check_sources():
                     f"{fid}: no puede estar autorizada para publicación con "
                     f"disponibilidad '{disponibilidad}'"
                 )
+        ambito = fuente.get("ambito")
+        if ambito is not None:
+            if not isinstance(ambito, list) or not ambito:
+                error(f"{fid}: ambito debe ser una lista no vacía")
+            else:
+                for valor in ambito:
+                    if not isinstance(valor, str) or valor not in AMBITOS:
+                        error(f"{fid}: ambito inválido '{valor}'")
         tipo_evidencia = fuente.get("tipo_evidencia")
         if tipo_evidencia is not None:
             if not isinstance(tipo_evidencia, list) or not tipo_evidencia:
@@ -370,6 +379,32 @@ def check_page_sources(ids: dict[str, dict]):
             if fid not in ids:
                 error(f"{path.name}: enlace a fuente desconocida '{fid}'")
     print("  páginas: enlaces a fuentes revisados")
+
+
+# Superficie que ANA publica para la cuenca (km²). Ninguna otra área del atlas la
+# supera: una cifra mayor delata una coma decimal escrita como separador de miles.
+AREA_MAXIMA_KM2 = 11_022
+
+
+def areas_excesivas(texto: str) -> list[str]:
+    """Áreas en km² mayores que la cuenca, con cualquier separador de miles."""
+    import re
+
+    patron = r"(?<![\d.,])(\d{1,3}(?:(?:[ .,\u00a0\u202f]|&nbsp;)\d{3})+|\d{4,})\s*(?:<small>\s*)?km²"
+    return [
+        m.group(1)
+        for m in re.finditer(patron, texto)
+        # Con coma y un solo grupo es un decimal del atlas: 56,772 km².
+        if not re.fullmatch(r"\d{1,3},\d{3}", m.group(1))
+        and int(re.sub(r"\D", "", m.group(1))) > AREA_MAXIMA_KM2
+    ]
+
+
+def check_page_areas():
+    for path in sorted((ROOT / "web" / "src").rglob("*.astro")):
+        for cifra in areas_excesivas(path.read_text(encoding="utf-8")):
+            error(f"{path.name}: {cifra} km² supera la superficie de la cuenca")
+    print("  páginas: áreas revisadas")
 
 
 def check_citation():
@@ -714,12 +749,21 @@ def check_places():
     basin = load_valid_basin("lugares.geojson")
     if basin is None:
         return
+    osm = cargar_json(ROOT / "data" / "raw" / "lugares_osm.json")
+    nodos = (osm or {}).get("lugares", {})
     for feature in lugares.get("features", []):
         props = feature.get("properties") or {}
         point = geom_of(feature)
         if point.geom_type != "Point":
             error("lugares.geojson: se esperaban puntos")
             continue
+        nodo = nodos.get(props.get("nombre"))
+        if nodo is None:
+            error(f"lugares.geojson: {props.get('nombre')} no tiene nodo en lugares_osm.json")
+        else:
+            desvio = haversine_km((point.y, point.x), (nodo["lat"], nodo["lon"]))
+            if desvio > 0.05:
+                error(f"lugares.geojson: {props.get('nombre')} está a {desvio:.1f} km de su nodo OSM")
         inside = basin.covers(point)
         if not inside and not props.get("fuera_cuenca"):
             error(f"lugares.geojson: {props.get('nombre')} queda fuera de la cuenca sin marca")
@@ -1359,7 +1403,15 @@ def check_model():
 def check_sync():
     # Estas imágenes se generan solo para la web; relieve_info.json es metadata
     # interna del ETL y no se publica.
-    web_only = {"flood_2017.jpg", "relieve.jpg", "relieve_info.json"}
+    web_only = {
+        "flood_2017.jpg",
+        "relieve.jpg",
+        "relieve_info.json",
+        "ciudad-contexto.jpg",
+        "ciudad-contexto.json",
+        "pluvial-contexto.jpg",
+        "pluvial-contexto.json",
+    }
     for path in sorted(WEB_DATA.glob("*")):
         if path.name in web_only:
             continue
@@ -1368,6 +1420,73 @@ def check_sync():
             aviso(f"{path.name}: no existe la copia en data/processed")
         elif twin.read_bytes() != path.read_bytes():
             error(f"{path.name}: data/processed y web/public/data difieren")
+
+
+def check_ciudad():
+    """Valida la figura de contexto del módulo ciudad y su contrato mínimo."""
+    img = WEB_DATA / "ciudad-contexto.jpg"
+    if not img.exists() or img.stat().st_size == 0:
+        error("falta web/public/data/ciudad-contexto.jpg o está vacío")
+        return
+    meta = cargar_json(WEB_DATA / "ciudad-contexto.json")
+    if meta is None:
+        return
+    bbox = meta.get("bbox")
+    if not (
+        isinstance(bbox, list)
+        and len(bbox) == 4
+        and all(isinstance(v, (int, float)) for v in bbox)
+    ):
+        error("ciudad-contexto.json: bbox debe tener cuatro números")
+    fuentes = meta.get("fuentes")
+    if not isinstance(fuentes, list) or not fuentes:
+        error("ciudad-contexto.json: fuentes debe ser una lista no vacía")
+    limitaciones = str(meta.get("limitaciones") or "")
+    advertencia = str(meta.get("advertencia") or "")
+    if "No es un mapa de riesgo" not in limitaciones:
+        error("ciudad-contexto.json: falta el límite 'No es un mapa de riesgo'")
+    if "No usar para evacuación" not in advertencia:
+        error("ciudad-contexto.json: falta la advertencia de no uso para evacuación")
+    print(f"  ciudad_contexto: {img.stat().st_size / 1e3:.0f} kB · bbox {bbox}")
+
+
+def check_pluvial(ids: dict[str, dict]):
+    """Valida la lámina de contexto pluvial y su contrato mínimo."""
+    img = WEB_DATA / "pluvial-contexto.jpg"
+    if not img.exists() or img.stat().st_size == 0:
+        error("falta web/public/data/pluvial-contexto.jpg o está vacío")
+        return
+    meta = cargar_json(WEB_DATA / "pluvial-contexto.json")
+    if meta is None:
+        return
+    bbox = meta.get("bbox")
+    if not (
+        isinstance(bbox, list)
+        and len(bbox) == 4
+        and all(isinstance(v, (int, float)) for v in bbox)
+    ):
+        error("pluvial-contexto.json: bbox debe tener cuatro números")
+    fuentes = meta.get("fuentes")
+    if not isinstance(fuentes, list) or not fuentes:
+        error("pluvial-contexto.json: fuentes debe ser una lista no vacía")
+    else:
+        for fid in fuentes:
+            if fid not in ids:
+                error(f"pluvial-contexto.json: fuente desconocida '{fid}'")
+            elif ids[fid].get("publicacion") == "bloqueada":
+                error(f"pluvial-contexto.json: usa la fuente bloqueada '{fid}'")
+    limitaciones = str(meta.get("limitaciones") or "")
+    advertencia = str(meta.get("advertencia") or "")
+    if "No es un mapa de riesgo" not in limitaciones:
+        error("pluvial-contexto.json: falta el límite 'No es un mapa de riesgo'")
+    if "No usar para evacuación" not in advertencia:
+        error("pluvial-contexto.json: falta la advertencia de no uso para evacuación")
+    if "drenaje" not in limitaciones.lower():
+        error("pluvial-contexto.json: el límite debe declarar el drenaje incompleto")
+    print(
+        f"  pluvial_contexto: {img.stat().st_size / 1e3:.0f} kB · "
+        f"fuentes {len(fuentes)} · bbox {bbox}"
+    )
 
 
 def check_presupuesto():
@@ -1383,6 +1502,7 @@ def main() -> int:
     ids = check_sources()
     check_licencias(ids)
     check_page_sources(ids)
+    check_page_areas()
     check_citation()
     check_raw_limits()
     check_layer_fuentes(ids)
@@ -1395,6 +1515,8 @@ def main() -> int:
     check_cortes()
     check_grid()
     check_model()
+    check_ciudad()
+    check_pluvial(ids)
     check_sync()
     check_presupuesto()
 

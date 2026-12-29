@@ -54,6 +54,36 @@ licencia de su fuente original.
 | `cenepred-riesgo` | CENEPRED | por definir | **no** hasta confirmar |
 | `udep-estudios` | Universidad de Piura | uso académico con atribución | citar; no reutilizar figuras |
 | `banco-mundial-gfdrr` | Banco Mundial / GFDRR | por definir | **no** hasta confirmar |
+| `senamhi-aviso-486-2026` | SENAMHI — Aviso Meteorológico N.° 486-2026 | documento público; citar | citar; no copiar el aviso como propio |
+| `senamhi-umbrales-piura-2026` | SENAMHI — umbrales hidrológicos del río Piura | documento público; citar | citar; no copiar como capa |
+| `enfen-comunicado-20-2026` | ENFEN — Comunicado Oficial N.° 20-2026 | documento público; citar | citar |
+| `indeci-coen-piura-2026-11` | INDECI / COEN — reportes por lluvias en Piura, noviembre 2026 | documento público; citar; no reutilizar imágenes | citar; no reutilizar imágenes |
+| `munipiura-albergue-2026-11` | Municipalidad de Piura — albergue Los Algarrobos | documento público; citar; fotografía municipal | citar; no reutilizar la fotografía |
+| `munipiura-plan-contingencia-2023-2025` | Municipalidad de Piura — Plan de contingencia 2023–2025 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
+| `cenepred-plan-grd-piura-2023-2030` | CENEPRED — Plan GRD Piura 2023–2030 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
+| `infobae-piura-2026-11-27` | Infobae — cobertura del 27/11/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `indeci-coen-catacaos-2026-11` | INDECI / COEN — Catacaos, reporte N.º 16696 | documento público; citar | citar; no reutilizar imágenes |
+| `indeci-coen-sapillica-2026-11` | INDECI / COEN — Sapillica, reporte N.° 16904 | documento público; citar | citar; no reutilizar imágenes |
+| `munipiura-empadronamiento-2026-12` | Municipalidad de Piura — empadronamiento al 17/12/2026 | documento público; citar | citar; no reutilizar fotografías |
+| `enfen-comunicado-22-2026` | ENFEN — Comunicado Oficial N.° 22-2026 | documento público; citar | citar |
+| `comercio-piura-2026-12-03` | El Comercio — balance de INDECI, 03/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `andina-lluvia-2026-12-11` | Andina — lluvia del 10 y 11/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `canaln-balance-2026-12-23` | Canal N — balance de INDECI Piura, 23/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `eltiempo-tambogrande-2026-12-26` | El Tiempo — desborde en Tambogrande, 26/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `infobae-rio-piura-2026-12-28` | Infobae — crecida del río Piura, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
+| `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
+| `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
+| `arcc-plan-drenaje-2022` | ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
+| `anin-drenaje-2026` | ANIN — viabilidad del drenaje pluvial CUI 2667637 (2026) | documento público; citar | citar; no hay shapefiles |
+| `arcc-avance-drenaje-2023` | ARCC — avance de drenaje pluvial 2023 | documento público; citar | citar; no es el plan ni un dataset |
+| `contraloria-informe-001-2025-oci` | Contraloría — Informe de Orientación de Oficio N.° 001-2025-OCI/7176-SOO | documento público; citar | citar; no publica geometría |
+| `anin-comunicado-2026-07` | ANIN — comunicado del 04/07/2026 | documento público; citar | citar; no publica shapefiles |
+| `cenepred-evar-piura-2017` | CENEPRED — EVAR Piura 2017 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
+| `cenepred-evar-castilla-2017` | CENEPRED — EVAR Castilla 2017 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
+| `munipiura-plan-operaciones-2024-2026` | Municipalidad de Piura — Plan de Operaciones 2024–2026 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
+| `udep-drenaje-pluvial-2025` | Universidad de Piura — drenaje pluvial del cercado (2025) | CC BY-ND 4.0 | citar; **no** adaptar figuras ni crear derivados |
+| `senamhi-idf-peru` | SENAMHI — módulo de curvas IDF | documento público; uso con atribución; sin licencia abierta | citar; no publicar como capa |
 
 ## Regla
 

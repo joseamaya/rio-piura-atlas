@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { flood, floodDetalle } from "../lib/flood";
 import { withBase } from "../lib/url";
 import fs from "node:fs";
 import yaml from "js-yaml";
@@ -211,13 +212,13 @@ const totalFuentes = sourcesData.fuentes.length;
               </figure>
               <div class="flood-aside">
                 <div class="chapter-data" style="grid-template-columns:1fr; margin-top:0;">
-                  <div><div class="v">96 507 <small>km²</small></div><div class="l">AOI10 · unión simplificada</div><div class="s">Piura, Catacaos y La Unión</div></div>
-                  <div><div class="v">458 970 <small>km²</small></div><div class="l">AOI11 · unión simplificada</div><div class="s">Parachique y llanura baja</div></div>
-                  <div><div class="v">555 477 <small>km²</small></div><div class="l">total publicado</div><div class="s">EPSG:32717 · dos AOI, no una mancha simultánea</div></div>
+                  <div><div class="v">{flood.aoi10Publicada} <small>km²</small></div><div class="l">AOI10 · unión simplificada</div><div class="s">Piura, Catacaos y La Unión</div></div>
+                  <div><div class="v">{flood.aoi11Publicada} <small>km²</small></div><div class="l">AOI11 · unión simplificada</div><div class="s">Parachique y llanura baja</div></div>
+                  <div><div class="v">{flood.total} <small>km²</small></div><div class="l">total publicado</div><div class="s">EPSG:32717 · dos AOI, no una mancha simultánea</div></div>
                 </div>
                 <div class="note warn">
                   <div class="note-title">Cómo leer la cifra</div>
-                  <p>La suma 80 785 + 73 040 = 153 825 km² no es una superficie: 56 772 km² se observaron en ambas fechas. La unión original de AOI10 es 97 053 km²; la publicada, 96 507 km².</p>
+                  <p>La suma {flood.aoi10Obs26} + {flood.aoi10Obs30} = {flood.aoi10Suma} km² no es una superficie: {flood.aoi10Solape} km² se observaron en ambas fechas. La unión original de AOI10 es {flood.aoi10Original} km²; la publicada, {flood.aoi10Publicada} km².</p>
                 </div>
                 <p class="source-line"><a href={withBase("/mapa?capa=inundacion")}>Abrir la capa en el mapa →</a></p>
               </div>
@@ -227,21 +228,21 @@ const totalFuentes = sourcesData.fuentes.length;
               <summary>Ver las cifras por AOI y por etapa</summary>
               <div class="table-wrap" tabindex="0" role="region" aria-label="Observaciones de la inundación de 2017">
                 <table>
-                  <caption>Áreas publicadas en EPSG:32717. La suma de observaciones no es una superficie.</caption>
+                  <caption>Áreas publicadas en EPSG:32717, con coma decimal. La suma de observaciones no es una superficie.</caption>
                   <thead><tr><th>AOI</th><th>Observación / etapa</th><th>Área</th></tr></thead>
                   <tbody>
-                    <tr><td rowspan="5">AOI10</td><td>26/03 · Radarsat</td><td class="num">80,785 km²</td></tr>
-                    <tr><td>30/03 · Cosmo-SkyMed</td><td class="num">73,040 km²</td></tr>
-                    <tr><td>Solapamiento entre fechas</td><td class="num">56,772 km²</td></tr>
-                    <tr><td>Unión original</td><td class="num">97,053 km²</td></tr>
-                    <tr><td>Unión simplificada publicada</td><td class="num"><strong>96,507 km²</strong></td></tr>
-                    <tr><td rowspan="2">AOI11</td><td>26/03 · Radarsat</td><td class="num">457,408 km²</td></tr>
-                    <tr><td>Unión simplificada publicada</td><td class="num"><strong>458,970 km²</strong></td></tr>
-                    <tr><td colspan="2"><strong>Total publicado</strong></td><td class="num"><strong>555,477 km²</strong></td></tr>
+                    <tr><td rowspan="5">AOI10</td><td>26/03 · Radarsat</td><td class="num">{floodDetalle.aoi10Obs26} km²</td></tr>
+                    <tr><td>30/03 · Cosmo-SkyMed</td><td class="num">{floodDetalle.aoi10Obs30} km²</td></tr>
+                    <tr><td>Solapamiento entre fechas</td><td class="num">{floodDetalle.aoi10Solape} km²</td></tr>
+                    <tr><td>Unión original</td><td class="num">{floodDetalle.aoi10Original} km²</td></tr>
+                    <tr><td>Unión simplificada publicada</td><td class="num"><strong>{floodDetalle.aoi10Publicada} km²</strong></td></tr>
+                    <tr><td rowspan="2">AOI11</td><td>26/03 · Radarsat</td><td class="num">{floodDetalle.aoi11Original} km²</td></tr>
+                    <tr><td>Unión simplificada publicada</td><td class="num"><strong>{floodDetalle.aoi11Publicada} km²</strong></td></tr>
+                    <tr><td colspan="2"><strong>Total publicado</strong></td><td class="num"><strong>{floodDetalle.total} km²</strong></td></tr>
                   </tbody>
                 </table>
               </div>
-              <p class="source-line">La diferencia entre la unión original y la publicada de AOI10 (97,053 → 96,507 km²) viene del filtro de fragmentos menores de 0,5 ha y de la simplificación a 25 m. No se ajustó a mano.</p>
+              <p class="source-line">La diferencia entre la unión original y la publicada de AOI10 ({floodDetalle.aoi10Original} → {floodDetalle.aoi10Publicada} km²) viene del filtro de fragmentos menores de 0,5 ha y de la simplificación a 25 m. No se ajustó a mano.</p>
             </details>
 
             <p class="source-line" style="margin-top:16px;">
