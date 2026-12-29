@@ -71,6 +71,8 @@ licencia de su fuente original.
 | `canaln-balance-2026-12-23` | Canal N — balance de INDECI Piura, 23/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `eltiempo-tambogrande-2026-12-26` | El Tiempo — desborde en Tambogrande, 26/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `infobae-rio-piura-2026-12-28` | Infobae — crecida del río Piura, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-coer-2026-12-28` | COER Piura — Comunicado Oficial N.° 02-2026, difundido por Piura Virtual | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-locuto-2026-12-28` | Piura Virtual — desborde en Locuto, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
