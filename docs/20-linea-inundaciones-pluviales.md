@@ -32,7 +32,8 @@ licencia, o cuando una reconstrucción documentada supere las compuertas de
   precipitación local, drenaje insuficiente y escorrentía desde zonas adyacentes
   (`web/src/pages/ciudad.astro`).
 - `/evento/2026-11` registra el evento del 26–27/11/2026 y declara que no se
-  confirma un desborde del río (`docs/19`).
+  confirma un desborde del río en esas fechas; el de Tambogrande es del 26/12
+  (`docs/19`).
 - `data/sources.yml` reúne las fuentes; `etl/check_data.py` impide que una capa
   publicada use una fuente bloqueada.
 - La mancha de 2017 es la única geometría oficial de inundación. No resuelve el

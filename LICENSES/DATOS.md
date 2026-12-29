@@ -62,6 +62,15 @@ licencia de su fuente original.
 | `munipiura-plan-contingencia-2023-2025` | Municipalidad de Piura — Plan de contingencia 2023–2025 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
 | `cenepred-plan-grd-piura-2023-2030` | CENEPRED — Plan GRD Piura 2023–2030 | documento público; citar; no reutilizar mapas | citar; no digitalizar mapas sin permiso |
 | `infobae-piura-2026-11-27` | Infobae — cobertura del 27/11/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `indeci-coen-catacaos-2026-11` | INDECI / COEN — Catacaos, reporte N.º 16696 | documento público; citar | citar; no reutilizar imágenes |
+| `indeci-coen-sapillica-2026-11` | INDECI / COEN — Sapillica, reporte N.° 16904 | documento público; citar | citar; no reutilizar imágenes |
+| `munipiura-empadronamiento-2026-12` | Municipalidad de Piura — empadronamiento al 17/12/2026 | documento público; citar | citar; no reutilizar fotografías |
+| `enfen-comunicado-22-2026` | ENFEN — Comunicado Oficial N.° 22-2026 | documento público; citar | citar |
+| `comercio-piura-2026-12-03` | El Comercio — balance de INDECI, 03/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `andina-lluvia-2026-12-11` | Andina — lluvia del 10 y 11/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `canaln-balance-2026-12-23` | Canal N — balance de INDECI Piura, 23/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `eltiempo-tambogrande-2026-12-26` | El Tiempo — desborde en Tambogrande, 26/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `infobae-rio-piura-2026-12-28` | Infobae — crecida del río Piura, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |

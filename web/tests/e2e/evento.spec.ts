@@ -9,7 +9,7 @@ test.describe("registro del evento 2026-11", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Lluvias extremas en Piura y Tumbes",
     );
-    await expect(page.locator(".note.warn")).toContainText(
+    await expect(page.locator(".note.warn", { hasText: "No es una alerta" })).toContainText(
       "No es una alerta ni una guía de evacuación",
     );
     await expect(page.locator("#que-falta")).toContainText(
@@ -20,8 +20,11 @@ test.describe("registro del evento 2026-11", () => {
       page.getByRole("link", { name: /Comunicado Oficial N.° 20-2026/ }).first(),
     ).toHaveAttribute("href", /enfen\.imarpe\.gob\.pe/);
     await expect(
-      page.getByRole("link", { name: /Aviso Meteorológico N.° 486-2026/ }).first(),
+      page.locator(".event-links").getByRole("link", { name: "Avisos meteorológicos" }),
     ).toHaveAttribute("href", /senamhi\.gob\.pe/);
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "se desbordó en Tambogrande el 26 de",
+    );
     expect(errors).toEqual([]);
   });
 

@@ -1536,7 +1536,7 @@ fuentes:
       Es un comunicado de alcance nacional; no es un pronóstico local ni una
       alerta por distrito. El ENFEN mantiene el estado de «Alerta de El Niño
       Costero» y describe una magnitud extraordinaria hasta febrero de 2027.
-      El próximo comunicado se emite el 30/11/2026.
+      Lo actualizan comunicados posteriores; ver el N.° 22-2026.
     capas: []
     notas: >
       El comunicado no usa el término «meganiño». El atlas usa el término
@@ -1696,6 +1696,261 @@ fuentes:
       Se usa para los récords de lluvia (143 L/m² en Miraflores y 109 L/m² en
       Mallares), las diez quebradas y las ~700 familias de Ignacio Merino.
       Las cifras se marcan como preliminares.
+
+  - id: indeci-coen-catacaos-2026-11
+    titulo: "COEN INDECI — lluvias intensas en Catacaos, reporte N.º 16696"
+    ambito: [ciudad, regional]
+    institucion: Instituto Nacional de Defensa Civil — COEN
+    url: https://portal.indeci.gob.pe/wp-content/uploads/2026/11/REPORTE-COMPLEMENTARIO-N.%C2%BA-16696-30NOV2026-LLUVIAS-INTENSAS-EN-EL-DISTRITO-DE-CATACAOS-PIURA-4.pdf
+    fecha: "2026-11-30"
+    escala: "distrito"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: lectura del reporte complementario
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-11-26/27"
+    formato: "PDF"
+    descarga: https://portal.indeci.gob.pe/wp-content/uploads/2026/11/REPORTE-COMPLEMENTARIO-N.%C2%BA-16696-30NOV2026-LLUVIAS-INTENSAS-EN-EL-DISTRITO-DE-CATACAOS-PIURA-4.pdf
+    documento: "Reporte Complementario N.º 16696 - 30/11/2026 / COEN - INDECI / 14:18 horas (Reporte N.º 4)"
+    pagina: "1–3"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Cifras de un solo distrito, con la evaluación de daños en proceso. No publica
+      geometría ni coordenadas de las zonas anegadas.
+    capas: []
+    notas: >
+      Documenta aniegos y activación de cuencas ciegas el 26/11 y el desborde de una
+      parte del dren Sechura el 27/11. Es un dren, no el río Piura.
+
+  - id: indeci-coen-sapillica-2026-11
+    titulo: "COEN INDECI — lluvias intensas en Sapillica, reporte N.° 16904"
+    ambito: [regional]
+    institucion: Instituto Nacional de Defensa Civil — COEN
+    url: https://portal.indeci.gob.pe/wp-content/uploads/2026/11/REPORTE-COMPLEMENTARIO-N.%C2%BA-16904-3DIC2026-LLUVIAS-INTENSAS-EN-EL-DISTRITO-DE-SAPILLICA-PIURA-2.pdf
+    fecha: "2026-12-03"
+    escala: "distrito"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: lectura del reporte complementario
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-11-26"
+    formato: "PDF"
+    descarga: https://portal.indeci.gob.pe/wp-content/uploads/2026/11/REPORTE-COMPLEMENTARIO-N.%C2%BA-16904-3DIC2026-LLUVIAS-INTENSAS-EN-EL-DISTRITO-DE-SAPILLICA-PIURA-2.pdf
+    documento: "Reporte Complementario N.° 16904 - 3/12/2026 / COEN - INDECI / 23:45 horas (Reporte N.° 2)"
+    pagina: "1–2"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Cifras de un solo distrito de la sierra, en actualización. No representa a la
+      ciudad de Piura.
+    capas: []
+    notas: >
+      Identifica las quebradas Coletas, Timbes Huabal y Huancan, activadas el 26/11.
+
+  - id: munipiura-empadronamiento-2026-12
+    titulo: "Municipalidad de Piura — empadronamiento de familias afectadas"
+    ambito: [ciudad]
+    institucion: Municipalidad Provincial de Piura
+    url: https://www.gob.pe/institucion/munipiura/noticias/1489672-municipalidad-de-piura-intensifica-empadronamiento-de-familias-afectadas-por-el-fenomeno-el-nino
+    fecha: "2026-12-17"
+    escala: "distrito / sector"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la nota institucional
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [oficial, prensa_documentacion_secundaria]
+    periodo: "2026-11/12"
+    formato: "nota web"
+    descarga: null
+    documento: "Nota de prensa municipal del 17/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Acumulado de la temporada en trece sectores del distrito de Piura; no separa el
+      evento del 26–27/11 y el empadronamiento seguía abierto.
+    capas: []
+    notas: >
+      3 860 personas, 1 143 familias y viviendas, 1 141 inhabitables; Ignacio Merino,
+      2 184 personas y 645 familias.
+
+  - id: enfen-comunicado-22-2026
+    titulo: "ENFEN — Comunicado Oficial N.° 22-2026"
+    ambito: [cuenca]
+    institucion: Comisión Multisectorial ENFEN (difundido por IMARPE)
+    url: https://www.gob.pe/institucion/imarpe/noticias/1488068-comunicado-oficial-enfen-n-22-2026
+    fecha: "2026-12-14"
+    escala: "nacional"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la nota oficial de IMARPE
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial, cientifica]
+    periodo: "2026-12-14"
+    formato: "nota web"
+    descarga: null
+    documento: "Comunicado Oficial ENFEN N.° 22-2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Alcance nacional; no es un pronóstico local. Se leyó la nota de IMARPE, no el PDF
+      completo.
+    capas: []
+    notas: >
+      Estima que El Niño costero superaría en verano la intensidad de otros eventos
+      extraordinarios y bajaría a fuerte entre abril y mayo de 2027.
+
+  - id: comercio-piura-2026-12-03
+    titulo: "El Comercio — Inundaciones en Piura ya afectan a 10.698 personas"
+    ambito: [ciudad, regional]
+    institucion: El Comercio (Perú), reproducido por GDA
+    url: https://gda.com/detalle-de-la-noticia/?article=6246836
+    fecha: "2026-12-03"
+    escala: "regional"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota reproducida por el Grupo de Diarios América
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-10/12"
+    formato: "web"
+    descarga: null
+    documento: "Inundaciones en Piura ya afectan a 10.698 personas, El Comercio, 03/12/2026"
+    pagina: "nota"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Cifras de INDECI citadas por prensa y acumuladas desde octubre; no aíslan el evento
+      del 26–27/11.
+    capas: []
+    notas: >
+      Precisa que los 143 mm del 26/11 son un récord para un mes de noviembre.
+
+  - id: andina-lluvia-2026-12-11
+    titulo: "Andina — Piura registró lluvias extremas de 150,4 mm en 24 horas"
+    ambito: [ciudad]
+    institucion: Agencia Andina
+    url: https://andina.pe/agencia/noticia-ciudad-piura-registro-lluvias-extremas-ascendieron-a-1504-mm-ultimas-24-horas-1103430.aspx
+    fecha: "2026-12-11"
+    escala: "estación"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a la Dirección Zonal 1 de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-10/11"
+    formato: "web"
+    descarga: null
+    documento: "Ciudad de Piura registró lluvias extremas que ascendieron a 150.4 mm, Andina, 11/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Dato de SENAMHI difundido por prensa; es otro evento, posterior al del 26–27/11.
+    capas: []
+    notas: >
+      Estación convencional Miraflores: 150,4 mm. Mallares: 81,8 mm.
+
+  - id: canaln-balance-2026-12-23
+    titulo: "Canal N — balance de INDECI Piura al 23/12/2026"
+    ambito: [regional]
+    institucion: Canal N
+    url: https://canaln.pe/actualidad/indeci-piura-reporta-muerte-dos-ninas-colapso-muro-n497036
+    fecha: "2026-12-23"
+    escala: "regional"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-11-26/2026-12-23"
+    formato: "web"
+    descarga: null
+    documento: "Indeci Piura reporta muerte de dos niñas tras colapso de muro, Canal N, 23/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Balance preliminar declarado por el director de INDECI Piura, en actualización. La
+      nota tiene una fecha inconsistente («26 de enero»); el atlas usa solo el total de
+      personas.
+    capas: []
+    notas: >
+      Poco más de 40 000 personas entre afectadas y damnificadas desde el 26/11.
+
+  - id: eltiempo-tambogrande-2026-12-26
+    titulo: "El Tiempo — Río Piura se desborda en Tambogrande"
+    ambito: [cuenca, ciudad]
+    institucion: Diario El Tiempo (Piura)
+    url: https://eltiempo.pe/local/rio-piura-se-desborda-en-tambogrande-y-cierran-los-puentes-s-cerro-y-caceres/
+    fecha: "2026-12-27"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-26"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura se desborda en Tambogrande y cierran los puentes S. Cerro y Cáceres, El Tiempo, 27/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Prensa local; no hay todavía un reporte oficial localizado ni geometría del
+      desborde.
+    capas: []
+    notas: >
+      Desborde en la madrugada del 26/12. Es posterior al evento del 26–27/11.
+
+  - id: infobae-rio-piura-2026-12-28
+    titulo: "Infobae — Río Piura podría desbordarse durante la noche (28/12/2026)"
+    ambito: [cuenca, ciudad]
+    institucion: Infobae Perú
+    url: https://www.infobae.com/peru/2026/12/28/rio-piura-podria-desbordarse-durante-la-noche-gore-pide-evacuar-zonas-de-riesgo-y-revisar-la-seguridad-de-los-puentes/
+    fecha: "2026-12-28"
+    escala: "cuenca"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita al Gobierno Regional y al PECHP
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-28"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura podría desbordarse durante la noche, Infobae, 28/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-28"
+    limitaciones: >
+      Situación en curso que cambia por horas. El atlas no copia el caudal ni lo usa como
+      alerta.
+    capas: []
+    notas: >
+      Pedido del Gobierno Regional y del PECHP de trasladarse a zonas seguras.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
