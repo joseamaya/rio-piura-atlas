@@ -1952,6 +1952,63 @@ fuentes:
     notas: >
       Pedido del Gobierno Regional y del PECHP de trasladarse a zonas seguras.
 
+  - id: piuravirtual-coer-2026-12-28
+    titulo: "COER Piura — evacuación preventiva de riberas, Comunicado Oficial N.° 02-2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-coer-evacuacion-preventiva-presa-los-ejidos-bajo-piura-martes-29-diciembre-2026/
+    fecha: "2026-12-28"
+    escala: "cuenca baja"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que difunde el comunicado del COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-28/29"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura: el COER recomienda evacuar las riberas desde Los Ejidos hasta el Bajo Piura, Piura Virtual, 28/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-29"
+    limitaciones: >
+      No se localizó el comunicado original del COER, solo su difusión por prensa.
+      Situación en curso; el atlas no copia los caudales previstos.
+    capas: []
+    notas: >
+      Recomienda la evacuación preventiva de los puntos críticos de la ribera, desde la
+      presa Los Ejidos hasta el Bajo Piura (28/12/2026, 6:00 p. m.).
+
+  - id: piuravirtual-locuto-2026-12-28
+    titulo: "Piura Virtual — el río Piura empieza a desbordarse en Locuto, Tambogrande"
+    ambito: [cuenca]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-desborde-locuto-tambogrande-puente-abierto-vecinos-piden-cierre-28-diciembre-2026/
+    fecha: "2026-12-28"
+    escala: "centro poblado"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a Radio Cutivalú
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-28"
+    formato: "web"
+    descarga: null
+    documento: "Tambogrande: el río Piura empieza a desbordarse en Locuto y sube en el barrio Sur, Piura Virtual, 28/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-29"
+    limitaciones: >
+      Prensa que cita a otra prensa; sin reporte oficial de daños ni geometría del
+      desborde.
+    capas: []
+    notas: >
+      Reporte de las 9:19 p. m. del 28/12/2026. Locuto está en la margen izquierda.
+
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
   # colaborativo y la serie de lluvia. Ninguna habilita una capa urbana nueva.

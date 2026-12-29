@@ -25,6 +25,9 @@ test.describe("registro del evento 2026-11", () => {
     await expect(page.locator("#emergencia-continua")).toContainText(
       "se desbordó en Tambogrande el 26 de",
     );
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "el COER Piura recomendó la evacuación preventiva",
+    );
     expect(errors).toEqual([]);
   });
 

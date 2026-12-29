@@ -8,7 +8,7 @@ funciona, dónde se desborda y qué se construyó para contenerlo.
 > **Estado:** fase 2.2 completada. El sitio mantiene las capas verificadas (cuenca,
 > subcuencas, red, agua, relieve, cortes transversales y maqueta 3D), la mancha
 > oficial de la inundación de 2017 y las obras esquemáticas de Poechos y el canal
-> Daniel Escobar. El catálogo reúne **79 fuentes** con disponibilidad y tipo de
+> Daniel Escobar. El catálogo reúne **81 fuentes** con disponibilidad y tipo de
 > evidencia. La fase 2.2 auditó las 20 series de SENAMHI y los servicios
 > vectoriales de INGEMMET y la ZEE Piura: ninguna de esas tres fuentes se publicó
 > porque su licencia o su semántica siguen bloqueadas. No se agregaron capas
@@ -156,7 +156,7 @@ solo se descarga al abrir esa página.
 | `/evento/2026-11` | registro documental de las lluvias extremas del 26–27/11/2026: qué se sabe, qué falta y enlaces oficiales |
 | `/maqueta` | la cuenca, el desierto y el mar en un bloque 3D (Three.js + Draco) |
 | `/escenarios` | los eventos documentados, la mancha de 2017, los registros de la cuenca baja (2002, 2024, 2026) y lo que falta |
-| `/fuentes` | catálogo de 79 fuentes generado desde `data/sources.yml`, con disponibilidad, tipo de evidencia, licencia y enlaces |
+| `/fuentes` | catálogo de 81 fuentes generado desde `data/sources.yml`, con disponibilidad, tipo de evidencia, licencia y enlaces |
 
 ## Fase 2
 
