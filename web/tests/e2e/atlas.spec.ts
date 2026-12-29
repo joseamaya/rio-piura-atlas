@@ -87,7 +87,7 @@ test.describe("mapa 2D", () => {
     await openMap(page);
     await page.locator("#ficha-cuenca").click();
     await expect(page.locator("#ficha")).toContainText("Cuenca del río Piura");
-    await expect(page.locator("#ficha")).toContainText(/10[.,]938/);
+    await expect(page.locator("#ficha")).toContainText(/10\s938/);
     await expect(page.locator("#ficha")).toContainText("Shape_Area");
   });
 
@@ -132,7 +132,7 @@ test.describe("mapa 2D", () => {
 
   test("advierte que las subcuencas son una partición derivada", async ({ page }) => {
     await openMap(page);
-    const note = page.locator(".layer-note");
+    const note = page.locator(".layer-note", { hasText: "Partición" });
     await expect(note).toBeVisible();
     await expect(note).toContainText("Partición topológica derivada");
     await expect(note).toContainText("no es una nueva delimitación oficial");

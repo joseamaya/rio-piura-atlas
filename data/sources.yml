@@ -132,6 +132,8 @@ fuentes:
     descarga: "https://www.hydrosheds.org/products/hydrorivers"
     limitaciones: >
       Red derivada de HydroSHEDS a ~500 m; en la llanura el DEM no resuelve el cauce y el trazo procede del vector.
+      La línea que llega a la costa cerca de Sechura es parte de esa red modelada: no indica
+      que el río desemboque hoy en el mar ni es un cauce levantado.
     capas: [red_hidrica]
     documento: HydroRIVERS Technical Documentation v10
     consultado: "2026-11-16"
@@ -191,24 +193,26 @@ fuentes:
     escala: punto
     licencia: ODbL 1.0
     estado: disponible
-    metodo: consulta de nodos de localidad OSM y contraste con cartas nacionales
+    metodo: descarga de nodos de localidad OSM por identificador (etl/download_osm_places.py)
     grupo: Límites, relieve y red
     certeza: documentado
     tipo: dataset
     disponibilidad: validada
     tipo_evidencia: [colaborativa]
-    periodo: "2026-11-16"
+    periodo: "2026-12-28"
     formato: "GeoJSON"
     crs: "EPSG:4326"
     descarga: "https://www.openstreetmap.org/"
     limitaciones: >
       Coordenadas de nodos de localidad, no centroides de distrito; son aproximadas.
     capas: [lugares]
-    documento: Nodos de localidad OSM consultados el 2026-11-16
-    consultado: "2026-11-16"
+    documento: Nodos de localidad OSM consultados el 2026-12-28
+    consultado: "2026-12-28"
     notas: >
       Coordenadas de nodos de localidad (no centroides de distrito), aproximadas;
       no sustituyen cartografía oficial. Paita se marca fuera de la cuenca.
+      Cura Mori es un distrito y se rotula en su capital, Cucungará. El 2026-12-28
+      se corrigieron Castilla (~5 km) y Cura Mori (~9 km), mal ubicadas hasta entonces.
 
   - id: obras-esquematicas
     titulo: Poechos y canal Daniel Escobar — referencia esquemática

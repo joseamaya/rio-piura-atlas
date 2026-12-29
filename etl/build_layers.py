@@ -394,39 +394,45 @@ def build_water():
     write("agua.geojson", feature_collection(feats))
 
 
-# Nodos de localidad de OpenStreetMap, no centroides de distrito. Se corrigieron
-# las coordenadas que estaban a decenas de kilómetros (Huarmaca) o fuera del
-# casco urbano (Castilla, La Unión, Paita, Salitral, Canchaque).
+# Nodos de localidad de OpenStreetMap, no centroides de distrito. Las coordenadas
+# se leen de data/raw/lugares_osm.json (etl/download_osm_places.py): escribirlas a
+# mano dejó Castilla ~5 km al oeste de Piura y Cura Mori a ~9 km de su capital.
 LUGARES = [
-    ("Piura", -80.62666, -5.19711, "ciudad", 1, False),
-    ("Castilla", -80.66700, -5.20000, "ciudad", 2, False),
-    ("Catacaos", -80.67608, -5.26548, "ciudad", 2, False),
-    ("Chulucanas", -80.16092, -5.09651, "ciudad", 1, False),
-    ("Tambogrande", -80.34240, -4.93535, "ciudad", 2, False),
-    ("Morropón", -79.97172, -5.18429, "ciudad", 2, False),
-    ("Sechura", -80.82233, -5.55754, "ciudad", 2, False),
-    ("Paita", -81.11368, -5.08516, "ciudad", 2, True),
-    ("La Unión", -80.74391, -5.40437, "ciudad", 3, False),
-    ("Cura Mori", -80.72000, -5.38000, "ciudad", 3, False),
-    ("Huarmaca", -79.52399, -5.56779, "ciudad", 3, False),
-    ("Salitral", -79.83257, -5.34211, "ciudad", 3, False),
-    ("Canchaque", -79.60629, -5.37635, "ciudad", 3, False),
+    ("Piura", "ciudad", 1, False),
+    ("Castilla", "ciudad", 2, False),
+    ("Catacaos", "ciudad", 2, False),
+    ("Chulucanas", "ciudad", 1, False),
+    ("Tambogrande", "ciudad", 2, False),
+    ("Morropón", "ciudad", 2, False),
+    ("Sechura", "ciudad", 2, False),
+    ("Paita", "ciudad", 2, True),
+    ("La Unión", "ciudad", 3, False),
+    ("Cura Mori", "ciudad", 3, False),
+    ("Huarmaca", "ciudad", 3, False),
+    ("Salitral", "ciudad", 3, False),
+    ("Canchaque", "ciudad", 3, False),
 ]
 
 
 def build_places():
+    nodos = json.loads((RAW / "lugares_osm.json").read_text(encoding="utf-8"))["lugares"]
     feats = []
-    for nombre, lon, lat, tipo, jerarquia, fuera in LUGARES:
+    for nombre, tipo, jerarquia, fuera in LUGARES:
+        nodo = nodos[nombre]
         props = {
             "nombre": nombre,
             "tipo": tipo,
             "jerarquia": jerarquia,
             "fuente": "osm-lugares",
-            "metodo": "nodo de localidad OSM consultado y contrastado; coordenada aproximada",
+            "nodo_osm": nodo["nodo_osm"],
+            "metodo": "nodo de localidad OSM; coordenada aproximada",
         }
+        if nombre == "Cura Mori":
+            props["nota"] = "distrito rotulado en su capital, Cucungará"
         if fuera:
             props["fuera_cuenca"] = True
-        feats.append(feature({"type": "Point", "coordinates": [lon, lat]}, props))
+        coords = [round(nodo["lon"], 5), round(nodo["lat"], 5)]
+        feats.append(feature({"type": "Point", "coordinates": coords}, props))
     write("lugares.geojson", feature_collection(feats))
 
 
@@ -1023,11 +1029,11 @@ def build_flood_figure():
             jerarquia = int(props.get("jerarquia") or 3)
             size = 22 if jerarquia == 1 else 18 if jerarquia == 2 else 16
             nombre = str(props.get("nombre") or "")
-            # Piura/Castilla y Cura Mori/La Unión están muy próximos: se dibujan
+            # Piura y Castilla están a ~0,5 km: se rotulan
             # a lados opuestos para que la figura estática no los superponga.
             offsets = {
-                "Castilla": (-9, -4, "rm"),
-                "Piura": (8, -8, "lm"),
+                "Castilla": (9, 0, "lm"),
+                "Piura": (-9, 0, "rm"),
                 "Catacaos": (8, 1, "lm"),
                 "Cura Mori": (-9, -8, "rm"),
                 "La Unión": (8, 6, "lm"),

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import EventBanner from "../components/EventBanner.astro";
+import { flood } from "../lib/flood";
 import { withBase } from "../lib/url";
 import "../styles/editorial.css";
 ---
@@ -251,12 +252,12 @@ import "../styles/editorial.css";
 
         <div class="chapter-data">
           <div>
-            <div class="v">96 507 <small>km²</small></div>
+            <div class="v">{flood.aoi10Publicada} <small>km²</small></div>
             <div class="l">AOI10 · unión publicada</div>
             <div class="s">Piura, Catacaos y La Unión. No es el área de la ciudad.</div>
           </div>
           <div>
-            <div class="v">555 477 <small>km²</small></div>
+            <div class="v">{flood.total} <small>km²</small></div>
             <div class="l">total publicado</div>
             <div class="s">Dos AOI, no una mancha simultánea.</div>
           </div>

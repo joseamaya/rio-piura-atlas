@@ -381,6 +381,32 @@ def check_page_sources(ids: dict[str, dict]):
     print("  páginas: enlaces a fuentes revisados")
 
 
+# Superficie que ANA publica para la cuenca (km²). Ninguna otra área del atlas la
+# supera: una cifra mayor delata una coma decimal escrita como separador de miles.
+AREA_MAXIMA_KM2 = 11_022
+
+
+def areas_excesivas(texto: str) -> list[str]:
+    """Áreas en km² mayores que la cuenca, con cualquier separador de miles."""
+    import re
+
+    patron = r"(?<![\d.,])(\d{1,3}(?:(?:[ .,\u00a0\u202f]|&nbsp;)\d{3})+|\d{4,})\s*(?:<small>\s*)?km²"
+    return [
+        m.group(1)
+        for m in re.finditer(patron, texto)
+        # Con coma y un solo grupo es un decimal del atlas: 56,772 km².
+        if not re.fullmatch(r"\d{1,3},\d{3}", m.group(1))
+        and int(re.sub(r"\D", "", m.group(1))) > AREA_MAXIMA_KM2
+    ]
+
+
+def check_page_areas():
+    for path in sorted((ROOT / "web" / "src").rglob("*.astro")):
+        for cifra in areas_excesivas(path.read_text(encoding="utf-8")):
+            error(f"{path.name}: {cifra} km² supera la superficie de la cuenca")
+    print("  páginas: áreas revisadas")
+
+
 def check_citation():
     path = ROOT / "CITATION.cff"
     if not path.exists():
@@ -723,12 +749,21 @@ def check_places():
     basin = load_valid_basin("lugares.geojson")
     if basin is None:
         return
+    osm = cargar_json(ROOT / "data" / "raw" / "lugares_osm.json")
+    nodos = (osm or {}).get("lugares", {})
     for feature in lugares.get("features", []):
         props = feature.get("properties") or {}
         point = geom_of(feature)
         if point.geom_type != "Point":
             error("lugares.geojson: se esperaban puntos")
             continue
+        nodo = nodos.get(props.get("nombre"))
+        if nodo is None:
+            error(f"lugares.geojson: {props.get('nombre')} no tiene nodo en lugares_osm.json")
+        else:
+            desvio = haversine_km((point.y, point.x), (nodo["lat"], nodo["lon"]))
+            if desvio > 0.05:
+                error(f"lugares.geojson: {props.get('nombre')} está a {desvio:.1f} km de su nodo OSM")
         inside = basin.covers(point)
         if not inside and not props.get("fuera_cuenca"):
             error(f"lugares.geojson: {props.get('nombre')} queda fuera de la cuenca sin marca")
@@ -1467,6 +1502,7 @@ def main() -> int:
     ids = check_sources()
     check_licencias(ids)
     check_page_sources(ids)
+    check_page_areas()
     check_citation()
     check_raw_limits()
     check_layer_fuentes(ids)

@@ -92,7 +92,16 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
               <input type="checkbox" data-layer="rios" checked />
               <span class="swatch" style="background:#1d6a86"></span>
               <span>Red hídrica</span>
+              <span class="layer-kind derived">derivado</span>
             </label>
+            <p class="src layer-note" id="rios-nota">
+              Trazo de HydroRIVERS, derivado de un modelo de terreno (~500 m). La
+              línea que llega a la costa cerca de Sechura no es el cauce actual:
+              desde 1891 el río se dirige a la laguna Ramón
+              (<a href={withBase("/fuentes#siar-piura")}>SIAR</a>) y solo llega al
+              mar en episodios extraordinarios.
+              <a href={withBase("/fuentes#hydrorivers")}>Ficha de la red</a>.
+            </p>
             <label>
               <input type="checkbox" data-layer="agua" checked />
               <span class="swatch" style="background:#1d6a86"></span>
@@ -156,7 +165,9 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
                   <a href={withBase("/fuentes#bajo-piura-derivado")}>Método</a>.
                 </li>
                 <li>
-                  <strong>Red hídrica y agua:</strong> ríos y tramos de HydroRIVERS;
+                  <strong>Red hídrica y agua:</strong> ríos y tramos de HydroRIVERS, un
+                  trazo modelado (~500 m) que llega a la costa aunque el río
+                  termina normalmente en la laguna Ramón;
                   lagunas y salinas de OpenStreetMap.
                   <a href={withBase("/fuentes#hydrorivers")}>HydroRIVERS</a> ·
                   <a href={withBase("/fuentes#osm-agua")}>OSM</a>.
@@ -275,7 +286,7 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
           <ul>
             <li data-legend="cuenca"><span class="legend-sym line"></span><span>Límite de cuenca (ANA)</span></li>
             <li data-legend="subcuencas"><span class="legend-sym sub"></span><span>Subcuencas (derivado)</span></li>
-            <li data-legend="rios"><span class="legend-sym river"></span><span>Red hídrica</span></li>
+            <li data-legend="rios"><span class="legend-sym river"></span><span>Red hídrica (modelada)</span></li>
             <li data-legend="agua"><span class="legend-sym water"></span><span>Lagunas y salinas</span></li>
             <li data-legend="flood"><span class="legend-sym flood"></span><span>Inundación 2017 · unión de observaciones</span></li>
             <li data-legend="obras"><span class="legend-sym works"></span><span>Obras de referencia</span></li>
@@ -343,6 +354,7 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
 <script>
   import maplibregl from "maplibre-gl";
   import "maplibre-gl/dist/maplibre-gl.css";
+  import { numero } from "../lib/format";
   import { withBase } from "../lib/url";
 
   const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector);
@@ -547,7 +559,7 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
   function showCuencaFicha(trigger: HTMLElement | null = null) {
     showFicha(`
       <h3>Cuenca del río Piura</h3>
-      <p><strong>10.938 km²</strong> medidos sobre la geometría publicada.</p>
+      <p><strong>10 938 km²</strong> medidos sobre la geometría publicada.</p>
       <p class="muted">ANA publica 11 022 km² en Shape_Area (EPSG:32718), calculado en otra proyección.
       Fuente: <a href="${withBase("/fuentes#ana-subcuencas")}">ANA, 1:100 000</a>.</p>
     `, trigger);
@@ -846,7 +858,7 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
         floodLoaded = true;
         const features = (data.features || []) as Array<{ properties?: { area_km2?: number } }>;
         const total = features.reduce((sum, f) => sum + Number(f.properties?.area_km2 || 0), 0);
-        setLayerStatus(`Mancha 2017: ${features.length} zonas, ${Math.round(total).toLocaleString("es-PE")} km². La trama es la unión de observaciones, no una mancha simultánea.`);
+        setLayerStatus(`Mancha 2017: ${features.length} zonas, ${numero(total)} km². La trama es la unión de observaciones, no una mancha simultánea.`);
       } catch {
         setLayerStatus("No se pudo cargar la mancha de 2017. Revisa la conexión.");
         throw new Error("flood");
@@ -973,40 +985,48 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
     map.addLayer({ id: "relieve", type: "raster", source: "relieve", paint: { "raster-opacity": 1 } });
     map.moveLayer("relieve", "cuenca-fill");
 
-    const cityLayout: Record<string, { anchor: "left" | "right"; offset: [number, number] }> = {
-      Castilla: { anchor: "right", offset: [-8, -6] },
-      Piura: { anchor: "left", offset: [8, -6] },
-      Catacaos: { anchor: "left", offset: [8, 8] },
-      "Cura Mori": { anchor: "right", offset: [-8, -4] },
-      "La Unión": { anchor: "left", offset: [8, 6] },
-      Paita: { anchor: "right", offset: [-6, 0] },
-      Sechura: { anchor: "right", offset: [-6, 0] },
-      Chulucanas: { anchor: "right", offset: [-6, 0] },
-      Morropón: { anchor: "right", offset: [-6, 0] },
-      Salitral: { anchor: "right", offset: [-6, 0] },
-      Canchaque: { anchor: "right", offset: [-6, 0] },
-      Huarmaca: { anchor: "right", offset: [-6, 0] },
-      Tambogrande: { anchor: "left", offset: [6, -4] },
+    // Lado del punto en que va el rótulo. El punto siempre cae en la coordenada;
+    // Piura y Castilla están a ~0,5 km y se rotulan a lados opuestos.
+    const labelSide: Record<string, "left" | "right"> = {
+      Piura: "left",
+      Castilla: "right",
+      Catacaos: "right",
+      "Cura Mori": "left",
+      "La Unión": "right",
+      Paita: "left",
+      Sechura: "left",
+      Chulucanas: "left",
+      Morropón: "left",
+      Salitral: "left",
+      Canchaque: "left",
+      Huarmaca: "left",
+      Tambogrande: "right",
     };
-    const cityMarkers: Array<{ jerarquia: number; lngLat: [number, number]; anchor: string; offset: [number, number]; marker: maplibregl.Marker }> = [];
+    const cityMarkers: Array<{ jerarquia: number; lngLat: [number, number]; side: "left" | "right"; dot: number; marker: maplibregl.Marker }> = [];
     for (const f of lugares.features) {
       const el = document.createElement("div");
       const nombre = String(f.properties.nombre ?? "Ciudad");
-      el.className = "city";
-      el.dataset.jerarquia = String(f.properties.jerarquia ?? 3);
-      el.innerHTML = `<span class="dot"></span>${nombre}`;
+      const jerarquia = Number(f.properties.jerarquia ?? 3);
+      const side = labelSide[nombre] ?? "right";
+      const dot = jerarquia === 1 ? 5 : 4; // ancho de .dot en map.css
+      el.className = `city city-${side}`;
+      el.dataset.jerarquia = String(jerarquia);
+      el.innerHTML = side === "left" ? `${nombre}<span class="dot"></span>` : `<span class="dot"></span>${nombre}`;
       el.style.visibility = "hidden";
-      const layout = cityLayout[nombre] || { anchor: "left" as const, offset: [5, 0] as [number, number] };
-      const marker = new maplibregl.Marker({ element: el, anchor: layout.anchor, offset: layout.offset })
+      const marker = new maplibregl.Marker({
+        element: el,
+        anchor: side === "left" ? "right" : "left",
+        offset: [side === "left" ? dot / 2 : -dot / 2, 0],
+      })
         .setLngLat(f.geometry.coordinates)
         .addTo(map);
       el.setAttribute("role", "img");
       el.setAttribute("aria-label", `Ciudad de ${nombre}`);
       cityMarkers.push({
-        jerarquia: Number(f.properties.jerarquia ?? 3),
+        jerarquia,
         lngLat: f.geometry.coordinates as [number, number],
-        anchor: layout.anchor,
-        offset: layout.offset,
+        side,
+        dot,
         marker,
       });
     }
@@ -1035,9 +1055,12 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
         const p = map.project(c.lngLat);
         const w = el.offsetWidth || 64;
         const h = el.offsetHeight || 18;
-        const x = c.anchor === "right" ? p.x + c.offset[0] - w : p.x + c.offset[0];
-        const y = p.y + c.offset[1] - h / 2;
-        const box = { x1: x - 2, y1: y - 2, x2: x + w + 2, y2: y + h + 2 };
+        // Solo cuenta el texto: dos puntos casi contiguos pueden compartir lugar
+        // si sus rótulos van a lados opuestos.
+        const gap = c.dot / 2 + 2;
+        const y = p.y - h / 2;
+        const [x1, x2] = c.side === "left" ? [p.x - w, p.x - gap] : [p.x + gap, p.x + w];
+        const box = { x1, y1: y - 2, x2, y2: y + h + 2 };
         const outside = box.x1 < 4 || box.x2 > map.getContainer().clientWidth - 4 || box.y1 < 4 || box.y2 > map.getContainer().clientHeight - 4;
         const overlaps = placed.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
         if (outside || overlaps) el.style.visibility = "hidden";
@@ -1110,7 +1133,7 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
       if (floodHit) {
         const p = floodHit.properties || {};
         const area = Number(p.area_km2 || 0);
-        const areaTexto = area.toLocaleString("es-PE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+        const areaTexto = numero(area, 1);
         const unionOriginal = Number(p.area_union_original_km2 || 0);
         const overlap = Number(p.solapamiento_observaciones_km2 || 0);
         showFicha(`<div class="fp-kicker">Evento documentado</div>
@@ -1118,10 +1141,10 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
           <p class="muted">${p.zona || "AOI10 / AOI11"}</p>
           <div class="fp-data">
             <div><div class="fp-value">${areaTexto} <small>km²</small></div><div class="fp-label">unión publicada</div></div>
-            <div><div class="fp-value">${unionOriginal.toLocaleString("es-PE", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} <small>km²</small></div><div class="fp-label">unión original</div></div>
+            <div><div class="fp-value">${numero(unionOriginal, 1)} <small>km²</small></div><div class="fp-label">unión original</div></div>
           </div>
           <div class="fp-section"><h3>Qué mide</h3><p>Unión de observaciones del 26 y 30 de marzo; no es una mancha simultánea ni un modelo hidráulico.</p></div>
-          <div class="fp-section"><h3>Advertencia</h3><p>La suma de observaciones de AOI10 no es una superficie: ${overlap.toLocaleString("es-PE", { maximumFractionDigits: 1 })} km² se observaron en ambas fechas.</p></div>
+          <div class="fp-section"><h3>Advertencia</h3><p>La suma de observaciones de AOI10 no es una superficie: ${numero(overlap, 1)} km² se observaron en ambas fechas.</p></div>
           <p class="fp-source">Fuente: <a href="${withBase("/fuentes#copernicus-ems-emsr199")}">Copernicus EMSR199</a>.</p>`, mapCanvas);
         return;
       }
@@ -1130,12 +1153,13 @@ const validadas = fuentes.filter((f) => disponibilidadDe(f) === "validada").leng
       if (p.nombre === "Cuenca del río Piura") {
         showCuencaFicha(mapCanvas);
       } else if (p.nombre && p.area_km2) {
-        showFicha(`<h3>${p.nombre}</h3><p>Área: <strong>${Math.round(p.area_km2).toLocaleString("es-PE")} km²</strong></p>
+        showFicha(`<h3>${p.nombre}</h3><p>Área: <strong>${numero(p.area_km2)} km²</strong></p>
           ${p.fuente === "bajo-piura-derivado" ? '<p class="muted">Unidad derivada: no es una delimitación oficial nueva de ANA.</p>' : ""}
           <p class="muted">Fuente: <a href="${withBase("/fuentes")}#${p.fuente}">${p.fuente || "fuente"}</a></p>`, mapCanvas);
       } else if (p.aporte_km2) {
-        showFicha(`<h3>Tramo de río</h3><p>Área aportante: <strong>${Math.round(p.aporte_km2).toLocaleString("es-PE")} km²</strong></p>
-          <p class="muted">Fuente: <a href="${withBase("/fuentes#hydrorivers")}">HydroRIVERS v1.0</a></p>`, mapCanvas);
+        showFicha(`<h3>Tramo de río (red modelada)</h3><p>Área aportante: <strong>${numero(p.aporte_km2)} km²</strong></p>
+          <p class="muted">Fuente: <a href="${withBase("/fuentes#hydrorivers")}">HydroRIVERS v1.0</a></p>
+          <p class="muted">Trazo derivado de un modelo de terreno (~500 m), no el cauce actual levantado. Que llegue a la costa no indica que el río desemboque hoy en el mar.</p>`, mapCanvas);
       } else if (p.nombre) {
         showFicha(`<h3>${p.nombre}</h3><p class="muted">Fuente: <a href="${withBase("/fuentes")}#${p.fuente}">${p.fuente || "fuente"}</a></p>`, mapCanvas);
       } else {

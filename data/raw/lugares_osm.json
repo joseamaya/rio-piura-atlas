@@ -1,0 +1,98 @@
+{
+  "fuente": "osm-lugares",
+  "licencia": "ODbL 1.0 · © OpenStreetMap contributors",
+  "consultado": "2026-12-28",
+  "lugares": {
+    "Piura": {
+      "nodo_osm": 272379571,
+      "nombre_osm": "Piura",
+      "place": "city",
+      "lon": -80.6266607,
+      "lat": -5.1971052
+    },
+    "Castilla": {
+      "nodo_osm": 3285242971,
+      "nombre_osm": "Castilla",
+      "place": "suburb",
+      "lon": -80.6224752,
+      "lat": -5.2016348
+    },
+    "Catacaos": {
+      "nodo_osm": 320109749,
+      "nombre_osm": "Catacaos",
+      "place": "town",
+      "lon": -80.6760774,
+      "lat": -5.2654817
+    },
+    "Chulucanas": {
+      "nodo_osm": 320030135,
+      "nombre_osm": "Chulucanas",
+      "place": "town",
+      "lon": -80.1609229,
+      "lat": -5.0965065
+    },
+    "Tambogrande": {
+      "nodo_osm": 1588558260,
+      "nombre_osm": "Tambogrande",
+      "place": "town",
+      "lon": -80.3424013,
+      "lat": -4.9353455
+    },
+    "Morropón": {
+      "nodo_osm": 2507483632,
+      "nombre_osm": "Morropón",
+      "place": "town",
+      "lon": -79.9717204,
+      "lat": -5.1842922
+    },
+    "Sechura": {
+      "nodo_osm": 2505711675,
+      "nombre_osm": "Sechura",
+      "place": "town",
+      "lon": -80.8223327,
+      "lat": -5.5575353
+    },
+    "Paita": {
+      "nodo_osm": 6486650875,
+      "nombre_osm": "Paita",
+      "place": "city",
+      "lon": -81.1136793,
+      "lat": -5.0851637
+    },
+    "La Unión": {
+      "nodo_osm": 2610809567,
+      "nombre_osm": "La Unión",
+      "place": "town",
+      "lon": -80.7439051,
+      "lat": -5.4043679
+    },
+    "Cura Mori": {
+      "nodo_osm": 3285241339,
+      "nombre_osm": "Cucungará",
+      "place": "town",
+      "lon": -80.6636591,
+      "lat": -5.3202649
+    },
+    "Huarmaca": {
+      "nodo_osm": 2917011131,
+      "nombre_osm": "Huarmaca",
+      "place": "town",
+      "lon": -79.523988,
+      "lat": -5.5677869
+    },
+    "Salitral": {
+      "nodo_osm": 2683591317,
+      "nombre_osm": "Salitral",
+      "place": "village",
+      "lon": -79.8325696,
+      "lat": -5.3421136
+    },
+    "Canchaque": {
+      "nodo_osm": 2684176241,
+      "nombre_osm": "Canchaque",
+      "place": "village",
+      "lon": -79.6062858,
+      "lat": -5.3763541
+    }
+  }
+}

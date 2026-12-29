@@ -56,8 +56,8 @@ MESES = (
 )
 
 CITY_LABELS = {
-    "Piura": {"dx": 16, "dy": -10, "anchor": "lm", "size": 30, "bold": True},
-    "Castilla": {"dx": -16, "dy": -10, "anchor": "rm", "size": 28, "bold": True},
+    "Piura": {"dx": -16, "dy": -10, "anchor": "rm", "size": 30, "bold": True},
+    "Castilla": {"dx": 16, "dy": -10, "anchor": "lm", "size": 28, "bold": True},
     "Catacaos": {"dx": 16, "dy": 8, "anchor": "lm", "size": 23, "bold": False},
 }
 

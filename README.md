@@ -134,7 +134,7 @@ solo se descarga al abrir esa página.
   superficie fuera por subcuenca, huecos por componente y agujeros interiores**, áreas
   geodésicas, cortes, resolución efectiva, malla de elevación, GLB y presupuesto de
   datos. Las tolerancias están justificadas a escala 1:100 000.
-- `python3 -m unittest discover -s etl/tests -v` ejecuta **143 pruebas** de geometría,
+- `python3 -m unittest discover -s etl/tests -v` ejecuta **146 pruebas** de geometría,
   validación antes de reparar, topología sintética, fidelidad, esquema de fuentes,
   ETL histórico de SENAMHI, calidad y cobertura de series, geografía de estaciones,
   auditoría de servicios geoespaciales y contrato de datos publicados. Tres pruebas
@@ -214,7 +214,7 @@ La validación científica de la fase 2.2 está en `docs/15`–`docs/17`:
   comercial incompatible con la licencia CC BY 4.0 del atlas; la ZEE no declara
   licencia. Las tres fuentes quedan con `publicacion: bloqueada`.
 - No se agregó ninguna capa ni se publicó ningún dato nuevo. El catálogo pasó a
-  49 fuentes y las pruebas de Python a 136; hoy son 143 con el módulo ciudad y la
+  49 fuentes y las pruebas de Python a 136; hoy son 146 con el módulo ciudad y la
   línea pluvial.
 
 ## Fase 3
