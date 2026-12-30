@@ -8,6 +8,7 @@ licencia original.
 |---|---|---|
 | Three.js | MIT | motor de la maqueta 3D |
 | Draco decoder (`draco_wasm_wrapper.js`, `draco_decoder.wasm`) | Apache 2.0 | descompresión del GLB de la maqueta |
+| Godot Engine | MIT y otras (textos en `licencias.html` de la exportación) | motor del simulador (`simulador/`) |
 | Newsreader | SIL Open Font License 1.1 | tipografía editorial |
 | Archivo | SIL Open Font License 1.1 | tipografía de interfaz y cartografía |
 

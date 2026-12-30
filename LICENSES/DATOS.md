@@ -84,6 +84,9 @@ licencia de su fuente original.
 | `piuravirtual-puentes-2026-12-30` | Piura Virtual — puentes cerrados en la ciudad, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
+| `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
+| `google-open-buildings-v3` | Google — Open Buildings v3 | CC BY 4.0 u ODbL 1.0; se usa ODbL 1.0 | sí, con atribución y compartir igual |
+| `google-open-buildings-temporal` | Google — Open Buildings 2.5D Temporal | CC BY 4.0 u ODbL 1.0; se usa ODbL 1.0 | sí, con atribución; citar Copernicus Sentinel |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
 | `arcc-plan-drenaje-2022` | ARCC / UKDT — Plan Maestro de Drenaje Pluvial 2022 | documento público; citar; no reutilizar mapas sin permiso | citar; no digitalizar mapas |
 | `anin-drenaje-2026` | ANIN — viabilidad del drenaje pluvial CUI 2667637 (2026) | documento público; citar | citar; no hay shapefiles |

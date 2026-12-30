@@ -2690,3 +2690,91 @@ fuentes:
     notas: >
       Se usa para explicar por qué una curva IDF no sustituye una serie
       subdiaria local. No se publica como capa.
+
+  # Simulador 2017 (`simulador/`). Pendiente de publicación: ninguna habilita una capa del mapa.
+  - id: osm-simulador-2017
+    titulo: "OpenStreetMap — edificios, calles, agua y usos de suelo del simulador"
+    ambito: [cuenca, ciudad]
+    institucion: OpenStreetMap contributors
+    url: https://www.openstreetmap.org/copyright
+    fecha: "2026-12-30"
+    escala: "variable; digitalización colaborativa"
+    licencia: ODbL 1.0
+    estado: disponible
+    metodo: consulta Overpass por bounding box; se quitan las etiquetas de contacto
+    grupo: Estudios
+    certeza: derivado
+    tipo: dataset
+    disponibilidad: descargable
+    publicacion: pendiente
+    tipo_evidencia: [colaborativa]
+    periodo: "2026-12-30 (consulta)"
+    formato: "JSON de Overpass"
+    crs: "EPSG:4326"
+    descarga: https://overpass-api.de/api/interpreter
+    documento: "Consulta en simulador/herramientas/descargar_osm.sh, sello OSM 2026-12-30T01:05:51Z"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Describe la ciudad actual, no la de 2017. Cobertura desigual: 26 332 edificios en el recorte.
+      Es ODbL: la base derivada se comparte bajo la misma licencia.
+    capas: []
+    notas: >
+      El río, los canales y las lagunas son agua cartografiada, no el nivel de una fecha.
+
+  - id: google-open-buildings-v3
+    titulo: "Google Open Buildings v3 — huellas de edificios"
+    ambito: [cuenca, ciudad]
+    institucion: Google Research
+    url: https://sites.research.google/gr/open-buildings/
+    fecha: null
+    escala: "huella de edificio; detección automática"
+    licencia: CC BY 4.0 u ODbL 1.0, a elección (se usa ODbL 1.0)
+    estado: disponible
+    metodo: descarga de la celda S2 905; unión con OpenStreetMap, que tiene prioridad
+    grupo: Estudios
+    certeza: derivado
+    tipo: dataset
+    disponibilidad: descargable
+    publicacion: pendiente
+    tipo_evidencia: [observacion_satelital]
+    periodo: "v3"
+    formato: "CSV comprimido"
+    crs: "EPSG:4326"
+    descarga: https://sites.research.google/gr/open-buildings/
+    documento: "Open Buildings v3, celda S2 de nivel 4 905"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Detección automática: hay omisiones, falsos positivos y casas unidas. No es un catastro ni
+      identifica uso, material o habitantes.
+    capas: []
+    notas: >
+      197 555 huellas aceptadas en el recorte; el criterio está en simulador/README.md.
+
+  - id: google-open-buildings-temporal
+    titulo: "Google Open Buildings 2.5D Temporal — presencia y altura en 2017"
+    ambito: [cuenca, ciudad]
+    institucion: Google Research
+    url: https://sites.research.google/gr/open-buildings/temporal/
+    fecha: null
+    escala: "resolución efectiva de unos 4 m; anual, 2016–2023"
+    licencia: CC BY 4.0 u ODbL 1.0, a elección (se usa ODbL 1.0)
+    estado: disponible
+    metodo: mediana de altura y presencia media dentro de cada huella
+    grupo: Estudios
+    certeza: derivado
+    tipo: dataset
+    disponibilidad: descargable
+    publicacion: pendiente
+    tipo_evidencia: [observacion_satelital]
+    periodo: "2017 (centrado en el 30 de junio)"
+    formato: "GeoTIFF"
+    crs: "EPSG:32717"
+    descarga: https://sites.research.google/gr/open-buildings/temporal/
+    documento: "Open Buildings 2.5D Temporal v1, año 2017"
+    consultado: "2026-12-30"
+    limitaciones: >
+      No es la ciudad exacta de marzo de 2017. No detectar una casa no prueba que no existiera. Las
+      alturas son gruesas: difieren unos 3 m en promedio en 100 edificios comparados.
+    capas: []
+    notas: >
+      Aprovecha datos Copernicus Sentinel (2016-2023) procesados por la ESA.
