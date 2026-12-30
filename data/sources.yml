@@ -2035,7 +2035,7 @@ fuentes:
       confirma un desborde: advierte de que es probable.
     capas: []
     notas: >
-      Consultado el 30/12/2026 a las 8:08 a. m.: nivel rojo, vigente del 29/12, 8:00 p. m.,
+      Consultado el 30/12/2026 a las 8:08 y a las 9:25 a. m.: nivel rojo, vigente del 29/12, 8:00 p. m.,
       al 30/12, 4:00 p. m. (20 horas). La noche del 29 figuraba con 12 horas de duración.
       El atlas no copia el caudal.
 
@@ -2180,6 +2180,93 @@ fuentes:
     capas: []
     notas: >
       La nota atribuye la inundación a las lluvias y no menciona un desborde del río.
+
+  - id: eltiempo-caudal-2026-12-30
+    titulo: "El Tiempo — caudal del río Piura, reporte de las 7:00 a. m. del 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/rio-piura-disminuye-ligeramente-pero-se-mantiene-en-alerta-roja-con-2083-m%c2%b3-s-caudal-aumenta-en-chulucanas-y-tambogrande/
+    fecha: "2026-12-30"
+    escala: "estación hidrológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que difunde el reporte del COER Piura y el PECHP
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura disminuye ligeramente, pero se mantiene en alerta roja con 2,083 m³/s: caudal aumenta en Chulucanas y Tambogrande, El Tiempo, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Datos preliminares del PECHP difundidos por prensa; difieren de los de SENAMHI. Situación en
+      curso: el atlas recoge la tendencia y no copia los caudales.
+    capas: []
+    notas: >
+      Tendencia ascendente en Chulucanas y Tambogrande a las 7:00 a. m.; la ciudad, sin variación
+      y por encima del umbral rojo.
+
+  - id: piuravirtual-lluvia-2026-12-30
+    titulo: "Piura Virtual — lluvia en Chulucanas y Piura, 29 y 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/cuanto-llovio-chulucanas-203-milimetros-piura-125-milimetros-lluvia-noche-29-30-diciembre-2026/
+    fecha: "2026-12-30"
+    escala: "estación meteorológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que resume los acumulados de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29/30"
+    formato: "web"
+    descarga: null
+    documento: "Chulucanas recibió 203 milímetros de lluvia y Piura, 125, en menos de un día, Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Prensa que resume publicaciones de SENAMHI; no se localizaron los originales. Acumulados
+      preliminares de menos de un día, puntuales y con hora de cierre distinta por estación.
+    capas: []
+    notas: >
+      Conteo desde las 7:00 a. m. del 29/12: Chulucanas, 203,2 mm hasta las 5:00 a. m. del 30;
+      Piura, 125,3 mm hasta las 6:00 a. m.
+
+  - id: piuravirtual-puentes-2026-12-30
+    titulo: "Piura Virtual — puentes cerrados en la ciudad, 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/semaforo-piurano-miercoles-30-diciembre-2026/
+    fecha: "2026-12-30"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a Cutivalú
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "El Semáforo Piurano de hoy, miércoles 30 de diciembre: río en rojo, puente Sánchez Cerro cerrado y más lluvia, Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Nota que el medio actualiza durante el día; los cierres pueden cambiar en horas. No se
+      localizó el comunicado oficial del cierre.
+    capas: []
+    notas: >
+      Puentes Sánchez Cerro y Cáceres cerrados a vehículos y peatones. Datos revisados por el
+      medio a las 9:12 a. m. del 30/12.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje

@@ -79,6 +79,9 @@ licencia de su fuente original.
 | `eltiempo-senamhi-desborde-2026-12-29` | El Tiempo — SENAMHI reporta desborde del río Piura en Tambogrande y Chulucanas | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `infobae-tambogrande-2026-12-30` | Infobae — daños por el desborde del río Piura en Tambogrande | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `rpp-pozo-ramos-2026-12-29` | RPP — inundación en Nuevo Pozo de los Ramos, Cura Mori | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `eltiempo-caudal-2026-12-30` | El Tiempo — caudal del río Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-lluvia-2026-12-30` | Piura Virtual — lluvia en Chulucanas y Piura, 29 y 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-puentes-2026-12-30` | Piura Virtual — puentes cerrados en la ciudad, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
