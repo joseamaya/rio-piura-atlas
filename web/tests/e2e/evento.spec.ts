@@ -28,6 +28,12 @@ test.describe("registro del evento 2026-11", () => {
     await expect(page.locator("#emergencia-continua")).toContainText(
       "el COER Piura recomendó la evacuación preventiva",
     );
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "SENAMHI mantenía un aviso rojo por el río Piura en la ciudad",
+    );
+    await expect(
+      page.locator("#emergencia-continua").getByRole("link", { name: "avisos hidrológicos de SENAMHI" }),
+    ).toHaveAttribute("href", /senamhi\.gob\.pe\/\?p=avisos-detalle-hidrologicos/);
     expect(errors).toEqual([]);
   });
 

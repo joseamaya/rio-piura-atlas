@@ -2009,6 +2009,92 @@ fuentes:
     notas: >
       Reporte de las 9:19 p. m. del 28/12/2026. Locuto está en la margen izquierda.
 
+  - id: senamhi-aviso-2053-2026
+    titulo: "SENAMHI — aviso hidrológico N.° 2053, río Piura, estación Puente Eguiguren"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71361&ce=210503
+    fecha: "2026-12-29"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la tabla de avisos hidrológicos de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-12-29/30"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 2053"
+    pagina: "tabla de avisos"
+    consultado: "2026-12-29"
+    limitaciones: >
+      Se verificaron el número, el nivel, las fechas y la duración en la tabla; el texto
+      del aviso se cita por prensa. El aviso caduca y la página cambia.
+    capas: []
+    notas: >
+      Figuraba vigente, en nivel rojo y con 12 horas de duración, el 29/12/2026 a las
+      10:22 p. m. El atlas no copia el caudal.
+
+  - id: piuravirtual-senamhi-2053-2026-12-29
+    titulo: "Piura Virtual — aviso rojo del río Piura en la ciudad (SENAMHI N.° 2053)"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/alerta-roja-rio-piura-puente-eguiguren-aviso-2053-senamhi-12-zonas-hasta-miercoles-30-diciembre-2026/
+    fecha: "2026-12-29"
+    escala: "centro poblado"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que resume el aviso de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29/30"
+    formato: "web"
+    descarga: null
+    documento: "Alerta roja del río Piura en la ciudad: 12 zonas en riesgo hasta las 8:00 a. m. del miércoles, Piura Virtual, 29/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-29"
+    limitaciones: >
+      Prensa que resume un aviso oficial. Situación en curso; el atlas no copia los
+      caudales ni la lista de centros poblados.
+    capas: []
+    notas: >
+      Recoge el probable desborde y la vigencia hasta el 30/12/2026, 8:00 a. m. Datos
+      revisados por el medio a las 10:09 p. m. del 29/12.
+
+  - id: piuravirtual-coer-2026-12-29
+    titulo: "COER Piura — riesgo alto en 12 distritos, Comunicado Oficial N.° 04-2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-alerta-roja-peligro-extremo-1900-m3-s-12-distritos-coer-29-diciembre-2026/
+    fecha: "2026-12-29"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que difunde el comunicado del COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura llega a nivel de peligro extremo: estos son los 12 distritos en riesgo, Piura Virtual, 29/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-29"
+    limitaciones: >
+      No se localizó el comunicado original del COER, solo su difusión por prensa. Otra
+      nota de prensa habla de 13 distritos. El atlas no copia los caudales.
+    capas: []
+    notas: >
+      Enumera los 12 distritos y las indicaciones a la población.
+
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
   # colaborativo y la serie de lluvia. Ninguna habilita una capa urbana nueva.
