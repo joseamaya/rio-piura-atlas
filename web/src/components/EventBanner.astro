@@ -1,4 +1,5 @@
 ---
+import { primerVencimiento } from "../lib/crecida";
 import { withBase } from "../lib/url";
 ---
 
@@ -8,9 +9,14 @@ import { withBase } from "../lib/url";
   <span class="event-text">
     La emergencia sigue: el 30 de diciembre la crecida del río Piura iba hacia el Bajo Piura y seguía la alerta roja por lluvias.
     Registro y enlaces oficiales; no es un sistema de alerta.
+    <strong data-desde={primerVencimiento} hidden>Algún aviso citado ya venció: consulta SENAMHI.</strong>
   </span>
   <span class="event-arrow">Leer el registro →</span>
 </a>
+
+<script>
+  import "../scripts/caducidad";
+</script>
 
 <style>
   .event-banner {

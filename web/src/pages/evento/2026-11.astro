@@ -1,5 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import CrecidaAvisos from "../../components/CrecidaAvisos.astro";
+import crecida, { horaLima } from "../../lib/crecida";
 import { withBase } from "../../lib/url";
 import "../../styles/editorial.css";
 ---
@@ -30,14 +32,15 @@ import "../../styles/editorial.css";
 
       <div class="note warn" id="emergencia-continua" style="margin-top:28px;">
         <div class="note-title">La emergencia no terminó en noviembre</div>
+        <CrecidaAvisos />
         <p>
           <strong>El aviso del río Piura en la ciudad bajó de rojo a naranja</strong> al mediodía
-          del 30 de diciembre. SENAMHI lo mantiene hasta la medianoche, por el puente Eguiguren, con
+          del 30 de diciembre. SENAMHI lo emitió hasta la medianoche, por el puente Eguiguren, con
           el río todavía cerca del umbral rojo
           (<a href={withBase("/fuentes#senamhi-aviso-2064-2026")}>aviso hidrológico N.° 2064</a>).
           Reemplaza al aviso rojo de la noche del 29
           (<a href={withBase("/fuentes#senamhi-aviso-2053-2026")}>N.° 2053</a>). <strong>Río arriba, en
-          Tambogrande, el aviso seguía en rojo</strong>, con vigencia hasta el 30
+          Tambogrande, el aviso seguía en rojo</strong> y SENAMHI lo amplió hasta las 5:00 a. m. del 31
           (<a href={withBase("/fuentes#senamhi-aviso-2031-2026")}>N.° 2031</a>). Que un aviso baje o
           venza no significa que el riesgo haya pasado.
         </p>
@@ -90,7 +93,7 @@ import "../../styles/editorial.css";
           significa que no haya ocurrido ni que no haya riesgo.
         </p>
         <p class="source-line" style="margin-top:8px;">
-          Situación al 30/12/2026, 1:25 p. m.; puede haber cambiado. Consulta los
+          Situación al {horaLima(crecida.situacion)}; puede haber cambiado. Consulta los
           <a href="https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos">avisos hidrológicos de SENAMHI</a>
           y los canales oficiales, no esta página.
         </p>
@@ -107,7 +110,7 @@ import "../../styles/editorial.css";
           avisos, no pronostica y no reemplaza a ninguna autoridad.
         </p>
         <p class="source-line" style="margin-top:8px;">
-          Última revisión: 30/12/2026, 1:25 p. m. (aviso sobre la crecida); el resto del registro, 28/12/2026. Si una cifra cambia, se actualiza con su fuente.
+          Última revisión: {horaLima(crecida.situacion)} (aviso sobre la crecida); el resto del registro, 28/12/2026. Si una cifra cambia, se actualiza con su fuente.
         </p>
       </div>
 

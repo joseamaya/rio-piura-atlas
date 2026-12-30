@@ -47,6 +47,49 @@ test.describe("registro del evento 2026-11", () => {
     expect(errors).toEqual([]);
   });
 
+  test("antes de vencer, muestra los avisos y teléfonos sin mensaje de caducidad", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-30T23:59:00-05:00"));
+    await page.goto("evento/2026-11/");
+    await expect(page.locator(".avisos li")).toHaveCount(3);
+    await expect(page.locator(".avisos .vencido")).toHaveCount(0);
+    await expect(page.locator(".avisos li").nth(1)).toContainText("Vence: 31/12/2026, 5:00 a. m.");
+    await expect(page.locator(".caduco p")).toBeHidden();
+    for (const [nombre, numero] of [
+      ["Bomberos", "116"],
+      ["Policía", "105"],
+      ["SAMU", "106"],
+      ["Defensa Civil", "115"],
+      ["Serenazgo", "980900384"],
+    ]) {
+      await expect(page.locator(".telefonos li", { hasText: nombre }).getByRole("link")).toHaveAttribute(
+        "href",
+        `tel:${numero}`,
+      );
+    }
+    await page.goto("./");
+    await expect(page.locator(".event-banner strong")).toBeHidden();
+  });
+
+  test("cada aviso se marca como vencido a su hora, aunque la página siga abierta", async ({ page }) => {
+    await page.clock.install({ time: new Date("2026-12-30T23:59:00-05:00") });
+    await page.goto("evento/2026-11/");
+    await expect(page.locator(".caduco p")).toBeHidden();
+    await page.clock.runFor("02:00");
+    await expect(page.locator(".caduco p")).toContainText("Uno de los avisos citados aquí ya venció");
+    await expect(page.locator(".avisos .vencido")).toHaveCount(1);
+    await expect(page.locator(".avisos .vencido")).toContainText("Venció: 31/12/2026, 12:00 a. m. (medianoche del 30 al 31)");
+
+    await page.clock.setFixedTime(new Date("2026-12-31T05:00:00-05:00"));
+    await page.goto("evento/2026-11/");
+    await expect(page.locator(".caduco p")).toContainText("2 de los 3 avisos citados aquí ya vencieron");
+
+    await page.clock.setFixedTime(new Date("2027-01-02T00:00:00-05:00"));
+    await page.goto("evento/2026-11/");
+    await expect(page.locator(".caduco p")).toContainText("Todos los avisos citados aquí ya vencieron");
+    await page.goto("./");
+    await expect(page.locator(".event-banner strong")).toBeVisible();
+  });
+
   test("la portada enlaza al registro y el aviso no se solapa en móvil", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("./");

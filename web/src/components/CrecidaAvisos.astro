@@ -1,0 +1,126 @@
+---
+import crecida, { horaLima, primerVencimiento } from "../lib/crecida";
+import { withBase } from "../lib/url";
+
+const fuentesTelefonos = [...new Set(crecida.telefonos.map((t) => t.fuente))];
+const nombreFuente: Record<string, string> = {
+  "pcm-telefonos-emergencia": "gob.pe",
+  "munipiura-telefonos-emergencia": "Municipalidad de Piura",
+};
+---
+
+<div class="crecida">
+  <div class="caduco" role="status">
+    <p data-desde={primerVencimiento} hidden>
+      <strong data-cuenta>Al menos un aviso citado aquí ya venció.</strong> Puede haber uno nuevo, y el riesgo
+      puede seguir. Consulta los
+      <a href="https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos">avisos actuales en SENAMHI</a>.
+    </p>
+  </div>
+
+  <h2>Si estás en peligro, llama</h2>
+  <ul class="telefonos">
+    {crecida.telefonos.map((t) => (
+      <li><span>{t.nombre}</span> <a href={`tel:${t.numero.replaceAll(" ", "")}`}>{t.numero}</a></li>
+    ))}
+  </ul>
+  <p class="source-line">
+    Números publicados por
+    {fuentesTelefonos.map((id, i) => (
+      <>{i > 0 && " y "}<a href={withBase(`/fuentes#${id}`)}>{nombreFuente[id] ?? id}</a></>
+    ))}. Este atlas no atiende emergencias.
+  </p>
+
+  <h2>Avisos de SENAMHI citados</h2>
+  <ul class="avisos">
+    {crecida.avisos.map((a) => (
+      <li data-vence={a.vence}>
+        <span class="aviso-nombre">{a.nombre}: {a.nivel}</span>
+        <span>
+          <span data-verbo>Vence</span>: {horaLima(a.vence)} ·
+          <a href={withBase(`/fuentes#${a.fuente}`)}>aviso N.° {a.numero}</a>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="source-line">
+    Consultados el {horaLima(crecida.avisosConsultados)}, hora de Piura. SENAMHI puede cambiarlos antes de que venzan.
+  </p>
+</div>
+
+<script>
+  import "../scripts/caducidad";
+</script>
+
+<style>
+  .crecida {
+    margin: 10px 0 18px;
+    max-width: 72ch;
+  }
+  .crecida h2 {
+    margin: 16px 0 6px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .crecida ul {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    font-family: var(--font-ui);
+  }
+  .crecida li {
+    margin: 0;
+  }
+  .caduco p {
+    margin: 0;
+    padding: 12px 14px;
+    border: 2px solid var(--clay);
+    color: var(--ink);
+  }
+  .telefonos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0 18px;
+  }
+  .telefonos li {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+  }
+  .telefonos a {
+    padding: 6px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .avisos li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 18px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.86rem;
+  }
+  .avisos a {
+    white-space: nowrap;
+  }
+  .aviso-nombre {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .avisos .vencido .aviso-nombre {
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+  .avisos .vencido [data-verbo] {
+    font-weight: 700;
+    color: var(--clay);
+  }
+</style>
