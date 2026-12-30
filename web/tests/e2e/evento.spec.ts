@@ -31,6 +31,10 @@ test.describe("registro del evento 2026-11", () => {
     await expect(page.locator("#emergencia-continua")).toContainText(
       "hasta las 4:00 p. m. del 30",
     );
+    await expect(page.locator("#emergencia-continua")).toContainText("Río arriba volvía a subir");
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "Los puentes Sánchez Cerro y Cáceres estaban cerrados",
+    );
     await expect(page.locator("#emergencia-continua")).toContainText(
       "SENAMHI mantenía un aviso rojo por el río Piura en la ciudad",
     );
