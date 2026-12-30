@@ -2018,7 +2018,7 @@ fuentes:
     escala: "estación hidrológica"
     licencia: documento público; citar
     estado: disponible
-    metodo: consulta de la tabla de avisos hidrológicos de SENAMHI
+    metodo: consulta de la tabla y del detalle del aviso en la web de SENAMHI
     grupo: Inundaciones y riesgo
     certeza: documentado
     tipo: documento
@@ -2027,16 +2027,17 @@ fuentes:
     periodo: "2026-12-29/30"
     formato: "web"
     descarga: null
-    documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 2053"
-    pagina: "tabla de avisos"
-    consultado: "2026-12-29"
+    documento: "Incremento del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 2053"
+    pagina: "detalle del aviso"
+    consultado: "2026-12-30"
     limitaciones: >
-      Se verificaron el número, el nivel, las fechas y la duración en la tabla; el texto
-      del aviso se cita por prensa. El aviso caduca y la página cambia.
+      El aviso caduca, SENAMHI puede ampliarlo con el mismo número y la página cambia. No
+      confirma un desborde: advierte de que es probable.
     capas: []
     notas: >
-      Figuraba vigente, en nivel rojo y con 12 horas de duración, el 29/12/2026 a las
-      10:22 p. m. El atlas no copia el caudal.
+      Consultado el 30/12/2026 a las 8:08 a. m.: nivel rojo, vigente del 29/12, 8:00 p. m.,
+      al 30/12, 4:00 p. m. (20 horas). La noche del 29 figuraba con 12 horas de duración.
+      El atlas no copia el caudal.
 
   - id: piuravirtual-senamhi-2053-2026-12-29
     titulo: "Piura Virtual — aviso rojo del río Piura en la ciudad (SENAMHI N.° 2053)"
@@ -2060,7 +2061,8 @@ fuentes:
     pagina: "nota completa"
     consultado: "2026-12-29"
     limitaciones: >
-      Prensa que resume un aviso oficial. Situación en curso; el atlas no copia los
+      Prensa que resume un aviso oficial. Su hora de fin (8:00 a. m.) quedó superada: SENAMHI
+      amplió el aviso hasta las 4:00 p. m. del 30/12. Situación en curso; el atlas no copia los
       caudales ni la lista de centros poblados.
     capas: []
     notas: >
@@ -2094,6 +2096,90 @@ fuentes:
     capas: []
     notas: >
       Enumera los 12 distritos y las indicaciones a la población.
+
+  - id: eltiempo-senamhi-desborde-2026-12-29
+    titulo: "El Tiempo — SENAMHI reporta desborde del río Piura en Tambogrande y Chulucanas"
+    ambito: [cuenca]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/el-nino-senamhi-reporta-activacion-de-quebradas-en-siete-puntos-de-la-region-y-desborde-del-rio-piura-en-tambogrande-y-chulucanas/
+    fecha: "2026-12-29"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que resume el reporte de quebradas de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29"
+    formato: "web"
+    descarga: null
+    documento: "El Niño: Senamhi reporta activación de quebradas en siete puntos de la región y desborde del río Piura en Tambogrande y Chulucanas, El Tiempo, 29/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      No se localizó el reporte original (aviso de corto plazo N.° 362-2026). No precisa qué
+      sectores se inundaron.
+    capas: []
+    notas: >
+      El desborde figura a la altura de Tambogrande; el ámbito afectado incluye Chulucanas y
+      otros sectores.
+
+  - id: infobae-tambogrande-2026-12-30
+    titulo: "Infobae — daños por el desborde del río Piura en Tambogrande"
+    ambito: [cuenca]
+    institucion: Infobae
+    url: https://www.infobae.com/peru/2026/12/30/por-que-el-desborde-del-rio-piura-amenaza-con-dejar-aislado-a-tambogrande-y-agrava-la-crisis-de-sus-familias/
+    fecha: "2026-12-30"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota de prensa
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12"
+    formato: "web"
+    descarga: null
+    documento: "¿Por qué el desborde del río Piura amenaza con dejar aislado a Tambogrande y agrava la crisis de sus familias?, Infobae, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Recoge declaraciones del alcalde. No fecha cada daño ni separa las crecidas del 26 y del
+      28 de diciembre; el atlas no copia sus conteos de familias.
+    capas: []
+    notas: >
+      Describe calles y viviendas inundadas y vías de salida dañadas.
+
+  - id: rpp-pozo-ramos-2026-12-29
+    titulo: "RPP — inundación en Nuevo Pozo de los Ramos, Cura Mori"
+    ambito: [cuenca]
+    institucion: RPP
+    url: https://rpp.pe/rotafono/emergencias/piura-pobladores-de-pozo-de-los-ramos-inundados-tras-intensas-lluvias-piden-apoyo-urgente-fenomenos-el-nino-video-noticia-1724915
+    fecha: "2026-12-29"
+    escala: "caserío"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota de prensa
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-28/29"
+    formato: "web"
+    descarga: null
+    documento: "Piura: pobladores de Pozo de los Ramos inundados tras intensas lluvias piden apoyo urgente, RPP, 29/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Testimonio de un poblador recogido por el Rotafono; no se localizó confirmación oficial.
+    capas: []
+    notas: >
+      La nota atribuye la inundación a las lluvias y no menciona un desborde del río.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje

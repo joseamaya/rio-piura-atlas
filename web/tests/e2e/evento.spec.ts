@@ -26,7 +26,10 @@ test.describe("registro del evento 2026-11", () => {
       "se desbordó en Tambogrande el 26 de",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "el COER Piura recomendó la evacuación preventiva",
+      "El COER Piura advirtió de un riesgo alto de desborde",
+    );
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "hasta las 4:00 p. m. del 30",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
       "SENAMHI mantenía un aviso rojo por el río Piura en la ciudad",
