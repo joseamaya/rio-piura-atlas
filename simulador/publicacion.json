@@ -1,5 +1,5 @@
 {
-  "publicar": false,
+  "publicar": true,
   "version": "simulador-2017-v1",
   "archivo": "simulador-web.zip",
   "sha256": "fe1c75ec5813d0ecc22e9e70821d2b0da7fcafcb8eeed2f79c184842bac05ee1"

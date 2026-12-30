@@ -2691,7 +2691,7 @@ fuentes:
       Se usa para explicar por qué una curva IDF no sustituye una serie
       subdiaria local. No se publica como capa.
 
-  # Simulador 2017 (`simulador/`). Pendiente de publicación: ninguna habilita una capa del mapa.
+  # Simulador 2017 (`simulador/`). Publicadas solo en `/simulador/`: ninguna habilita una capa del mapa.
   - id: osm-simulador-2017
     titulo: "OpenStreetMap — edificios, calles, agua y usos de suelo del simulador"
     ambito: [cuenca, ciudad]
@@ -2706,7 +2706,7 @@ fuentes:
     certeza: derivado
     tipo: dataset
     disponibilidad: descargable
-    publicacion: pendiente
+    publicacion: autorizada
     tipo_evidencia: [colaborativa]
     periodo: "2026-12-30 (consulta)"
     formato: "JSON de Overpass"
@@ -2735,7 +2735,7 @@ fuentes:
     certeza: derivado
     tipo: dataset
     disponibilidad: descargable
-    publicacion: pendiente
+    publicacion: autorizada
     tipo_evidencia: [observacion_satelital]
     periodo: "v3"
     formato: "CSV comprimido"
@@ -2764,7 +2764,7 @@ fuentes:
     certeza: derivado
     tipo: dataset
     disponibilidad: descargable
-    publicacion: pendiente
+    publicacion: autorizada
     tipo_evidencia: [observacion_satelital]
     periodo: "2017 (centrado en el 30 de junio)"
     formato: "GeoTIFF"
