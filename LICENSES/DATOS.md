@@ -73,6 +73,9 @@ licencia de su fuente original.
 | `infobae-rio-piura-2026-12-28` | Infobae — crecida del río Piura, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-coer-2026-12-28` | COER Piura — Comunicado Oficial N.° 02-2026, difundido por Piura Virtual | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-locuto-2026-12-28` | Piura Virtual — desborde en Locuto, 28/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `senamhi-aviso-2053-2026` | SENAMHI — aviso hidrológico N.° 2053, río Piura | documento público; citar | citar |
+| `piuravirtual-senamhi-2053-2026-12-29` | Piura Virtual — aviso N.° 2053 de SENAMHI, 29/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-coer-2026-12-29` | COER Piura — Comunicado Oficial N.° 04-2026, difundido por Piura Virtual | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-drenaje` | OpenStreetMap — drenaje, zanjas y canales | ODbL 1.0 | sí, con atribución y compartir igual; cobertura incompleta |
