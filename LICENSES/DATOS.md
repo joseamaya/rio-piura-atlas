@@ -90,6 +90,11 @@ licencia de su fuente original.
 | `infobae-inundacion-2026-12-30` | Infobae — inundación en Piura y desborde en Lágrimas de Curumuy | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `pcm-telefonos-emergencia` | gob.pe — teléfonos de emergencia | documento público; citar | citar |
 | `munipiura-telefonos-emergencia` | Municipalidad Provincial de Piura — números de emergencia | documento público; citar | citar |
+| `senamhi-nuevas-crecidas-2026-12-30` | SENAMHI — posibles nuevas crecidas del río Piura a fin de año | documento público; citar | citar |
+| `eltiempo-descenso-2026-12-30` | El Tiempo — descenso lento del río Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-lluvia-extrema-2026-12-30` | Piura Virtual — lluvia extrema en 63 distritos, aviso N.° 364 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-rio-naranja-2026-12-30` | Piura Virtual — el río baja a naranja en la ciudad y sigue en rojo en Tambogrande | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-medio-piura-2026-12-30` | Piura Virtual — cultivos inundados en el Medio Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
