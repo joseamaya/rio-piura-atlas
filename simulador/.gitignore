@@ -1,0 +1,12 @@
+.godot/
+.venv/
+__pycache__/
+capturas/*
+!capturas/.gdignore
+exportar/
+# Pesados o sin licencia de reutilización: se regeneran o van en un release
+datos/
+datos_origen/*
+!datos_origen/.gdignore
+# Avisos fechados: solo uso local
+herramientas/situacion_hoy.py

@@ -68,6 +68,7 @@ método, no como herramientas.
 | `data/sources.yml` | registro maestro; es la fuente de verdad de la trazabilidad |
 | `etl/` | descarga, construcción de capas, cortes, validación y pruebas |
 | `web/` | Astro + MapLibre + Three.js (sitio estático) |
+| `simulador/` | recreación 3D de 2017 en Godot; no se publica mientras `publicacion.json` diga `false` |
 | `LICENSES/` | licencia por fuente y semáforo de redistribución |
 
 ## Criterio de calidad
