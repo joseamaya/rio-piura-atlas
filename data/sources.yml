@@ -2495,6 +2495,145 @@ fuentes:
       Se usa solo el de Serenazgo. El teléfono del COEP que difunde la prensa no figura en las
       páginas municipales consultadas, por eso no se publica.
 
+  - id: senamhi-nuevas-crecidas-2026-12-30
+    titulo: "SENAMHI — posibles nuevas crecidas del río Piura a fin de año"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.gob.pe/institucion/senamhi/noticias/1493484-senamhi-advierte-que-el-caudal-del-rio-piura-podria-superar-el-umbral-rojo-de-peligro-los-ultimos-dias-del-ano
+    fecha: "2026-12-30"
+    escala: "cuenca"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la nota de prensa oficial
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-12-30/31"
+    formato: "web"
+    descarga: null
+    documento: "SENAMHI advierte que el caudal del río Piura podría superar el umbral rojo de peligro los últimos días del año, 30/12/2026, 4:40 p. m."
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Es una advertencia, no un pronóstico de caudal ni de desborde: no da hora, magnitud ni
+      lugares.
+    capas: []
+    notas: >
+      Prevé más de 100 mm por día en Piura, Catacaos, Chulucanas, Tambogrande y Morropón.
+
+  - id: eltiempo-descenso-2026-12-30
+    titulo: "El Tiempo — descenso lento del río Piura, 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/rio-piura-baja-lentamente-a-1851-m%c2%b3-s-pero-autoridades-piden-no-bajar-la-guardia/
+    fecha: "2026-12-30"
+    escala: "presa Los Ejidos"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita al Proyecto Especial Chira Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura baja lentamente, pero autoridades piden no bajar la guardia, El Tiempo, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Medición de las 4:00 p. m. en una sola estación. No se localizó el reporte original.
+    capas: []
+    notas: >
+      El atlas no copia el caudal.
+
+  - id: piuravirtual-lluvia-extrema-2026-12-30
+    titulo: "Piura Virtual — lluvia extrema en 63 distritos, aviso N.° 364 de SENAMHI"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/lluvia-extrema-piura-63-distritos-rojo-aviso-364-senamhi-hasta-jueves-31-diciembre-2026-cuanto-llovera/
+    fecha: "2026-12-30"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita el aviso de corto plazo N.° 364 de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30/31"
+    formato: "web"
+    descarga: null
+    documento: "Lluvia extrema en Piura: 63 distritos en rojo hasta mañana a las 11:00 a. m., Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      No se localizó el aviso original en la web de SENAMHI. Los milímetros son máximos posibles,
+      no lluvia medida, y un distrito figura en rojo aunque solo lo esté una parte.
+    capas: []
+    notas: >
+      Datos revisados por el medio a la 1:27 p. m. del 30/12.
+
+  - id: piuravirtual-rio-naranja-2026-12-30
+    titulo: "Piura Virtual — el río baja a naranja en la ciudad y sigue en rojo en Tambogrande"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-baja-a-naranja-ciudad-tambogrande-sigue-en-rojo-aviso-senamhi-hasta-medianoche-30-diciembre-2026/
+    fecha: "2026-12-30"
+    escala: "estación hidrológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita datos de SENAMHI y del COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "El río Piura baja a nivel naranja en la ciudad, pero en Tambogrande sigue en rojo y sube, Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      La subida en Tambogrande corresponde a las 12:00 p. m.; no se localizó una lectura posterior.
+      El medio actualiza la nota.
+    capas: []
+    notas: >
+      Datos revisados por el medio a las 3:12 p. m. El atlas no copia los caudales.
+
+  - id: piuravirtual-medio-piura-2026-12-30
+    titulo: "Piura Virtual — cultivos inundados en el Medio Piura, 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-inunda-600-hectareas-banano-limon-medio-piura-curumuy-ejidos-agricultores-30-diciembre-2026/
+    fecha: "2026-12-30"
+    escala: "sector agrícola"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a La República
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "Medio Piura: agricultores calculan 600 hectáreas inundadas por el río, la mitad de banano, Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Balance preliminar de dirigentes agrarios. No se localizó un conteo oficial ni un mapa de la
+      zona inundada.
+    capas: []
+    notas: >
+      Nombra diez sectores; el atlas no los dibuja.
+
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
   # colaborativo y la serie de lluvia. Ninguna habilita una capa urbana nueva.

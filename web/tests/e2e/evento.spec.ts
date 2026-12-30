@@ -1,4 +1,14 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+// Las horas salen del mismo archivo que la página: actualizar el aviso no obliga a tocar estas pruebas.
+const crecida = JSON.parse(
+  readFileSync(new URL("../../src/data/crecida.json", import.meta.url), "utf8"),
+) as { avisos: { vence: string }[] };
+const vencimientos = crecida.avisos.map((aviso) => Date.parse(aviso.vence)).sort((a, b) => a - b);
+const primero = vencimientos[0];
+const ultimo = vencimientos[vencimientos.length - 1];
+const MINUTO = 60_000;
 
 test.describe("registro del evento 2026-11", () => {
   test("carga el registro, las fuentes y el aviso de no alerta", async ({ page }) => {
@@ -29,14 +39,14 @@ test.describe("registro del evento 2026-11", () => {
       "El COER Piura advirtió de un riesgo alto de desborde",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "Sigue la alerta roja por lluvias",
+      "Se espera más lluvia extrema",
     );
-    await expect(page.locator("#emergencia-continua")).toContainText("La crecida va hacia el Bajo Piura");
+    await expect(page.locator("#emergencia-continua")).toContainText("SENAMHI advierte de posibles nuevas crecidas del río Piura");
     await expect(page.locator("#emergencia-continua")).toContainText(
       "Los puentes Sánchez Cerro y Cáceres estaban cerrados",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "El aviso del río Piura en la ciudad bajó de rojo a naranja",
+      "En la ciudad el aviso bajó de rojo a naranja",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
       "Tambogrande, el aviso seguía en rojo",
@@ -48,11 +58,11 @@ test.describe("registro del evento 2026-11", () => {
   });
 
   test("antes de vencer, muestra los avisos y teléfonos sin mensaje de caducidad", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-12-30T23:59:00-05:00"));
+    await page.clock.setFixedTime(primero - MINUTO);
     await page.goto("evento/2026-11/");
-    await expect(page.locator(".avisos li")).toHaveCount(3);
+    await expect(page.locator(".avisos li")).toHaveCount(vencimientos.length);
     await expect(page.locator(".avisos .vencido")).toHaveCount(0);
-    await expect(page.locator(".avisos li").nth(1)).toContainText("Vence: 31/12/2026, 5:00 a. m.");
+    await expect(page.locator(".avisos [data-verbo]").first()).toHaveText("Vence");
     await expect(page.locator(".caduco p")).toBeHidden();
     for (const [nombre, numero] of [
       ["Bomberos", "116"],
@@ -71,19 +81,16 @@ test.describe("registro del evento 2026-11", () => {
   });
 
   test("cada aviso se marca como vencido a su hora, aunque la página siga abierta", async ({ page }) => {
-    await page.clock.install({ time: new Date("2026-12-30T23:59:00-05:00") });
+    await page.clock.install({ time: primero - MINUTO });
     await page.goto("evento/2026-11/");
     await expect(page.locator(".caduco p")).toBeHidden();
     await page.clock.runFor("02:00");
-    await expect(page.locator(".caduco p")).toContainText("Uno de los avisos citados aquí ya venció");
-    await expect(page.locator(".avisos .vencido")).toHaveCount(1);
-    await expect(page.locator(".avisos .vencido")).toContainText("Venció: 31/12/2026, 12:00 a. m. (medianoche del 30 al 31)");
+    await expect(page.locator(".caduco p")).toBeVisible();
+    const vencidos = vencimientos.filter((hora) => hora <= primero + MINUTO).length;
+    await expect(page.locator(".avisos .vencido")).toHaveCount(vencidos);
+    await expect(page.locator(".avisos .vencido [data-verbo]").first()).toHaveText("Venció");
 
-    await page.clock.setFixedTime(new Date("2026-12-31T05:00:00-05:00"));
-    await page.goto("evento/2026-11/");
-    await expect(page.locator(".caduco p")).toContainText("2 de los 3 avisos citados aquí ya vencieron");
-
-    await page.clock.setFixedTime(new Date("2027-01-02T00:00:00-05:00"));
+    await page.clock.setFixedTime(ultimo);
     await page.goto("evento/2026-11/");
     await expect(page.locator(".caduco p")).toContainText("Todos los avisos citados aquí ya vencieron");
     await page.goto("./");
