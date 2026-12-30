@@ -2301,30 +2301,31 @@ fuentes:
     titulo: "SENAMHI — aviso hidrológico N.° 2031, río Piura, estación Tambogrande"
     ambito: [cuenca, ciudad]
     institucion: SENAMHI
-    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71316&ce=47
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71316&ce=47E0522C
     fecha: "2026-12-28"
     escala: "estación hidrológica"
     licencia: documento público; citar
     estado: disponible
-    metodo: consulta de la tabla de avisos hidrológicos en la web de SENAMHI
+    metodo: consulta del detalle del aviso en la web de SENAMHI
     grupo: Inundaciones y riesgo
     certeza: documentado
     tipo: documento
     disponibilidad: documental
     tipo_evidencia: [oficial]
-    periodo: "2026-12-28/30"
+    periodo: "2026-12-28/31"
     formato: "web"
     descarga: null
     documento: "Incremento del caudal del río Piura - Estación Tambogrande, aviso N.° 2031"
-    pagina: "tabla de avisos"
+    pagina: "detalle del aviso"
     consultado: "2026-12-30"
     limitaciones: >
-      Se verificaron número, nivel y fechas en la tabla; no se pudo leer el texto completo. El
-      aviso caduca y SENAMHI puede ampliarlo o reemplazarlo.
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No confirma ni descarta un
+      desborde.
     capas: []
     notas: >
-      Consultado el 30/12/2026 a la 1:25 y a las 2:37 p. m.: nivel rojo y vigente, del 28/12 al
-      30/12/2026 (50 horas). `fecha` es la de inicio.
+      Nivel rojo desde el 28/12/2026, 5:00 p. m. A las 2:37 p. m. del 30/12 figuraba hasta ese día
+      (50 horas); a las 3:13 p. m., ampliado hasta el 31/12, 5:00 a. m. (60 horas). El atlas no
+      copia el caudal.
 
   - id: senamhi-aviso-545-2026
     titulo: "SENAMHI — aviso meteorológico N.° 545, lluvias en la costa norte y centro y la sierra"
@@ -2436,6 +2437,63 @@ fuentes:
     capas: []
     notas: >
       Sitúa el desborde a unos 20 km de la ciudad, con cultivos arrasados.
+
+  - id: pcm-telefonos-emergencia
+    titulo: "gob.pe — teléfonos de emergencia a nivel nacional"
+    ambito: [cuenca, ciudad]
+    institucion: Presidencia del Consejo de Ministros
+    url: https://www.gob.pe/547-telefonos-de-emergencia
+    fecha: "2024-01-14"
+    escala: "no aplica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la página oficial
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "consulta 2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "Teléfonos de emergencia, Plataforma del Estado Peruano"
+    pagina: "página completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Se comprobó el número publicado, no se hizo ninguna llamada de prueba.
+    capas: []
+    notas: >
+      Policía 105, SAMU 106 (la página incluye a Piura), Defensa Civil 115 y Bomberos 116. La
+      página declara su último cambio el 14/01/2024.
+
+  - id: munipiura-telefonos-emergencia
+    titulo: "Municipalidad Provincial de Piura — números de emergencia"
+    ambito: [ciudad]
+    institucion: Municipalidad Provincial de Piura
+    url: https://www.gob.pe/institucion/munipiura/contacto-y-numeros-de-emergencias
+    fecha: "2026-12-30"
+    escala: "no aplica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la página oficial
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "consulta 2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "Contacto y números de emergencia, Municipalidad Provincial de Piura"
+    pagina: "página completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      La página no declara fecha de actualización. Se comprobó el número publicado, no se hizo
+      ninguna llamada de prueba.
+    capas: []
+    notas: >
+      Se usa solo el de Serenazgo. El teléfono del COEP que difunde la prensa no figura en las
+      páginas municipales consultadas, por eso no se publica.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
