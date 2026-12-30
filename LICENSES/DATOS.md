@@ -82,6 +82,12 @@ licencia de su fuente original.
 | `eltiempo-caudal-2026-12-30` | El Tiempo — caudal del río Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-lluvia-2026-12-30` | Piura Virtual — lluvia en Chulucanas y Piura, 29 y 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-puentes-2026-12-30` | Piura Virtual — puentes cerrados en la ciudad, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `senamhi-aviso-2064-2026` | SENAMHI — aviso hidrológico N.° 2064, río Piura | documento público; citar | citar |
+| `senamhi-aviso-2031-2026` | SENAMHI — aviso hidrológico N.° 2031, río Piura en Tambogrande | documento público; citar | citar |
+| `senamhi-aviso-545-2026` | SENAMHI — aviso meteorológico N.° 545, lluvias | documento público; citar | citar |
+| `eltiempo-lluvia-2026-12-30` | El Tiempo — pronóstico de lluvia, 29 y 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-bajo-piura-2026-12-30` | Piura Virtual — crecida hacia el Bajo Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `infobae-inundacion-2026-12-30` | Infobae — inundación en Piura y desborde en Lágrimas de Curumuy | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
