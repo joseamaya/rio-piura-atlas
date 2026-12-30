@@ -1,7 +1,7 @@
 # Simulador · Piura 2017
 
-> Parte del [Río Piura Atlas](../README.md). **Aún no está publicado en el sitio**: el despliegue lo omite mientras
-> `publicacion.json` diga `"publicar": false`. Fuentes registradas en `data/sources.yml`:
+> Parte del [Río Piura Atlas](../README.md). Se publica en <https://joseamaya.github.io/rio-piura-atlas/simulador/>
+> desde un release, mientras `publicacion.json` diga `"publicar": true`. Fuentes registradas en `data/sources.yml`:
 > `copernicus-ems-emsr199`, `copernicus-dem-30`, `osm-simulador-2017`, `google-open-buildings-v3` y
 > `google-open-buildings-temporal`.
 
@@ -158,17 +158,19 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d exportar/web
   captura recortada.
 - En teléfonos los textos se agrandan y se pide usarlo en horizontal. Se probó con
   emulación táctil de Chrome, no en un teléfono real, ni en Firefox o Safari.
-- La página lleva `noindex`. No se ha publicado: conviene esperar a que pase la crecida de
-  diciembre de 2026, porque una captura puede confundirse con la situación actual.
+- La página lleva `noindex` y el atlas no la enlaza. Se publicó el 30/12/2026, durante la crecida, por decisión
+  del responsable del proyecto: una captura puede confundirse con la situación actual, así que hay que
+  mantener los avisos visibles.
 
-### Lista antes de publicar
+### Lista de publicación
 
 - [x] Atribuciones y licencias revisadas (30/12/2026).
 - [ ] Pasó la crecida: sin aviso rojo o naranja de SENAMHI para el río Piura en la ciudad.
 - [ ] Probada en un teléfono real, en Firefox y en Safari.
 - [ ] Decidir si se quita `noindex` (en `export_presets.cfg` y `generar_licencias.gd`).
-- [ ] Ejecutar `comprobar.py` y `preparar_web.sh`.
-- [ ] Crear en GitHub el release que indica `publicacion.json` (`version`) y adjuntar los dos zip.
-- [ ] Poner `"publicar": true`, enlazar `/simulador/` desde el atlas y fusionar a `main`.
+- [x] Ejecutar `comprobar.py` y `preparar_web.sh`.
+- [x] Crear en GitHub el release que indica `publicacion.json` (`version`) y adjuntar los dos zip.
+- [x] Poner `"publicar": true` y fusionar a `main`.
+- [ ] Enlazar `/simulador/` desde el atlas.
 
 Para retirarlo basta con volver a `"publicar": false` y fusionar: el siguiente despliegue ya no lo incluye.

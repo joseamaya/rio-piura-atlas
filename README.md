@@ -70,7 +70,7 @@ data/raw/             datos tal como llegan (inmutables)
 data/processed/       datos derivados, reproducibles
 etl/                  descargas, transformación, validación y pruebas
 web/                  sitio del atlas (Astro + MapLibre + Three.js)
-simulador/            recreación 3D de 2017 en Godot; sin publicar (ver simulador/README.md)
+simulador/            recreación 3D de 2017 en Godot, en /simulador/ (ver simulador/README.md)
 .github/workflows/    CI: build del sitio y validación de datos
 LICENSES/             licencias de datos y de contenido
 ```
