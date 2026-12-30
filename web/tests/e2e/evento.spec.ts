@@ -29,14 +29,17 @@ test.describe("registro del evento 2026-11", () => {
       "El COER Piura advirtió de un riesgo alto de desborde",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "hasta las 4:00 p. m. del 30",
+      "Sigue la alerta roja por lluvias",
     );
-    await expect(page.locator("#emergencia-continua")).toContainText("Río arriba volvía a subir");
+    await expect(page.locator("#emergencia-continua")).toContainText("La crecida va hacia el Bajo Piura");
     await expect(page.locator("#emergencia-continua")).toContainText(
       "Los puentes Sánchez Cerro y Cáceres estaban cerrados",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "SENAMHI mantenía un aviso rojo por el río Piura en la ciudad",
+      "El aviso del río Piura en la ciudad bajó de rojo a naranja",
+    );
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "Tambogrande, el aviso seguía en rojo",
     );
     await expect(
       page.locator("#emergencia-continua").getByRole("link", { name: "avisos hidrológicos de SENAMHI" }),

@@ -2037,7 +2037,7 @@ fuentes:
     notas: >
       Consultado el 30/12/2026 a las 8:08 y a las 9:25 a. m.: nivel rojo, vigente del 29/12, 8:00 p. m.,
       al 30/12, 4:00 p. m. (20 horas). La noche del 29 figuraba con 12 horas de duración.
-      El atlas no copia el caudal.
+      El atlas no copia el caudal. Al mediodía del 30 lo reemplazó el aviso N.° 2064, en naranja.
 
   - id: piuravirtual-senamhi-2053-2026-12-29
     titulo: "Piura Virtual — aviso rojo del río Piura en la ciudad (SENAMHI N.° 2053)"
@@ -2267,6 +2267,175 @@ fuentes:
     notas: >
       Puentes Sánchez Cerro y Cáceres cerrados a vehículos y peatones. Datos revisados por el
       medio a las 9:12 a. m. del 30/12.
+
+  - id: senamhi-aviso-2064-2026
+    titulo: "SENAMHI — aviso hidrológico N.° 2064, río Piura, estación Puente Eguiguren"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71375&ce=210503
+    fecha: "2026-12-30"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del detalle del aviso en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-12-30/31"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 2064"
+    pagina: "detalle del aviso"
+    consultado: "2026-12-30"
+    limitaciones: >
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No confirma ni descarta un
+      desborde.
+    capas: []
+    notas: >
+      Consultado el 30/12/2026 a las 1:25 p. m.: nivel naranja, vigente del 30/12, 12:00 m., al
+      31/12, 12:00 a. m. El atlas no copia el caudal; estaba por debajo del umbral rojo.
+
+  - id: senamhi-aviso-2031-2026
+    titulo: "SENAMHI — aviso hidrológico N.° 2031, río Piura, estación Tambogrande"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71316&ce=47
+    fecha: "2026-12-28"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la tabla de avisos hidrológicos en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-12-28/30"
+    formato: "web"
+    descarga: null
+    documento: "Incremento del caudal del río Piura - Estación Tambogrande, aviso N.° 2031"
+    pagina: "tabla de avisos"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Se verificaron número, nivel y fechas en la tabla; no se pudo leer el texto completo. El
+      aviso caduca y SENAMHI puede ampliarlo o reemplazarlo.
+    capas: []
+    notas: >
+      Consultado el 30/12/2026 a la 1:25 y a las 2:37 p. m.: nivel rojo y vigente, del 28/12 al
+      30/12/2026 (50 horas). `fecha` es la de inicio.
+
+  - id: senamhi-aviso-545-2026
+    titulo: "SENAMHI — aviso meteorológico N.° 545, lluvias en la costa norte y centro y la sierra"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-meteorologicos
+    fecha: "2026-12-29"
+    escala: "regional"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la tabla de avisos en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2026-12-30/2027-01-01"
+    formato: "web"
+    descarga: null
+    documento: "Precipitaciones en la costa norte y centro y la sierra (actualización del aviso 544), aviso N.° 545"
+    pagina: "tabla de avisos"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Se verificaron número, nivel y fechas en la tabla; no se localizó el texto completo. Cubre
+      varias regiones, no solo Piura. El aviso puede actualizarse.
+    capas: []
+    notas: >
+      Nivel rojo, emitido el 29/12/2026 y vigente del 30/12/2026 al 01/01/2027 (71 horas).
+
+  - id: eltiempo-lluvia-2026-12-30
+    titulo: "El Tiempo — pronóstico de lluvia para el 29 y 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/alerta-roja-por-lluvias-en-piura-senamhi-advierte-precipitaciones-de-hasta-100-mm-en-chulucanas-tambogrande-y-catacaos/
+    fecha: "2026-12-30"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que resume el pronóstico de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29/30"
+    formato: "web"
+    descarga: null
+    documento: "Alerta roja por lluvias en Piura: Senamhi advierte precipitaciones de hasta 100 mm en Chulucanas, Tambogrande y Catacaos, El Tiempo, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Prensa que resume un pronóstico, no lluvia medida. No se localizó el original por distrito.
+    capas: []
+    notas: >
+      Para el 30/12 cita hasta 100 mm diarios en Chulucanas y Catacaos.
+
+  - id: piuravirtual-bajo-piura-2026-12-30
+    titulo: "Piura Virtual — la crecida va hacia el Bajo Piura, 30/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-crecida-hacia-bajo-piura-cura-mori-sin-hora-oficial-miercoles-30-diciembre-2026/
+    fecha: "2026-12-30"
+    escala: "Bajo Piura"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a SENAMHI y al COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30"
+    formato: "web"
+    descarga: null
+    documento: "La crecida del río Piura va hacia el Bajo Piura: aún no hay hora oficial de llegada, Piura Virtual, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Datos revisados por el medio a las 9:46 a. m. No precisa qué poblados se inundaron ni cuándo;
+      no se localizó la declaración original.
+    capas: []
+    notas: >
+      Recoge la declaración del especialista de SENAMHI sobre desbordes en el Bajo Piura.
+
+  - id: infobae-inundacion-2026-12-30
+    titulo: "Infobae — inundación en Piura y desborde en Lágrimas de Curumuy"
+    ambito: [cuenca, ciudad]
+    institucion: Infobae
+    url: https://www.infobae.com/peru/2026/12/30/piura-permanece-bajo-el-agua-tras-mas-de-15-horas-de-lluvias-y-crece-la-alerta-por-el-rio/
+    fecha: "2026-12-30"
+    escala: "caserío y distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita reportes de televisión
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-29/30"
+    formato: "web"
+    descarga: null
+    documento: "Piura permanece bajo el agua tras más de 15 horas de lluvias y crece la alerta por el río, Infobae, 30/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-30"
+    limitaciones: >
+      Se apoya en reportes de televisión y no fecha el desborde. No se localizó confirmación oficial
+      del lugar.
+    capas: []
+    notas: >
+      Sitúa el desborde a unos 20 km de la ciudad, con cultivos arrasados.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
