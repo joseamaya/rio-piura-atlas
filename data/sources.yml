@@ -2705,7 +2705,7 @@ fuentes:
     grupo: Estudios
     certeza: derivado
     tipo: dataset
-    disponibilidad: descargable
+    disponibilidad: procesada
     publicacion: autorizada
     tipo_evidencia: [colaborativa]
     periodo: "2026-12-30 (consulta)"
@@ -2734,7 +2734,7 @@ fuentes:
     grupo: Estudios
     certeza: derivado
     tipo: dataset
-    disponibilidad: descargable
+    disponibilidad: procesada
     publicacion: autorizada
     tipo_evidencia: [observacion_satelital]
     periodo: "v3"
@@ -2763,7 +2763,7 @@ fuentes:
     grupo: Estudios
     certeza: derivado
     tipo: dataset
-    disponibilidad: descargable
+    disponibilidad: procesada
     publicacion: autorizada
     tipo_evidencia: [observacion_satelital]
     periodo: "2017 (centrado en el 30 de junio)"
