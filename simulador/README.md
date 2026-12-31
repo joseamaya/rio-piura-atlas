@@ -89,6 +89,8 @@ De cerca las pistas son geometría propia (`herramientas/pistas.py`); a más de 
 
 ## Cómo se evita confundirla con la situación actual
 
+- **Paleta:** suelo, cultivos y río van apagados para que lo más vivo sea la inundación, también con daltonismo; el naranja no se
+  usa para otra cosa en la vista de 2017, y las leyendas llevan el color tal como se ve en pantalla, no el del código.
 - La inundación de 2017 va en **naranja rayado**, un color de mapa y no de agua, aunque el resto se vea realista; el río, los canales y las
   lagunas, en azul. Cada zona lleva su rótulo con la fecha.
 - Cada vista explica qué se ve. En Catacaos no hay mancha a menos de unos 2 km del centro: lo azul es el río

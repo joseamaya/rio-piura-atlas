@@ -19,7 +19,7 @@ void fragment() {
 	float m = texture(ruido, local.zy * 2.3 + local.x * 0.7).r;
 	float grano = mix((n + m) * 0.5, 0.5, smoothstep(250.0, 900.0, lejos));
 	vec3 copa = COLOR.rgb * mix(0.50, 1.55, smoothstep(0.28, 0.72, grano));
-	copa *= mix(0.42, 1.12, smoothstep(0.30, 1.0, local.y));      // más oscuro por dentro y debajo
+	copa *= mix(0.55, 1.20, smoothstep(0.30, 1.0, local.y));      // más oscuro por dentro y debajo
 	ALBEDO = mix(vec3(0.115, 0.085, 0.06), copa, hoja);
 	NORMAL = normalize(NORMAL + (vec3(n, m, 0.5) - 0.5) * 1.3 * hoja * (1.0 - smoothstep(150.0, 500.0, lejos)));
 	BACKLIGHT = vec3(0.10, 0.14, 0.04) * hoja;

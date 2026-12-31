@@ -46,11 +46,13 @@ void fragment() {
 	campo = mix(campo, vec3(0.27, 0.215, 0.105), smoothstep(0.52, 0.74, grande * 0.55 + mata * 0.45) * 0.55);
 	float labrado = 1.0 - smoothstep(0.055, 0.080, s.g - s.r);       // solo en cultivos, no en parques
 	campo *= mix(0.72, 1.24, grano) * mix(1.0, mix(0.84, 1.10, fila), labrado);
-	campo = mix(vec3(dot(campo, vec3(0.3, 0.6, 0.1))), campo, 0.82);
+	// Paleta apagada a propósito: el naranja de 2017 debe ser lo más vivo de la imagen.
+	campo = mix(vec3(dot(campo, vec3(0.3, 0.6, 0.1))), campo, 0.68) * 1.12 + vec3(0.030, 0.036, 0.020);
 	// Suelo desnudo: arena, tierra afirmada y matas dispersas.
 	vec3 tierra = base * mix(vec3(0.72, 0.68, 0.62), vec3(1.02, 0.99, 0.94), n) * mix(0.80, 1.18, grano);
+	tierra = mix(vec3(dot(tierra, vec3(0.3, 0.6, 0.1))), tierra, 0.64) * 1.08;
 	float monte = smoothstep(0.52, 0.74, mata * 0.6 + medio * 0.4) * (1.0 - smoothstep(0.02, 0.25, s.a));
-	tierra = mix(tierra, vec3(0.095, 0.105, 0.05), monte * 0.50);
+	tierra = mix(tierra, vec3(0.125, 0.130, 0.080), monte * 0.50);
 	vec3 c = mix(tierra, campo, verde);
 	c *= mix(1.0, 0.60, smoothstep(0.10, 0.80, s.a));          // sombra ambiental entre casas
 
@@ -72,17 +74,17 @@ void fragment() {
 	float mancha = corte(valor);
 	// Color y rayado de mapa, a propósito poco realistas: que nadie lo tome por una foto de hoy.
 	float raya17 = step(0.68, fract((mundo.x + mundo.z) / (26.0 + lejos * 0.012)));
-	vec3 observada = mix(vec3(0.62, 0.17, 0.02), vec3(0.80, 0.36, 0.08), raya17);
+	vec3 observada = mix(vec3(0.80, 0.275, 0.018), vec3(0.88, 0.44, 0.10), raya17);
 	// Orilla: franja húmeda y oscura. El gradiente de la máscara borrosa hace de talud.
 	float ribera = textureLod(mascaras, UV, 2.5).g;
 	float humedo = smoothstep(0.02, 0.45, ribera) * (1.0 - permanente);
 	c = mix(c, c * vec3(0.46, 0.44, 0.42), humedo * 0.85);
 	float hondo = smoothstep(0.55, 1.0, ribera);
-	vec3 rio = mix(vec3(0.090, 0.110, 0.095), vec3(0.030, 0.066, 0.080), hondo) * mix(0.85, 1.15, medio);
+	vec3 rio = mix(vec3(0.115, 0.165, 0.165), vec3(0.058, 0.118, 0.140), hondo) * mix(0.85, 1.15, medio);
 	c = mix(c, rio, permanente);
 	c = mix(c, observada, mancha * 0.88);
 	float borde = mancha * (1.0 - smoothstep(0.5, 0.98, valor));
-	c = mix(c, vec3(1.0, 0.93, 0.75), borde * 0.9);
+	c = mix(c, vec3(1.0, 0.93, 0.75), borde * mix(0.9, 0.25, smoothstep(5000.0, 14000.0, lejos)));
 
 	// Escenario modelado: azules según profundidad y rayado, para no confundirlo con lo observado.
 	if (escenario == 1 || escenario == 2) {
@@ -103,7 +105,7 @@ void fragment() {
 	float fuera = escenario > 0 ? 0.0 : step(mundo.z, limite_aoi_z);
 	c = mix(c, vec3(0.75, 0.74, 0.72), fuera * raya * 0.22 * smoothstep(400.0, 2500.0, lejos));
 	float franja = 1.0 - smoothstep(6.0 + lejos * 0.0012, 10.0 + lejos * 0.003, abs(mundo.z - limite_aoi_z));
-	c = mix(c, vec3(0.9, 0.35, 0.75), escenario > 0 ? 0.0 : franja * 0.85);
+	c = mix(c, vec3(0.72, 0.07, 0.42), escenario > 0 ? 0.0 : franja * 0.85);
 
 	float agua = permanente * (1.0 - mancha);
 	vec2 o = (texture(ondas, mundo.xz / 46.0 + vec2(TIME * 0.018, TIME * 0.011)).rg
@@ -121,6 +123,6 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(mix(normal_mundo, plano, agua), 0.0)).xyz);
 	ALBEDO = c;
 	ROUGHNESS = mix(mix(0.97, 0.55, humedo * 0.6), 0.09 + 0.22 * smoothstep(400.0, 6000.0, lejos), agua);
-	SPECULAR = mix(mix(0.12, 0.30, humedo), 0.55, agua);
+	SPECULAR = mix(mix(0.12, 0.30, humedo), 0.38, agua);
 	if (mancha > 0.5) { ROUGHNESS = 0.95; SPECULAR = 0.05; }
 }
