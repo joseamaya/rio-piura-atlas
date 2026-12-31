@@ -73,6 +73,7 @@ def extruir(geo, es_google, alto, tipo, det, cota, x0, y1, cx, cy, salida, rng):
 
     datos.x = r·65536 + g·256 + b; datos.y = ángulo del muro (0-255) + 256·tipo de altura (0-2)
     + 1024·contorno de Google + 2048·detectado en 2017 + 4096·techo. Caben exactos en un f32.
+    En los techos el ángulo es el del lado más largo, y uv lleva un número al azar y la raíz del área.
     Cada trozo se parte en detectados y no detectados en 2017. Orden interno: muros altos, techos,
     muros bajos; los primeros `lejos_v` vértices y `lejos_i` índices forman la versión lejana.
     """
@@ -81,7 +82,9 @@ def extruir(geo, es_google, alto, tipo, det, cota, x0, y1, cx, cy, salida, rng):
     clave = ((y1 - ce[:, 1]) // TROZO).astype(int) * 1000 + ((ce[:, 0] - x0) // TROZO).astype(int)
     rgb = col.astype(int) @ [65536, 256, 1]
     marcas = 256 * tipo + 1024 * es_google + 2048 * det
-    trozos = []
+    lado, area, suerte = lado_mayor(geo), shapely.area(geo), np.random.default_rng(7).random(len(geo))
+    con_tanque = (area > 55) & (area < 500) & (suerte < 0.22)          # ilustrativo, no es un dato
+    trozos, tanques = [], []
     with open(salida, "wb") as fh:
         for k, d17 in ((k, d) for k in np.unique(clave) for d in (True, False)):
             quien = np.flatnonzero((clave == k) & (det == d17))
@@ -126,8 +129,11 @@ def extruir(geo, es_google, alto, tipo, det, cota, x0, y1, cx, cy, salida, rng):
                 Vt.append(np.column_stack([v[:, 0] - cx, np.full(len(v), techo[f]), cy - v[:, 1]]))
                 It.append(t.ravel() + base); base += len(v); Et.append(np.full(len(v), f))
             Vt, Et = np.vstack(Vt), np.concatenate(Et)
-            Ut = np.full((len(Vt), 2), -1.0)
-            Ct = np.column_stack([rgb[Et], marcas[Et] + 4096])
+            Ut = np.column_stack([suerte[Et], np.sqrt(area[Et])])
+            Ct = np.column_stack([rgb[Et], marcas[Et] + 4096 + lado[Et]])
+            f = quien[con_tanque[quien]]
+            p = shapely.get_coordinates(shapely.point_on_surface(geo[f]))
+            tanques.append(np.column_stack([p[:, 0] - cx, techo[f], cy - p[:, 1], np.full(len(f), float(d17))]))
             V, U = V.reshape(-1, 3), U.reshape(-1, 2)
             V, U, C = (np.vstack([m[:4 * na], t, m[4 * na:]]).astype("<f4") for m, t in ((V, Vt), (U, Ut), (C, Ct)))
             It = np.concatenate(It)
@@ -138,4 +144,15 @@ def extruir(geo, es_google, alto, tipo, det, cota, x0, y1, cx, cy, salida, rng):
             z = zlib.compress(b"".join(x.tobytes() for x in (V, U, C, I)), 9)
             trozos[-1]["comprimido"] = len(z)
             fh.write(z)
+    np.concatenate(tanques).astype("<f4").tofile(salida.with_name("tanques.bin"))
     return trozos
+
+
+def lado_mayor(geo):
+    """Rumbo del lado más largo de cada huella, 0-255 = vuelta completa. Orienta las calaminas."""
+    xy, de = shapely.get_coordinates(shapely.get_exterior_ring(geo), return_index=True)
+    d = np.diff(xy, axis=0); L = np.hypot(*d.T); L[de[:-1] != de[1:]] = -1
+    o = np.lexsort((L, de[:-1])); ult = o[np.r_[np.diff(de[:-1][o]) > 0, True]]
+    r = np.zeros(len(geo), int)
+    r[de[:-1][ult]] = np.round(np.arctan2(d[ult, 0], d[ult, 1]) / (2 * np.pi) * 255) % 255
+    return r

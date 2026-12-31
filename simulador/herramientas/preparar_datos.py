@@ -25,6 +25,7 @@ from shapely.ops import linemerge, polygonize, unary_union
 from shapely.validation import make_valid
 
 from edificios import extruir, unir
+from pistas import construir
 
 RAIZ = Path(__file__).resolve().parents[1]
 OUT = RAIZ / "datos"
@@ -210,7 +211,7 @@ def main():
         k = RNG.normal(0, 9 if clase == "farmland" else 4)
         suelo.poli(g, tuple(int(np.clip(c + k * m, 0, 255)) for c, m in zip(base[clase], (1.3, .9, .7))))
 
-    n_calles = 0
+    n_calles, vias = 0, []
     for e in entorno:
         t = e.get("tags", {})
         if e["type"] != "way" or len(e.get("geometry", [])) < 2:
@@ -220,7 +221,7 @@ def main():
             if t.get("bridge") == "yes":
                 puentes.append((LineString(L), ANCHO[h], t.get("name", "")))
             else:
-                capas[0].trazo(L, ANCHO[h], 255); n_calles += 1
+                capas[0].trazo(L, ANCHO[h], 255); n_calles += 1; vias.append((L, t, ANCHO[h]))
         elif h == "track":
             suelo.trazo(L, 8, (188, 168, 132))
         elif t.get("waterway") in ("river", "canal", "drain", "ditch", "stream"):   # anchos ilustrativos
@@ -237,6 +238,8 @@ def main():
     tam = ((X1 - X0) // PIX, (Y1 - Y0) // PIX)
     canales = [c.im.resize(tam, Image.BOX) for c in capas]
     Image.merge("RGBA", canales).save(OUT / "mascaras.png.bin", format="PNG", compress_level=4)
+    # Alfa: cuánto edificio hay alrededor. Oscurece patios y pasajes (sombra ambiental ilustrativa).
+    suelo.im.putalpha(cubierta.filter(ImageFilter.GaussianBlur(1.2)))
     suelo.im.save(OUT / "suelo.png.bin", format="PNG")
 
     # Edificios: OSM + huellas de Google (ver edificios.py).
@@ -247,6 +250,7 @@ def main():
                          "detectados_2017": int(det.sum()), "altura_osm": int((tipo == 0).sum()),
                          "altura_estimada": int((tipo == 1).sum()), "altura_supuesta": int((tipo == 2).sum())}
     meta["calles"] = n_calles
+    construir(vias, Z, meta, OUT)
 
     # Puentes: planta de OSM; la curva del tablero es ilustrativa.
     rio = agua.buffer(8); meta["puentes"] = []

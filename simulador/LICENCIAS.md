@@ -27,10 +27,10 @@ Ninguna de estas entidades respalda este trabajo ni responde por él.
 ## Base de datos derivada (ODbL 4.4 y 4.6)
 
 La capa de edificios une OpenStreetMap con Google Open Buildings. Esa base derivada
-(`edificios.bin`, `suelo.png.bin`, `arboles.bin` y la parte de `mascaras.png.bin` y `meta.json` que sale
+(`edificios.bin`, `tanques.bin`, `pistas.bin`, `pistas.json`, `suelo.png.bin`, `arboles.bin` y la parte de `mascaras.png.bin` y `meta.json` que sale
 de esas fuentes) se ofrece bajo **ODbL 1.0**, no bajo MIT. Para obtenerla sin costo:
 
-- el método completo está en `herramientas/` (`preparar_datos.py`, `edificios.py`, `extraer_google.py`);
+- el método completo está en `herramientas/` (`preparar_datos.py`, `edificios.py`, `pistas.py`, `extraer_google.py`);
 - la copia de OpenStreetMap usada, sin etiquetas de contacto, se adjunta como `simulador-osm.zip` al
   [release](https://github.com/joseamaya/rio-piura-atlas/releases) de la versión publicada;
 - los archivos de Google se descargan de las rutas que indica el `README.md`.

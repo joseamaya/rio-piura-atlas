@@ -7,6 +7,7 @@ signal escenario_cambiado(n: int)
 signal vista_pedida(indice: int)
 signal origen_cambiado(activo: bool)
 signal solo_2017_cambiado(activo: bool)
+signal calidad_cambiada(alta: bool)
 
 const MARCA := "MARZO DE 2017 · NO ES LO QUE PASA HOY"
 const AVISO := "DATOS DE MARZO DE 2017 · NO ES LO QUE PASA HOY · NO ES UN PRONÓSTICO NI UNA ALERTA"
@@ -37,6 +38,7 @@ var _girar: Label
 var _compacta := false
 var boton_2017: CheckButton
 var boton_origen: CheckButton
+var boton_calidad: CheckButton
 
 
 func mostrar_carga(fraccion: float) -> void:
@@ -238,6 +240,9 @@ func armar(meta: Dictionary, vistas: Array, con_escenarios := false, hoy := {}) 
 		clave.visible = si
 		izq.reset_size()
 		origen_cambiado.emit(si))
+	boton_calidad = _interruptor("Calidad alta", not _compacta)
+	boton_calidad.toggled.connect(func(si: bool) -> void: calidad_cambiada.emit(si))
+	col.add_child(boton_calidad)
 	var bf := _boton("Fuentes y límites")
 	bf.pressed.connect(func() -> void: _ficha.visible = not _ficha.visible)
 	col.add_child(bf)
@@ -394,9 +399,9 @@ func _textos_ficha() -> Array[String]:
 		"Centro de Piura: la prensa documentó que el agua llegó a la Plaza de Armas el 27 de marzo de 2017 (El Comercio, Actualidad Ambiental). El producto satelital no delimitó agua allí; en este recorte tampoco se dibuja.",
 		"Edificios: %s de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL, consulta del %s UTC) y %s huellas de Google Open Buildings v3 (ODbL). Las de Google son detecciones automáticas: puede haber casas omitidas, falsas o unidas." % [_miles(e.osm), str(_meta.osm_fecha).left(10), _miles(e.google)],
 		"Casas de 2017: Google Open Buildings 2.5D Temporal (ODbL), estimación centrada en el 30 de junio de 2017, con un detalle real de unos 4 m. No es la ciudad exacta de marzo, y no detectar una casa no prueba que no existiera. Las calles y el entorno son los actuales.",
-		"Alturas: %s edificios la traen de OpenStreetMap, %s la estiman con Google y %s usan 3,2 m supuestos. La estimación es gruesa: en unos 100 edificios con altura conocida difiere unos 3 m en promedio. Colores y ventanas son ilustrativos." % [int(e.altura_osm), _miles(e.altura_estimada), _miles(e.altura_supuesta)],
+		"Alturas: %s edificios la traen de OpenStreetMap, %s la estiman con Google y %s usan 3,2 m supuestos. La estimación es gruesa: en unos 100 edificios con altura conocida difiere unos 3 m en promedio. Colores, ventanas, techos y tanques de agua son ilustrativos." % [int(e.altura_osm), _miles(e.altura_estimada), _miles(e.altura_supuesta)],
 		"Relieve: elaborado con Copernicus WorldDEM-30 (GLO-30), © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado bajo COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Malla de unos 143 m, suavizada. No sirve para saber hacia dónde corre el agua en la ciudad.",
-		"También son ilustrativos la curva de los puentes, el ancho de los canales y del río aguas abajo, y la posición de la mayoría de los árboles.",
+		"También son ilustrativos la curva de los puentes, el ancho, las veredas y las líneas de las pistas, el ancho de los canales y del río aguas abajo, la posición de la mayoría de los árboles, los surcos, las orillas, el cielo y el llano gris que rodea el mapa.",
 		"Para alertas y decisiones: SENAMHI, ANA, INDECI y el COER Piura.",
 	]
 	if _ley_escenario.get_meta("activa", false):

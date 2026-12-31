@@ -31,7 +31,15 @@ for t in m["trozos"]:
     assert i[:t["lejos_i"]].max() < t["lejos_v"] <= n
     assert np.isfinite(v).all() and 0 <= i.min() and i.max() < n
     assert abs(v[:, 0]).max() <= 10000 and abs(v[:, 2]).max() <= 13300 and v[:, 1].max() < 150
-print(e)
+pistas = json.load(open(D / "pistas.json"))
+assert sum(t["comprimido"] for t in pistas) == (D / "pistas.bin").stat().st_size
+with open(D / "pistas.bin", "rb") as fh:
+    for t in pistas:
+        v = np.frombuffer(zlib.decompress(fh.read(t["comprimido"])), "<f4")
+        assert len(v) == t["tramos"] * 28 and np.isfinite(v).all()
+t = np.fromfile(D / "tanques.bin", "<f4").reshape(-1, 4)
+assert np.isfinite(t).all() and set(np.unique(t[:, 3])) <= {0, 1} and abs(t[:, 0]).max() <= 10000
+print(e, "tanques ilustrativos:", len(t))
 if (D / "escenarios.png.bin").exists():
     from PIL import Image
     q = np.asarray(Image.open(D / "escenarios.png.bin"))

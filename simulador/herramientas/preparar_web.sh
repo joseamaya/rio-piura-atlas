@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 W="$PWD/exportar/web"
 mkdir -p "$W"
+touch exportar/.gdignore        # que Godot no importe ni empaquete la exportación anterior
+rm -f "$W"/*.import
 registro="$(mktemp)"; trap 'rm -f "$registro"' EXIT
 godot --headless --export-release Web "$W/index.html" >"$registro" 2>&1 || { cat "$registro"; exit 1; }
 if grep -E 'ERROR|SCRIPT ERROR' "$registro"; then echo "La exportación dio errores"; exit 1; fi
