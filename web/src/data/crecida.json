@@ -1,27 +1,27 @@
 {
-  "situacion": "2026-12-30T17:10:00-05:00",
-  "avisosConsultados": "2026-12-30T17:07:00-05:00",
+  "situacion": "2026-12-31T17:15:00-05:00",
+  "avisosConsultados": "2026-12-31T17:15:00-05:00",
   "avisos": [
     {
       "nombre": "Río Piura en la ciudad",
       "numero": "2064",
       "nivel": "naranja",
-      "vence": "2026-12-31T00:00:00-05:00",
+      "vence": "2027-01-01T00:00:00-05:00",
       "fuente": "senamhi-aviso-2064-2026"
     },
     {
       "nombre": "Río Piura en Tambogrande",
       "numero": "2031",
       "nivel": "rojo",
-      "vence": "2026-12-31T05:00:00-05:00",
+      "vence": "2027-01-01T06:00:00-05:00",
       "fuente": "senamhi-aviso-2031-2026"
     },
     {
       "nombre": "Lluvia extrema en 63 distritos de Piura",
-      "numero": "364",
+      "numero": "365",
       "nivel": "rojo",
-      "vence": "2026-12-31T11:00:00-05:00",
-      "fuente": "piuravirtual-lluvia-extrema-2026-12-30"
+      "vence": "2027-01-01T11:00:00-05:00",
+      "fuente": "piuravirtual-lluvia-extrema-2026-12-31"
     },
     {
       "nombre": "Lluvias en la costa norte y la sierra",
