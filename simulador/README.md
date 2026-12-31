@@ -51,7 +51,10 @@ Mayús para ir más rápido, 1–6 para cambiar de vista.
 | 197 555 edificios | Huellas de Google Open Buildings v3 | Detección automática: hay omisiones, falsos positivos y casas unidas |
 | Detectado en 2017 (162 776) | Google Open Buildings 2.5D Temporal, 30/06/2017 | Detalle real de ~4 m; no detectar una casa no prueba que no existiera |
 | Altura de edificios | 105 de OSM, 162 669 estimadas por Google (2017), 61 113 **supuestas** en 3,2 m | Ver abajo |
-| Colores, ventanas, curva de puentes, ancho de canales y del río aguas abajo | **Ilustrativo** | |
+| Asfalto o tierra en las pistas | Etiqueta `surface` de OpenStreetMap | Sin etiqueta se dibuja asfalto, aunque puede no serlo |
+| Colores, ventanas, puertas, ladrillo, calaminas, tanques de agua, veredas, líneas de pista, surcos, orillas y cielo | **Ilustrativo** | Ningún dato dice cómo es cada casa |
+| Curva de puentes, ancho de pistas, canales y del río aguas abajo | **Ilustrativo** | |
+| Llano gris alrededor del mapa | **Ilustrativo** | Solo tapa el vacío: no hay datos ahí |
 | Árboles | Nodos e hileras de OSM; los demás, colocados al azar dentro de zonas arboladas de OSM | Posición **ilustrativa** |
 
 ## Cómo se unen los edificios
@@ -72,9 +75,21 @@ A más de unos 2,6 km solo se dibujan los techos y los edificios de 7 m o más, 
 Más allá de 9 km los edificios se ven pintados en el suelo, siempre con los de 2017.
 En una Intel UHD 770, a 1600 × 831, la vista del centro pasó de 26–30 ms a 16 ms por cuadro.
 
+## Calidad de imagen
+
+«Calidad alta» añade sombra ambiental, sombras suaves y bordes más limpios. Si el equipo pasa unos
+3 segundos por encima de 45 ms por cuadro, baja sola a la normal; lo que elija la persona se respeta. En teléfonos
+empieza en normal. Los datos dibujados son los mismos en las dos.
+
+Medido el 30/12/2026 en una Intel UHD 770, a 1600 × 831, en siete vistas (el equipo tenía otra carga, así que es orientativo):
+versión anterior 12–18 ms por cuadro, normal 12–23 ms, alta 18–33 ms.
+Para repetirlo: `godot --path . --disable-vsync -- --calidad=<carpeta> [--normal]`.
+
+De cerca las pistas son geometría propia (`herramientas/pistas.py`); a más de 1 km las pinta el terreno.
+
 ## Cómo se evita confundirla con la situación actual
 
-- La inundación de 2017 va en **naranja rayado**, un color de mapa y no de agua; el río, los canales y las
+- La inundación de 2017 va en **naranja rayado**, un color de mapa y no de agua, aunque el resto se vea realista; el río, los canales y las
   lagunas, en azul. Cada zona lleva su rótulo con la fecha.
 - Cada vista explica qué se ve. En Catacaos no hay mancha a menos de unos 2 km del centro: lo azul es el río
   y unas lagunas de OpenStreetMap. No prueba que el pueblo no se inundara.
@@ -152,7 +167,7 @@ Abrirla en <http://127.0.0.1:8765> (no funciona abriendo el archivo directamente
 python3 -m http.server 8765 --bind 127.0.0.1 -d exportar/web
 ```
 
-- `exportar/` no va a Git. El archivo mayor pesa 49 MB, por debajo del límite de 100 MB de GitHub.
+- `exportar/` no va a Git. El archivo mayor pesa 59 MB, por debajo del límite de 100 MB de GitHub.
 - `edificios.bin` va comprimido por trozos con zlib y se lee por partes, con barra de avance.
 - La marca «Recreación de marzo de 2017» se repite sobre la escena para que siga en una
   captura recortada.

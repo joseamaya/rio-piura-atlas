@@ -20,6 +20,11 @@ const VISTAS := [
 @onready var camara: CamaraLibre = $Camara
 @onready var interfaz: Interfaz = $Interfaz
 
+## Por encima de este tiempo por cuadro (s), sostenido, se pasa solo a calidad normal.
+const LENTO := 0.045
+var _segundos_lentos := 0.0
+var _vigilar := false
+
 
 func _ready() -> void:
 	_teclas()
@@ -39,8 +44,11 @@ func _ready() -> void:
 	interfaz.solo_2017_cambiado.connect(mundo.solo_2017)
 	interfaz.vista_pedida.connect(ver)
 	interfaz.escenario_cambiado.connect(_al_cambiar_modo)
+	interfaz.calidad_cambiada.connect(_al_elegir_calidad)
 	interfaz.armar(mundo.meta, VISTAS, mundo.hay_escenarios(), mundo.hoy)
 	ver(0, 0.0)
+	calidad(interfaz.boton_calidad.button_pressed)
+	_vigilar = interfaz.boton_calidad.button_pressed and OS.get_cmdline_user_args().is_empty()
 	print("listo")
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--ahora="):      # prueba de caducidad: hora Unix simulada
@@ -49,8 +57,37 @@ func _ready() -> void:
 			_capturar_hoy(a.trim_prefix("--hoy="))
 		if a.begins_with("--capturas="):
 			_capturar(a.trim_prefix("--capturas="))
+		elif a.begins_with("--calidad="):
+			_capturar_calidad(a.trim_prefix("--calidad="))
 		elif a.begins_with("--escenarios="):
 			_capturar_escenarios(a.trim_prefix("--escenarios="))
+
+
+## Alta: sombra ambiental, sombras suaves y bordes más limpios. Normal: sin esos efectos; los datos son los mismos.
+func calidad(alta: bool) -> void:
+	var env: Environment = $Ambiente.environment
+	env.ssao_enabled = alta
+	get_viewport().msaa_3d = Viewport.MSAA_4X if alta else Viewport.MSAA_2X
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+			RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM if alta else RenderingServer.SHADOW_QUALITY_SOFT_LOW)
+
+
+## Lo que elige la persona manda: después ya no se cambia sola.
+func _al_elegir_calidad(alta: bool) -> void:
+	_vigilar = false
+	calidad(alta)
+
+
+func _process(dt: float) -> void:
+	# Desde muy alto la bruma taparía el mapa: se aclara con la altura.
+	$Ambiente.environment.fog_density = 2.2e-5 * clampf(2200.0 / maxf(camara.position.y, 1.0), 0.12, 1.0)
+	if not _vigilar or not get_window().has_focus():
+		_segundos_lentos = 0.0
+		return
+	_segundos_lentos = _segundos_lentos + minf(dt, 0.5) if dt > LENTO else maxf(_segundos_lentos - dt * 2.0, 0.0)
+	if _segundos_lentos > 3.0:
+		interfaz.boton_calidad.button_pressed = false      # emite la señal y deja de vigilar
+		print("calidad normal: el equipo iba lento")
 
 
 func _al_cambiar_modo(n: int) -> void:
@@ -139,4 +176,25 @@ func _capturar_hoy(ruta: String) -> void:
 	await get_tree().create_timer(3.0).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(ruta)
+	get_tree().quit()
+
+
+## Modo de prueba del aspecto: pocas tomas, sin paneles, a varias alturas, con el tiempo por cuadro.
+func _capturar_calidad(carpeta: String) -> void:
+	interfaz.visible = false
+	calidad("--normal" not in OS.get_cmdline_user_args())
+	var tomas := [[4600, -9000, 1500, 25, 24], [4700, -9150, 330, 25, 16], [4560, -8900, 150, 60, 10],
+			[2600, -6750, 1900, 35, 27], [-3700, 2300, 2600, 10, 30], [-3600, 3000, 420, 10, 14], [0, 3000, 29500, 0, 62]]
+	for i in tomas.size():
+		var t: Array = tomas[i]
+		camara.ir_a(Vector3(t[0], 0, t[1]), t[2], t[3], t[4], 0.0)
+		for k in 8:
+			await get_tree().process_frame
+		var t0 := Time.get_ticks_usec()
+		for k in 25:
+			await get_tree().process_frame
+		var ms := (Time.get_ticks_usec() - t0) / 25e3
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(carpeta.path_join("calidad_%d.png" % i))
+		print("toma %d · %.1f ms · %d triángulos" % [i, ms, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 	get_tree().quit()
