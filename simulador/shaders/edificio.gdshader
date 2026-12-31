@@ -21,9 +21,10 @@ void vertex() {
 	tono = vec3(float((rgb >> 16) & 255), float((rgb >> 8) & 255), float(rgb & 255)) / 255.0;
 	techo = float((m >> 12) & 1);
 	int tipo = (m >> 8) & 3; // 0 OSM, 1 estimada, 2 supuesta
-	vec3 osm = vec3(0.04, 0.42, 0.33);
-	vec3 est = mix(vec3(0.05, 0.22, 0.62), vec3(0.36, 0.16, 0.62), float((m >> 10) & 1));
-	marca = tipo == 0 ? osm : (tipo == 1 ? est : vec3(0.85, 0.32, 0.04));
+	// Sin naranja: queda reservado para la inundación. Lo más frecuente (Google) va en gris.
+	vec3 osm = vec3(0.01, 0.30, 0.20);
+	vec3 est = mix(vec3(0.045, 0.16, 0.36), vec3(0.30, 0.28, 0.34), float((m >> 10) & 1));
+	marca = tipo == 0 ? osm : (tipo == 1 ? est : vec3(0.80, 0.56, 0.06));
 	float a = float(m & 255) / 255.0 * TAU;
 	eje = vec2(cos(a), sin(a));
 	azar = techo > 0.5 ? UV.x : h1(dot(tono, vec3(17.0, 31.0, 53.0)) + float(m & 255) * 0.13);

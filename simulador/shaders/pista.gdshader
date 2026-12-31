@@ -34,7 +34,7 @@ void fragment() {
 	float f = texture(ruido, mundo.zx / 2.9).r;
 	vec3 asfalto = mix(vec3(0.150, 0.146, 0.140), vec3(0.230, 0.219, 0.200), g * 0.55 + n * 0.45) * mix(0.90, 1.10, f);
 	asfalto = mix(asfalto, vec3(0.30, 0.25, 0.18), smoothstep(medio - 1.3, medio, lateral + (n - 0.5) * 1.6) * 0.65);
-	vec3 afirmado = mix(vec3(0.30, 0.235, 0.155), vec3(0.42, 0.34, 0.235), n * 0.6 + f * 0.4);
+	vec3 afirmado = mix(vec3(0.29, 0.245, 0.185), vec3(0.41, 0.355, 0.275), n * 0.6 + f * 0.4);
 	afirmado *= 1.0 - 0.16 * (1.0 - smoothstep(0.15, 0.5, abs(lateral - 0.85)));      // huellas de rueda
 	vec3 c = mix(asfalto, afirmado, tierra);
 	float extremo = min(UV.y, UV2.y - UV.y);

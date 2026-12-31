@@ -22,7 +22,7 @@ ssao_radius = 3.0
 ssao_intensity = 1.6
 adjustment_enabled = true
 adjustment_contrast = 1.06
-adjustment_saturation = 1.05
+adjustment_saturation = 1.0
 fog_enabled = true
 fog_light_color = Color(0.70, 0.76, 0.81, 1)
 fog_density = 2.2e-05
@@ -36,7 +36,7 @@ environment = SubResource("env")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-36, 60, 0)
-light_color = Color(1, 0.92, 0.79, 1)
+light_color = Color(1, 0.945, 0.86, 1)
 light_energy = 1.45
 shadow_enabled = true
 shadow_bias = 0.15

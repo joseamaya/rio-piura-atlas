@@ -229,10 +229,10 @@ func armar(meta: Dictionary, vistas: Array, con_escenarios := false, hoy := {}) 
 	var clave := VBoxContainer.new()
 	clave.visible = false
 	for q: Array in [
-		[Color(0.30, 0.72, 0.64), "OpenStreetMap, con altura"],
-		[Color(0.30, 0.52, 0.86), "OpenStreetMap, altura estimada"],
-		[Color(0.66, 0.46, 0.86), "Google, altura estimada"],
-		[Color(0.96, 0.62, 0.24), "Altura supuesta: 3,2 m"],
+		[Color(0.13, 0.62, 0.50), "OpenStreetMap, con altura"],
+		[Color(0.27, 0.48, 0.74), "OpenStreetMap, altura estimada"],
+		[Color(0.66, 0.65, 0.75), "Google, altura estimada"],
+		[Color(0.95, 0.82, 0.30), "Altura supuesta: 3,2 m"],
 	]:
 		clave.add_child(_fila_color(q[0], q[1]))
 	col.add_child(clave)
@@ -289,15 +289,15 @@ func armar(meta: Dictionary, vistas: Array, con_escenarios := false, hoy := {}) 
 	leyendas.add_child(_ley_escenario)
 	_ley_escenario.add_child(_texto("Profundidad modelada", 15))
 	for q: Array in [
-		[Color(0.64, 0.81, 0.94), "Menos de 0,50 m"], [Color(0.41, 0.65, 0.89), "0,50 a 0,75 m"],
-		[Color(0.26, 0.45, 0.76), "0,75 a 1,50 m"], [Color(0.25, 0.20, 0.58), "Más de 1,50 m"],
+		[Color(0.56, 0.71, 0.83), "Menos de 0,50 m"], [Color(0.32, 0.51, 0.74), "0,50 a 0,75 m"],
+		[Color(0.21, 0.33, 0.58), "0,75 a 1,50 m"], [Color(0.20, 0.18, 0.42), "Más de 1,50 m"],
 	]:
 		_ley_escenario.add_child(_fila_color(q[0], q[1]))
 	_ley_escenario.add_child(_texto("Sin color no significa seguro: el estudio tiene\nerrores y límites. No usar para evacuar.", 14))
 	for q: Array in [
-		[Color(0.95, 0.55, 0.20), "Inundación observada en marzo de 2017"],
-		[Color(0.25, 0.46, 0.62), "Río, canales y lagunas: no es inundación"],
-		[Color(0.90, 0.35, 0.75), "Límite norte del área analizada"],
+		[Color(1.0, 0.60, 0.25), "Inundación observada en marzo de 2017"],
+		[Color(0.22, 0.42, 0.54), "Río, canales y lagunas: no es inundación"],
+		[Color(1.0, 0.47, 0.81), "Límite norte del área analizada"],
 	]:
 		ley.add_child(_fila_color(q[0], q[1]))
 	ley.add_child(_texto("Sin naranja no significa que no se inundara:\nel satélite no delimitó el centro de Piura.", 14))
@@ -421,8 +421,13 @@ func _miles(n: float) -> String:
 func _fila_color(color: Color, t: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
-	var c := ColorRect.new()
-	c.color = color
+	# Filo claro: los tonos oscuros no se pierden sobre el panel.
+	var c := Panel.new()
+	var s := StyleBoxFlat.new()
+	s.bg_color = color
+	s.border_color = Color(1, 1, 1, 0.55)
+	s.set_border_width_all(1)
+	c.add_theme_stylebox_override("panel", s)
 	c.custom_minimum_size = Vector2(20, 14)
 	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(c)
