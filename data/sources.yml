@@ -2283,19 +2283,20 @@ fuentes:
     tipo: documento
     disponibilidad: documental
     tipo_evidencia: [oficial]
-    periodo: "2026-12-30/31"
+    periodo: "2026-12-30/2027-01-01"
     formato: "web"
     descarga: null
     documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 2064"
     pagina: "detalle del aviso"
-    consultado: "2026-12-30"
+    consultado: "2026-12-31"
     limitaciones: >
       El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No confirma ni descarta un
       desborde.
     capas: []
     notas: >
       Consultado el 30/12/2026 a las 1:25 p. m.: nivel naranja, vigente del 30/12, 12:00 m., al
-      31/12, 12:00 a. m. El atlas no copia el caudal; estaba por debajo del umbral rojo.
+      31/12, 12:00 a. m. El 31/12 a las 5:15 p. m. figuraba ampliado hasta el 01/01/2027, 12:00 a. m.
+      (36 horas). El atlas no copia el caudal; estaba por debajo del umbral rojo.
 
   - id: senamhi-aviso-2031-2026
     titulo: "SENAMHI — aviso hidrológico N.° 2031, río Piura, estación Tambogrande"
@@ -2312,20 +2313,20 @@ fuentes:
     tipo: documento
     disponibilidad: documental
     tipo_evidencia: [oficial]
-    periodo: "2026-12-28/31"
+    periodo: "2026-12-28/2027-01-01"
     formato: "web"
     descarga: null
     documento: "Incremento del caudal del río Piura - Estación Tambogrande, aviso N.° 2031"
     pagina: "detalle del aviso"
-    consultado: "2026-12-30"
+    consultado: "2026-12-31"
     limitaciones: >
       El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No confirma ni descarta un
       desborde.
     capas: []
     notas: >
       Nivel rojo desde el 28/12/2026, 5:00 p. m. A las 2:37 p. m. del 30/12 figuraba hasta ese día
-      (50 horas); a las 3:13 p. m., ampliado hasta el 31/12, 5:00 a. m. (60 horas). El atlas no
-      copia el caudal.
+      (50 horas); a las 3:13 p. m., ampliado hasta el 31/12, 5:00 a. m. (60 horas). El 31/12 a las
+      5:15 p. m. figuraba hasta el 01/01/2027, 6:00 a. m. (85 horas). El atlas no copia el caudal.
 
   - id: senamhi-aviso-545-2026
     titulo: "SENAMHI — aviso meteorológico N.° 545, lluvias en la costa norte y centro y la sierra"
@@ -2347,7 +2348,7 @@ fuentes:
     descarga: null
     documento: "Precipitaciones en la costa norte y centro y la sierra (actualización del aviso 544), aviso N.° 545"
     pagina: "tabla de avisos"
-    consultado: "2026-12-30"
+    consultado: "2026-12-31"
     limitaciones: >
       Se verificaron número, nivel y fechas en la tabla; no se localizó el texto completo. Cubre
       varias regiones, no solo Piura. El aviso puede actualizarse.
@@ -2633,6 +2634,231 @@ fuentes:
     capas: []
     notas: >
       Nombra diez sectores; el atlas no los dibuja.
+
+  - id: piuravirtual-coer-2026-12-31
+    titulo: "COER Piura — pedido de evacuar zonas bajas de 12 distritos, Comunicado Oficial N.° 05-2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-nivel-rojo-1955-m3-s-coer-comunicado-05-evacuar-zonas-bajas-12-distritos-31-diciembre-2026/
+    fecha: "2026-12-31"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota que difunde el comunicado del COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura vuelve al nivel rojo: COER pide evacuar las zonas bajas de 12 distritos, Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      No se localizó el comunicado original del COER, solo su difusión por prensa. Las lecturas
+      del río que motivaron el nivel rojo están en duda (ver datosalaobra-rio-piura-2026-12-31).
+    capas: []
+    notas: >
+      Nota actualizada por el medio a las 2:31 p. m. del 31/12. El atlas no copia los caudales.
+
+  - id: piuravirtual-rio-naranja-2026-12-31
+    titulo: "Piura Virtual — el río sale del nivel rojo en la ciudad, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-sale-de-nivel-rojo-baja-1814-m3-s-los-ejidos-pechp-tambogrande-sigue-rojo-31-diciembre-2026/
+    fecha: "2026-12-31"
+    escala: "estación hidrológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita al Proyecto Especial Chira Piura a través de Walac Noticias
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura sale del nivel rojo, pero en Tambogrande sigue en rojo, Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      Medición de la 1:00 p. m. No se localizó el reporte original ni una lectura posterior del
+      Proyecto Especial Chira Piura.
+    capas: []
+    notas: >
+      Datos revisados por el medio a las 2:03 p. m. del 31/12. El atlas no copia los caudales.
+
+  - id: datosalaobra-rio-piura-2026-12-31
+    titulo: "Datos a la Obra — lecturas del puente Sánchez Cerro informadas como alteradas"
+    ambito: [cuenca, ciudad]
+    institucion: Datos a la Obra
+    url: https://datosalaobra.com/rio-piura
+    fecha: "2026-12-31"
+    escala: "estación hidrológica"
+    licencia: página de un particular; citar; no reutilizar datos ni gráficos
+    estado: disponible
+    metodo: consulta de la página, elaborada por un particular con datos de SENAMHI y del COER
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Monitorea el río Piura hoy, estado y caudal hora por hora, Datos a la Obra"
+    pagina: "estado del río"
+    consultado: "2026-12-31"
+    limitaciones: >
+      Página informativa no oficial y de contenido cambiante. No se localizó el comunicado del
+      COER que cita. Otras notas de prensa mantienen las lecturas de la mañana.
+    capas: []
+    notas: >
+      Indica que omite los datos de 8:00 a 10:00 a. m. del 31/12 porque el COER los informó como
+      alterados, y que la alerta pasó de roja a naranja. Consultada a las 5:15 p. m.
+
+  - id: piuravirtual-lluvia-extrema-2026-12-31
+    titulo: "Piura Virtual — lluvia extrema en Año Nuevo, aviso N.° 365 de SENAMHI"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/lluvia-ano-nuevo-piura-63-distritos-rojo-aviso-365-senamhi-hasta-1-enero-2027-11-am/
+    fecha: "2026-12-31"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita el aviso de corto plazo N.° 365 de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31/2027-01-01"
+    formato: "web"
+    descarga: null
+    documento: "Año Nuevo con lluvia: 63 distritos de Piura en rojo hasta mañana a las 11:00 a. m., Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      No se localizó el aviso original en la web de SENAMHI. Un distrito figura en rojo aunque
+      solo lo esté una parte.
+    capas: []
+    notas: >
+      Aviso emitido el 31/12 a las 11:00 a. m., por 24 horas. Datos revisados por el medio a las
+      12:15 p. m.
+
+  - id: senamhi-aviso-549-2026
+    titulo: "SENAMHI — aviso meteorológico N.° 549, lluvias en la costa norte y centro y la sierra"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-meteorologicos
+    fecha: "2026-12-31"
+    escala: "regional"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la tabla de avisos en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-02/03"
+    formato: "web"
+    descarga: null
+    documento: "Precipitaciones en la costa norte y centro y la sierra, aviso N.° 549"
+    pagina: "tabla de avisos"
+    consultado: "2026-12-31"
+    limitaciones: >
+      Se verificaron número, nivel y fechas en la tabla; no se localizó el texto completo. Cubre
+      varias regiones, no solo Piura. El aviso puede actualizarse.
+    capas: []
+    notas: >
+      Nivel rojo, emitido el 31/12/2026 para el 02/01/2027 y el 03/01/2027 (47 horas).
+
+  - id: piuravirtual-evacuados-2026-12-31
+    titulo: "Piura Virtual — 250 personas evacuadas por la lluvia en la ciudad, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/piura-250-personas-evacuadas-lluvia-policia-salvataje-ignacio-merino-chilcal-circunvalacion-31-diciembre-2026/
+    fecha: "2026-12-31"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita una nota de prensa del Ministerio del Interior
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-30/31"
+    formato: "web"
+    descarga: null
+    documento: "Piura: la Policía evacuó a unas 250 personas por la lluvia de anoche, Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      Cifra aproximada. No se localizó la nota original del ministerio. Nombra puntos, sin
+      extensión ni profundidad del agua.
+    capas: []
+    notas: >
+      Ocho puntos; el atlas no los dibuja. Es agua de lluvia, no desborde del río.
+
+  - id: eltiempo-4-octubre-2026-12-31
+    titulo: "El Tiempo — familias inundadas en 4 de Octubre y Los Algarrobos, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/piura-bajo-el-agua-al-menos-100-familias-de-4-de-octubre-y-los-algarrobos-siguen-inundadas-y-denuncian-falta-de-cisternas/
+    fecha: "2026-12-31"
+    escala: "asentamiento humano"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que recoge el testimonio de una dirigente vecinal
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Piura bajo el agua: al menos 100 familias de 4 de Octubre y Los Algarrobos siguen inundadas, El Tiempo, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      Testimonio vecinal, sin conteo oficial localizado.
+    capas: []
+    notas: >
+      Es agua de lluvia acumulada, no desborde del río.
+
+  - id: piuravirtual-puentes-2026-12-31
+    titulo: "Piura Virtual — puentes cerrados en la ciudad, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/semaforo-piurano-jueves-31-diciembre-2026/
+    fecha: "2026-12-31"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "El Semáforo Piurano de hoy, jueves 31 de diciembre, Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2026-12-31"
+    limitaciones: >
+      El dato de los puentes es de las 6:47 a. m.; los cierres pueden cambiar en horas. No se
+      localizó un comunicado oficial.
+    capas: []
+    notas: >
+      Puentes Sánchez Cerro y Cáceres cerrados a vehículos y peatones.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje

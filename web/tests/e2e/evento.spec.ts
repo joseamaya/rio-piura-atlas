@@ -36,20 +36,20 @@ test.describe("registro del evento 2026-11", () => {
       "se desbordó en Tambogrande el 26 de",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "El COER Piura advirtió de un riesgo alto de desborde",
+      "El COER Piura pidió el 31 evacuar las zonas bajas y ribereñas de 12 distritos",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "Se espera más lluvia extrema",
+      "Se espera más lluvia extrema en Año Nuevo",
     );
-    await expect(page.locator("#emergencia-continua")).toContainText("SENAMHI advierte de posibles nuevas crecidas del río Piura");
+    await expect(page.locator("#emergencia-continua")).toContainText("La lluvia también inunda la ciudad, aparte del río");
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "Los puentes Sánchez Cerro y Cáceres estaban cerrados",
-    );
-    await expect(page.locator("#emergencia-continua")).toContainText(
-      "En la ciudad el aviso bajó de rojo a naranja",
+      "Los puentes Sánchez Cerro y Cáceres seguían cerrados",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "Tambogrande, el aviso seguía en rojo",
+      "En la ciudad el río salió del nivel rojo, pero seguía en naranja",
+    );
+    await expect(page.locator("#emergencia-continua")).toContainText(
+      "Río arriba, Tambogrande seguía en rojo",
     );
     await expect(
       page.locator("#emergencia-continua").getByRole("link", { name: "avisos hidrológicos de SENAMHI" }),

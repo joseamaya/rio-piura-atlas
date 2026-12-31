@@ -95,6 +95,14 @@ licencia de su fuente original.
 | `piuravirtual-lluvia-extrema-2026-12-30` | Piura Virtual — lluvia extrema en 63 distritos, aviso N.° 364 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-rio-naranja-2026-12-30` | Piura Virtual — el río baja a naranja en la ciudad y sigue en rojo en Tambogrande | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-medio-piura-2026-12-30` | Piura Virtual — cultivos inundados en el Medio Piura, 30/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-coer-2026-12-31` | COER Piura — pedido de evacuar zonas bajas de 12 distritos, Comunicado Oficial N.° 05-2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-rio-naranja-2026-12-31` | Piura Virtual — el río sale del nivel rojo en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `datosalaobra-rio-piura-2026-12-31` | Datos a la Obra — lecturas del puente Sánchez Cerro informadas como alteradas | página de un particular; citar; no reutilizar datos ni gráficos | citar; no reutilizar datos ni gráficos |
+| `piuravirtual-lluvia-extrema-2026-12-31` | Piura Virtual — lluvia extrema en Año Nuevo, aviso N.° 365 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `senamhi-aviso-549-2026` | SENAMHI — aviso meteorológico N.° 549, lluvias en la costa norte y centro y la sierra | documento público; citar | citar |
+| `piuravirtual-evacuados-2026-12-31` | Piura Virtual — 250 personas evacuadas por la lluvia en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `eltiempo-4-octubre-2026-12-31` | El Tiempo — familias inundadas en 4 de Octubre y Los Algarrobos, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-puentes-2026-12-31` | Piura Virtual — puentes cerrados en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
