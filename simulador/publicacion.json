@@ -1,6 +1,6 @@
 {
   "publicar": true,
-  "version": "simulador-v5",
+  "version": "simulador-v6",
   "archivo": "simulador-web.zip",
-  "sha256": "0be157170d285324af0ddbfb2b60cf7f009d2414ef30761c09b08a0a1827b6f2"
+  "sha256": "e38fa3e6fe07b6d2ae0dd18afc5850d0ad202c65361f2437fc48e32eba82280f"
 }

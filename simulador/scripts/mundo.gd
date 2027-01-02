@@ -111,16 +111,17 @@ func _nota(texto: String, x: float, z: float, color: Color, alcance: float) -> L
 func _leer_situacion() -> String:
 	if not OS.has_feature("web"):
 		return FileAccess.get_file_as_string("res://situacion.json") if FileAccess.file_exists("res://situacion.json") else ""
-	var base := str(JavaScriptBridge.eval("new URL('situacion.json?t=' + Date.now(), location.href).href"))
-	var h := HTTPRequest.new()
-	h.timeout = 15.0
-	h.accept_gzip = false      # el navegador ya descomprime; si Godot lo repite, falla (GitHub Pages sirve gzip)
-	add_child(h)
-	if h.request(base) != OK:
-		return ""
-	var r: Array = await h.request_completed
-	h.queue_free()
-	return (r[3] as PackedByteArray).get_string_from_utf8() if r[0] == HTTPRequest.RESULT_SUCCESS and r[1] == 200 else ""
+	# Lee el navegador y no HTTPRequest: GitHub Pages declara el tamaño comprimido y Godot cortaría ahí el texto.
+	JavaScriptBridge.eval("""window.situacionPiura = null;
+		fetch('situacion.json?t=' + Date.now()).then(r => r.ok ? r.text() : '')
+			.then(t => { window.situacionPiura = t; }).catch(() => { window.situacionPiura = ''; });""", true)
+	var limite := Time.get_ticks_msec() + 15000
+	while Time.get_ticks_msec() < limite:
+		var texto: Variant = JavaScriptBridge.eval("window.situacionPiura", true)
+		if texto != null:
+			return str(texto)
+		await get_tree().process_frame
+	return ""
 
 
 ## Marca lugares como puntos. No dibuja agua ni delimita una zona.
