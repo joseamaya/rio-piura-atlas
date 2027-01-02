@@ -470,6 +470,32 @@ fuentes:
       Radarsat/Cosmo-SkyMed según sus atributos. Se conserva como referencia de
       teledetección; no se deriva una mancha propia con umbral.
 
+  - id: sentinel-1-2026-12-29
+    titulo: Imágenes Sentinel-1C del 29/12/2026 y el 23/11/2026
+    ambito: [cuenca, ciudad]
+    institucion: Copernicus / ESA
+    url: https://dataspace.copernicus.eu/
+    fecha: "2026-12-29"
+    escala: 10 m
+    licencia: libre con atribución
+    estado: disponible
+    metodo: comparación de las dos fechas; umbral y limpieza propios, sin verificar en campo
+    grupo: Inundaciones y riesgo
+    certeza: interpretacion
+    tipo: dataset
+    disponibilidad: documental
+    tipo_evidencia: [observacion_satelital]
+    periodo: "2026-11-23/2026-12-29"
+    documento: Imágenes Sentinel-1C del 29/12/2026 (6:01 a. m.) y del 23/11/2026
+    consultado: "2026-12-31"
+    limitaciones: >
+      Solo ve agua lisa a cielo abierto de más de 0,2 ha. No distingue lluvia, riego ni desborde, y no
+      ve el agua entre casas o bajo vegetación. No es la situación de una fecha posterior.
+    capas: []
+    notas: >
+      Contiene datos modificados de Copernicus Sentinel (2026). Solo lo usa el simulador, como
+      interpretación propia y rotulada; no es una capa del atlas ni una delimitación oficial.
+
   - id: unosat-copernicus-ems
     titulo: UNOSAT / Copernicus EMS — inundación de marzo de 2017
     institucion: UNITAR / ESA
@@ -3369,6 +3395,61 @@ fuentes:
     capas: []
     notas: >
       Es agua de lluvia acumulada; el atlas no dibuja la zona.
+
+  - id: munipiura-cuencas-ciegas-2023
+    titulo: "Municipalidad de Piura — las siete cuencas ciegas a su cargo"
+    ambito: [cuenca, ciudad]
+    institucion: Municipalidad Provincial de Piura
+    url: https://www.gob.pe/institucion/munipiura/noticias/885057-servicios-de-mitigacion-en-las-7-cuencas-ciegas-de-piura-avanzan-segun-los-plazos-establecidos
+    fecha: "2023-12-20"
+    escala: "ciudad"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta de la nota de prensa
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2023–2024"
+    formato: "web"
+    descarga: null
+    documento: "Servicios de mitigación en las 7 cuencas ciegas de Piura avanzan según los plazos establecidos"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Nombra las cuencas, sin polígono ni coordenadas. No cubre Castilla ni otras cuencas ciegas de la ciudad.
+    capas: []
+    notas: >
+      El Golf, La Rinconada, Los Rosales, Asilo de Ancianos, 4 de Octubre, 31 de Enero y Tres Culturas. El simulador
+      marca cinco por el nombre de su sector en OpenStreetMap; las otras dos no se ubicaron.
+
+  - id: infobae-cuencas-ciegas-2026-12-02
+    titulo: "Infobae — por qué las cuencas ciegas agravan las inundaciones en Piura, 02/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Infobae Perú
+    url: https://www.infobae.com/peru/2026/12/02/por-que-piura-no-logra-evacuar-las-tormentas-intensas-y-las-cuencas-ciegas-agravan-las-inundaciones-por-precipitaciones/
+    fecha: "2026-12-02"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12"
+    formato: "web"
+    descarga: null
+    documento: "¿Por qué Piura no logra evacuar las tormentas intensas y las cuencas ciegas agravan las inundaciones?, Infobae, 02/12/2026"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Nombra sectores, sin extensión ni profundidad del agua.
+    capas: []
+    notas: >
+      Presenta a Ignacio Merino y El Chilcal como cuencas ciegas.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje

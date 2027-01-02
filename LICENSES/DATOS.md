@@ -20,6 +20,7 @@ licencia de su fuente original.
 | `ingemmet-geologia-integrada-100k` | INGEMMET — Geología Integrada 1:100 000 | Licencia para Uso No Comercial de GEOCATMIN; obras derivadas con cita; sin uso comercial | **no** bajo CC BY 4.0; revisar compatibilidad y confirmar aplicación a WFS/WMTS |
 | `ingemmet-peligros-geologicos` | INGEMMET — GEOCATMIN Peligros Geológicos | Licencia para Uso No Comercial de GEOCATMIN; obras derivadas con cita | **no** bajo CC BY 4.0; no se usa como geometría publicada |
 | `sentinel-1-2017` | Copernicus / ESA | libre con atribución | sí, citando |
+| `sentinel-1-2026-12-29` | Copernicus / ESA | libre con atribución | sí, citando «datos modificados de Copernicus Sentinel (2026)» |
 | `unosat-copernicus-ems` | UNOSAT / Copernicus EMS | libre con atribución | citar; verificar términos del producto |
 | `siar-piura` | SIAR Piura / CTAR Piura — Apéndice D | documento público | citar |
 | `siar-evaluacion-200` | SIAR Piura — evaluación hidrológica | documento público | citar |
@@ -121,6 +122,8 @@ licencia de su fuente original.
 | `correo-balance-2027-01-02` | Correo — balance regional de las lluvias según el COER Piura, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `correo-protestas-castilla-2027-01-02` | Correo — viviendas inundadas y protestas en Castilla, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `rpp-santa-rosa-2027-01-01` | RPP — inundación en la urbanización Santa Rosa, Castilla, 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `munipiura-cuencas-ciegas-2023` | Municipalidad de Piura — las siete cuencas ciegas a su cargo | documento público; citar | citar |
+| `infobae-cuencas-ciegas-2026-12-02` | Infobae — por qué las cuencas ciegas agravan las inundaciones en Piura, 02/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
