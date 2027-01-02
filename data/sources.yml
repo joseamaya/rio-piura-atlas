@@ -2920,6 +2920,35 @@ fuentes:
       Nivel naranja, emitido el 01/01/2027 a las 11:53 p. m. y vigente desde las 11:00 p. m. hasta
       el 02/01/2027, 7:00 p. m.
 
+  - id: senamhi-aviso-51-2027
+    titulo: "SENAMHI — aviso hidrológico N.° 51, río Piura, estación Tambogrande"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71532&ce=47E0522C
+    fecha: "2027-01-02"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del detalle del aviso en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-02/03"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del nivel del río Piura - Estación Tambogrande, aviso N.° 51"
+    pagina: "detalle del aviso"
+    consultado: "2027-01-02"
+    limitaciones: >
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. El nivel rojo significa «probable
+      desborde»; no confirma que haya ocurrido.
+    capas: []
+    notas: >
+      Nivel rojo, emitido el 02/01/2027 a las 9:34 a. m. y vigente desde las 9:00 a. m. hasta el
+      03/01/2027, 5:00 a. m. Reemplaza al N.° 31, que era naranja. El atlas no copia el nivel medido.
+
   - id: piuravirtual-rio-2027-01-01
     titulo: "Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027"
     ambito: [cuenca, ciudad]
@@ -3171,6 +3200,88 @@ fuentes:
     capas: []
     notas: >
       Datos revisados por el medio a las 9:30 p. m. del 31/12. El atlas no dibuja las zonas.
+
+  - id: correo-balance-2027-01-02
+    titulo: "Correo — balance regional de las lluvias según el COER Piura, 02/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: Correo
+    url: https://diariocorreo.pe/edicion/piura/mas-de-57-mil-afectados-por-las-lluvias-del-fenomeno-el-nino-en-piura-noticia/
+    fecha: "2027-01-02"
+    escala: "región"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita un informe del COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-11/2027-01-02"
+    formato: "web"
+    descarga: null
+    documento: "Más de 57 mil afectados por las lluvias del fenómeno El Niño en Piura, Correo, 02/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      No se localizó el informe original del COER ni su fecha de corte. El periodo empieza «a
+      fines de noviembre», sin día exacto. Las cifras pueden cambiar.
+    capas: []
+    notas: >
+      Cubre toda la región y varias causas; no es un balance de la crecida del río.
+
+  - id: correo-protestas-castilla-2027-01-02
+    titulo: "Correo — viviendas inundadas y protestas en Castilla, 02/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: Correo
+    url: https://diariocorreo.pe/edicion/piura/piura-inicia-el-ano-con-bloqueos-y-protestas-ante-indiferencia-ante-inundaciones-noticia/
+    fecha: "2027-01-02"
+    escala: "asentamiento humano"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que recoge testimonios vecinales
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-02"
+    formato: "web"
+    descarga: null
+    documento: "Piura inicia el año con bloqueos y protestas ante indiferencia ante inundaciones, Correo, 02/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Testimonios vecinales, sin conteo oficial localizado. No precisa el día de la protesta.
+    capas: []
+    notas: >
+      Atribuye el agua a la lluvia y al colapso del desagüe, no al río.
+
+  - id: rpp-santa-rosa-2027-01-01
+    titulo: "RPP — inundación en la urbanización Santa Rosa, Castilla, 01/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: RPP
+    url: https://rpp.pe/rotafono/eventos-naturales/piura-vecinos-piden-ayuda-para-drenar-el-agua-tras-el-incremento-de-la-inundacion-en-la-urbanizacion-santa-rosa-noticia-1725322
+    fecha: "2027-01-01"
+    escala: "urbanización"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que recoge el testimonio de vecinos
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01"
+    formato: "web"
+    descarga: null
+    documento: "Piura: vecinos piden ayuda para drenar el agua tras el incremento de la inundación en la urbanización Santa Rosa, RPP, 01/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      La profundidad es una estimación vecinal, sin medición oficial.
+    capas: []
+    notas: >
+      Es agua de lluvia acumulada; el atlas no dibuja la zona.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje

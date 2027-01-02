@@ -46,10 +46,10 @@ test.describe("registro del evento 2026-11", () => {
       "Los puentes Sánchez Cerro y Cáceres seguían cerrados",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "En la ciudad el río bajaba el 2 de enero, pero seguía en naranja",
+      "En la ciudad el río bajaba la mañana del 2, pero seguía en naranja",
     );
     await expect(page.locator("#emergencia-continua")).toContainText(
-      "El reservorio San Lorenzo está casi lleno y podría soltar agua hacia el río Piura",
+      "SENAMHI emitió un aviso rojo para Tambogrande",
     );
     await expect(
       page.locator("#emergencia-continua").getByRole("link", { name: "avisos hidrológicos de SENAMHI" }),
