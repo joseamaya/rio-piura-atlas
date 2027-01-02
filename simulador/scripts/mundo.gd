@@ -114,6 +114,7 @@ func _leer_situacion() -> String:
 	var base := str(JavaScriptBridge.eval("new URL('situacion.json?t=' + Date.now(), location.href).href"))
 	var h := HTTPRequest.new()
 	h.timeout = 15.0
+	h.accept_gzip = false      # el navegador ya descomprime; si Godot lo repite, falla (GitHub Pages sirve gzip)
 	add_child(h)
 	if h.request(base) != OK:
 		return ""
