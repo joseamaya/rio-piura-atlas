@@ -103,6 +103,17 @@ licencia de su fuente original.
 | `piuravirtual-evacuados-2026-12-31` | Piura Virtual — 250 personas evacuadas por la lluvia en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `eltiempo-4-octubre-2026-12-31` | El Tiempo — familias inundadas en 4 de Octubre y Los Algarrobos, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-puentes-2026-12-31` | Piura Virtual — puentes cerrados en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `senamhi-aviso-24-2027` | SENAMHI — aviso hidrológico N.° 24, río Piura, estación Puente Eguiguren | documento público; citar | citar |
+| `senamhi-aviso-31-2027` | SENAMHI — aviso hidrológico N.° 31, río Piura, estación Tambogrande | documento público; citar | citar |
+| `piuravirtual-rio-2027-01-01` | Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-semaforo-2027-01-02` | Piura Virtual — río, evacuación y puentes en la mañana del 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-lluvia-extrema-2027-01-01` | Piura Virtual — los 65 distritos en rojo por lluvia, aviso de corto plazo N.° 1 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-quebradas-2027-01-01` | Piura Virtual — 39 distritos en rojo por posible activación de quebradas, aviso N.° 1 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-san-lorenzo-2027-01-02` | Piura Virtual — el reservorio San Lorenzo podría descargar hacia el río Piura, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `elregional-mocara-2026-12-31` | El Regional — viviendas rodeadas de agua en Mocará, Bajo Piura, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `elregional-dren-1308-2026-12-31` | El Regional — asentamiento 26 de Noviembre inundado en Cura Mori, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `rpp-ano-nuevo-2027-01-01` | RPP — Piura amanece con calles inundadas el 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `piuravirtual-zonas-con-agua-2026-12-31` | Piura Virtual — zonas de la ciudad con agua de lluvia, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |

@@ -1,34 +1,41 @@
 {
-  "situacion": "2026-12-31T17:15:00-05:00",
-  "avisosConsultados": "2026-12-31T17:15:00-05:00",
+  "situacion": "2027-01-02T08:25:00-05:00",
+  "avisosConsultados": "2027-01-02T08:25:00-05:00",
   "avisos": [
     {
       "nombre": "Río Piura en la ciudad",
-      "numero": "2064",
+      "numero": "24",
       "nivel": "naranja",
-      "vence": "2027-01-01T00:00:00-05:00",
-      "fuente": "senamhi-aviso-2064-2026"
+      "vence": "2027-01-02T10:00:00-05:00",
+      "fuente": "senamhi-aviso-24-2027"
+    },
+    {
+      "nombre": "Lluvia extrema en los 65 distritos de Piura",
+      "numero": "1",
+      "nivel": "rojo",
+      "vence": "2027-01-02T11:00:00-05:00",
+      "fuente": "piuravirtual-lluvia-extrema-2027-01-01"
+    },
+    {
+      "nombre": "Posible activación de quebradas en 39 distritos",
+      "numero": "1",
+      "nivel": "rojo",
+      "vence": "2027-01-02T13:00:00-05:00",
+      "fuente": "piuravirtual-quebradas-2027-01-01"
     },
     {
       "nombre": "Río Piura en Tambogrande",
-      "numero": "2031",
-      "nivel": "rojo",
-      "vence": "2027-01-01T06:00:00-05:00",
-      "fuente": "senamhi-aviso-2031-2026"
+      "numero": "31",
+      "nivel": "naranja",
+      "vence": "2027-01-02T19:00:00-05:00",
+      "fuente": "senamhi-aviso-31-2027"
     },
     {
-      "nombre": "Lluvia extrema en 63 distritos de Piura",
-      "numero": "365",
+      "nombre": "Lluvias en la costa norte y centro y la sierra",
+      "numero": "549",
       "nivel": "rojo",
-      "vence": "2027-01-01T11:00:00-05:00",
-      "fuente": "piuravirtual-lluvia-extrema-2026-12-31"
-    },
-    {
-      "nombre": "Lluvias en la costa norte y la sierra",
-      "numero": "545",
-      "nivel": "rojo",
-      "vence": "2027-01-01T23:59:00-05:00",
-      "fuente": "senamhi-aviso-545-2026"
+      "vence": "2027-01-03T23:59:00-05:00",
+      "fuente": "senamhi-aviso-549-2026"
     }
   ],
   "telefonos": [
