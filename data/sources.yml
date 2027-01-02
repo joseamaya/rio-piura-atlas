@@ -2711,7 +2711,7 @@ fuentes:
     descarga: null
     documento: "Monitorea el río Piura hoy, estado y caudal hora por hora, Datos a la Obra"
     pagina: "estado del río"
-    consultado: "2026-12-31"
+    consultado: "2027-01-02"
     limitaciones: >
       Página informativa no oficial y de contenido cambiante. No se localizó el comunicado del
       COER que cita. Otras notas de prensa mantienen las lecturas de la mañana.
@@ -2719,6 +2719,7 @@ fuentes:
     notas: >
       Indica que omite los datos de 8:00 a 10:00 a. m. del 31/12 porque el COER los informó como
       alterados, y que la alerta pasó de roja a naranja. Consultada a las 5:15 p. m.
+      y otra vez el 02/01/2027: añade que el comunicado no dice si cambia el pedido de evacuar.
 
   - id: piuravirtual-lluvia-extrema-2026-12-31
     titulo: "Piura Virtual — lluvia extrema en Año Nuevo, aviso N.° 365 de SENAMHI"
@@ -2769,7 +2770,7 @@ fuentes:
     descarga: null
     documento: "Precipitaciones en la costa norte y centro y la sierra, aviso N.° 549"
     pagina: "tabla de avisos"
-    consultado: "2026-12-31"
+    consultado: "2027-01-02"
     limitaciones: >
       Se verificaron número, nivel y fechas en la tabla; no se localizó el texto completo. Cubre
       varias regiones, no solo Piura. El aviso puede actualizarse.
@@ -2859,6 +2860,317 @@ fuentes:
     capas: []
     notas: >
       Puentes Sánchez Cerro y Cáceres cerrados a vehículos y peatones.
+
+  - id: senamhi-aviso-24-2027
+    titulo: "SENAMHI — aviso hidrológico N.° 24, río Piura, estación Puente Eguiguren"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71490&ce=210503
+    fecha: "2027-01-01"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del detalle del aviso en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 24"
+    pagina: "detalle del aviso"
+    consultado: "2027-01-02"
+    limitaciones: >
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No confirma ni descarta un
+      desborde.
+    capas: []
+    notas: >
+      Nivel naranja, emitido el 01/01/2027 a las 10:00 p. m. y vigente hasta el 02/01/2027, 10:00
+      a. m. Nombra doce centros poblados. El atlas no copia el caudal.
+
+  - id: senamhi-aviso-31-2027
+    titulo: "SENAMHI — aviso hidrológico N.° 31, río Piura, estación Tambogrande"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71504&ce=47E0522C
+    fecha: "2027-01-01"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del detalle del aviso en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del nivel del río Piura - Estación Tambogrande, aviso N.° 31"
+    pagina: "detalle del aviso"
+    consultado: "2027-01-02"
+    limitaciones: >
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. Se basa en el nivel del agua, no
+      en el caudal; con el caudal, la prensa situaba la estación sobre el umbral rojo (ver
+      piuravirtual-rio-2027-01-01).
+    capas: []
+    notas: >
+      Nivel naranja, emitido el 01/01/2027 a las 11:53 p. m. y vigente desde las 11:00 p. m. hasta
+      el 02/01/2027, 7:00 p. m.
+
+  - id: piuravirtual-rio-2027-01-01
+    titulo: "Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/rio-piura-sigue-en-rojo-1949-m3-s-viernes-1-enero-2027-senamhi-extiende-aviso-hasta-4-pm-puente-eguiguren/
+    fecha: "2027-01-01"
+    escala: "estación hidrológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a SENAMHI, al Proyecto Especial Chira Piura y al COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura: el aviso baja a naranja, pero el agua sigue cerca del nivel rojo, Piura Virtual, 01/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Las lecturas de SENAMHI son provisionales y no coinciden con las del puente Sánchez Cerro,
+      que difunde el COER: son estaciones distintas.
+    capas: []
+    notas: >
+      Nota actualizada por el medio el 02/01/2027 a las 6:57 a. m. El atlas no copia los caudales.
+
+  - id: piuravirtual-semaforo-2027-01-02
+    titulo: "Piura Virtual — río, evacuación y puentes en la mañana del 02/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/semaforo-piurano-sabado-2-enero-2027/
+    fecha: "2027-01-02"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a SENAMHI y al COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-02"
+    formato: "web"
+    descarga: null
+    documento: "El Semáforo Piurano de hoy, sábado 2 de enero, Piura Virtual, 02/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Resume lo que el medio encontró entre las 6:00 y las 6:54 a. m.; puede cambiar en horas. Que
+      no se localice un comunicado no prueba que no exista.
+    capas: []
+    notas: >
+      No encontró un comunicado que levante el pedido de evacuar ni la reapertura de los puentes
+      Sánchez Cerro y Cáceres.
+
+  - id: piuravirtual-lluvia-extrema-2027-01-01
+    titulo: "Piura Virtual — los 65 distritos en rojo por lluvia, aviso de corto plazo N.° 1 de SENAMHI"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/lluvia-piura-65-distritos-nivel-rojo-aviso-1-senamhi-hasta-sabado-2-enero-2027-11-am-costa-200-milimetros/
+    fecha: "2027-01-01"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita el aviso de corto plazo por lluvias intensas N.° 1 de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Los 65 distritos de Piura, en nivel rojo por lluvia hasta mañana sábado a las 11 a. m., Piura Virtual, 01/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      No se localizó el aviso original en la web de SENAMHI. Un distrito figura en rojo aunque
+      solo lo esté una parte.
+    capas: []
+    notas: >
+      Aviso emitido el 01/01/2027 a las 11:00 a. m., por 24 horas.
+
+  - id: piuravirtual-quebradas-2027-01-01
+    titulo: "Piura Virtual — 39 distritos en rojo por posible activación de quebradas, aviso N.° 1 de SENAMHI"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/quebradas-piura-alerta-roja-39-distritos-aviso-1-senamhi-coer-hasta-sabado-2-enero-2027-1-pm/
+    fecha: "2027-01-01"
+    escala: "distrito"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita el aviso de SENAMHI y la lista difundida por el COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Quebradas en Piura: 39 distritos están en nivel rojo hasta mañana sábado a la 1:00 p. m., Piura Virtual, 01/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      No se localizó el aviso original. Indica que una quebrada puede activarse, no que se haya
+      activado.
+    capas: []
+    notas: >
+      Vigente del 01/01/2027, 1:00 p. m., al 02/01/2027, 1:00 p. m.
+
+  - id: piuravirtual-san-lorenzo-2027-01-02
+    titulo: "Piura Virtual — el reservorio San Lorenzo podría descargar hacia el río Piura, 02/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/reservorio-san-lorenzo-casi-lleno-podria-soltar-agua-rio-piura-tambogrande-bajo-piura-2-enero-2027/
+    fecha: "2027-01-02"
+    escala: "reservorio"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita un comunicado de la Junta de Usuarios San Lorenzo compartido por el COER Piura
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01/02"
+    formato: "web"
+    descarga: null
+    documento: "Reservorio San Lorenzo está casi lleno y podría soltar agua al río Piura: piden estar alerta, Piura Virtual, 02/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      No se localizó el comunicado original. No da hora, caudal ni certeza de la descarga, y no es
+      una orden nueva de evacuar.
+    capas: []
+    notas: >
+      El agua saldría por el aliviadero de Maray y la quebrada San Francisco. El atlas no dibuja
+      ese recorrido.
+
+  - id: elregional-mocara-2026-12-31
+    titulo: "El Regional — viviendas rodeadas de agua en Mocará, Bajo Piura, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Regional de Piura
+    url: https://elregionalpiura.com.pe/index.php/region-piura/150-piura/75146-rio-piura-comienza-a-desbordarse-en-mocara-y-vecinos-piden-ayuda-urgente-ante-inundaciones
+    fecha: "2026-12-31"
+    escala: "sector"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que recoge el testimonio de un vecino
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura comienza a desbordarse en Mocará y vecinos piden ayuda urgente ante inundaciones, El Regional de Piura, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      El titular habla de un desborde que comienza; el texto dice que el agua amenaza con
+      desbordarse. Testimonio vecinal, sin confirmación oficial localizada.
+    capas: []
+    notas: >
+      Sector cercano al puente Independencia; el atlas no lo dibuja.
+
+  - id: elregional-dren-1308-2026-12-31
+    titulo: "El Regional — asentamiento 26 de Noviembre inundado en Cura Mori, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: El Regional de Piura
+    url: https://elregionalpiura.com.pe/index.php/editorial/75147-piura-a-h-26-de-noviembre-de-cura-mori-queda-completamente-inundado-por-desborde-del-dren-1308
+    fecha: "2026-12-31"
+    escala: "asentamiento humano"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que recoge reportes de los moradores
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Piura: A.H 26 de Noviembre de Cura Mori queda completamente inundado por desborde del dren 1308, El Regional de Piura, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Reportes vecinales, sin conteo oficial localizado.
+    capas: []
+    notas: >
+      Lo atribuye al desborde de un dren y a la lluvia, no al río.
+
+  - id: rpp-ano-nuevo-2027-01-01
+    titulo: "RPP — Piura amanece con calles inundadas el 01/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: RPP
+    url: https://rpp.pe/peru/piura/piura-inicio-el-2027-con-calles-inundadas-sin-agua-potable-y-con-basura-acumulada-noticia-1725258
+    fecha: "2027-01-01"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-01"
+    formato: "web"
+    descarga: null
+    documento: "Piura inició el 2027 con calles inundadas, sin agua potable y con basura acumulada, RPP, 01/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Recoge testimonios; no da extensión, profundidad ni número de viviendas.
+    capas: []
+    notas: >
+      Es agua de lluvia y de desagüe, no desborde del río.
+
+  - id: piuravirtual-zonas-con-agua-2026-12-31
+    titulo: "Piura Virtual — zonas de la ciudad con agua de lluvia, 31/12/2026"
+    ambito: [cuenca, ciudad]
+    institucion: Piura Virtual
+    url: https://piuravirtual.com/lluvia-fuerte-piura-noche-ano-nuevo-senamhi-castilla-veintiseis-de-octubre-catacaos-zonas-con-agua-31-diciembre-2026/
+    fecha: "2026-12-31"
+    escala: "ciudad"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita a RPP y Correo
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2026-12-31"
+    formato: "web"
+    descarga: null
+    documento: "Lluvia fuerte en Piura en la víspera de Año Nuevo: qué zonas siguen con agua, Piura Virtual, 31/12/2026"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      La propia nota aclara que la lista no es completa. Nombra zonas, sin extensión ni
+      profundidad del agua.
+    capas: []
+    notas: >
+      Datos revisados por el medio a las 9:30 p. m. del 31/12. El atlas no dibuja las zonas.
 
   # Línea de inundaciones pluviales. Se añaden fuentes para la lectura
   # documental y para dos productos derivados: la auditoría del drenaje
