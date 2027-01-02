@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Añade el simulador 2017 a dist/simulador/ desde un release de GitHub.
+// Añade el simulador a dist/simulador/ desde un release de GitHub.
 // No hace nada mientras simulador/publicacion.json diga "publicar": false.
 // Prueba local: node scripts/add-simulador.mjs --archivo ../simulador/exportar/simulador-web.zip
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,10 +46,12 @@ try {
   await rm(destino, { recursive: true, force: true });
   await mkdir(destino, { recursive: true });
   execFileSync("unzip", ["-q", archivo, "-d", destino]);
+  // Los avisos cambian a diario y el release no: manda la copia de Git.
+  await copyFile(path.join(web, "..", "simulador", "situacion.json"), path.join(destino, "situacion.json"));
 } finally {
   await rm(temporal, { recursive: true, force: true });
 }
-for (const nombre of ["index.html", "index.pck", "index.wasm", "licencias.html"]) {
+for (const nombre of ["index.html", "index.pck", "index.wasm", "licencias.html", "situacion.json"]) {
   await stat(path.join(destino, nombre));
 }
 console.log(`simulador: ${ficha.version} añadido en dist/simulador/`);

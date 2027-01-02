@@ -7,6 +7,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
+const simulador = JSON.parse(
+  await readFile(path.join(root, "..", "..", "simulador", "publicacion.json"), "utf8"),
+);
 const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 
 async function walk(dir) {
@@ -68,6 +71,8 @@ for (const page of await walk(root)) {
     if (base && (pathname === base || pathname.startsWith(`${base}/`))) {
       pathname = pathname.slice(base.length) || "/";
     }
+    // El simulador no está en dist/ hasta el despliegue (scripts/add-simulador.mjs).
+    if (pathname === "/simulador/" && simulador.publicar === true) continue;
     const hash = rawHash ? decodeURIComponent(rawHash) : "";
 
     let targetFile;

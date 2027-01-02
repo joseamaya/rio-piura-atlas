@@ -5,6 +5,7 @@ extends SceneTree
 const DATOS := [
 	["OpenStreetMap", "https://www.openstreetmap.org/copyright", "Contiene información de OpenStreetMap, © colaboradores de OpenStreetMap, disponible bajo la Open Database License (ODbL) 1.0. Consulta del 30/12/2026 UTC."],
 	["Google Open Buildings v3", "https://sites.research.google/gr/open-buildings/", "Huellas de edificios detectadas automáticamente, usadas bajo la ODbL 1.0."],
+	["Copernicus Sentinel-1 (29/12/2026 y 23/11/2026)", "https://dataspace.copernicus.eu/", "Contiene datos modificados de Copernicus Sentinel (2026). Análisis propio del agua nueva, sin verificar en campo."],
 	["Google Open Buildings 2.5D Temporal v1", "https://sites.research.google/gr/open-buildings/temporal/", "Presencia y altura de edificios en 2017, usadas bajo la ODbL 1.0. Aprovecha datos Copernicus Sentinel (2016-2023) procesados por la ESA."],
 	["Copernicus EMS, EMSR199", "https://mapping.emergency.copernicus.eu/activations/EMSR199/", "Contiene información de Copernicus Emergency Management Service (© Unión Europea), activación EMSR199, área 10 (Piura)."],
 	["Copernicus DEM GLO-30", "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM", "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."],

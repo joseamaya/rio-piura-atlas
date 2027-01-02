@@ -5,6 +5,7 @@ import "../styles/components.css";
 import "../styles/global.css";
 import { withBase } from "../lib/url";
 import pkg from "../../package.json";
+import ficha from "../../../simulador/publicacion.json";
 
 const version = (pkg as { version?: string }).version ?? "sin versión";
 
@@ -35,6 +36,8 @@ const nav = [
   { href: "/mapa", label: "Mapa", key: "mapa" },
   { href: "/ciudad", label: "Ciudad", key: "ciudad" },
   { href: "/maqueta", label: "Maqueta 3D", key: "maqueta" },
+  // El simulador se añade al desplegar: si su publicación se apaga, el enlace desaparece.
+  ...(ficha.publicar ? [{ href: "/simulador/", label: "Simulador", key: "simulador" }] : []),
   { href: "/escenarios", label: "Escenarios", key: "escenarios" },
   { href: "/fuentes", label: "Fuentes", key: "fuentes" },
 ];
@@ -107,6 +110,7 @@ const nav = [
               <li><a href={withBase("/ciudad#lluvia")}>La ciudad y la lluvia</a></li>
               <li><a href={withBase("/evento/2026-11")}>Evento 2026</a></li>
               <li><a href={withBase("/maqueta")}>Maqueta 3D</a></li>
+              {ficha.publicar && <li><a href={withBase("/simulador/")}>Simulador: río y cuencas ciegas</a></li>}
               <li><a href={withBase("/escenarios")}>Escenarios</a></li>
               <li><a href={withBase("/fuentes")}>Fuentes</a></li>
             </ul>
