@@ -10,6 +10,7 @@ Revisadas el 30/12/2026 en las páginas oficiales enlazadas. No es asesoría leg
 | [Google Open Buildings 2.5D Temporal](https://sites.research.google/gr/open-buildings/temporal/) | CC BY 4.0 u ODbL 1.0, a elección; aquí **ODbL 1.0** | atribuir; deriva de datos Copernicus Sentinel |
 | [Copernicus EMS, EMSR199](https://mapping.emergency.copernicus.eu/activations/EMSR199/) | reutilización con atribución (© Unión Europea) | citar la activación ([DOI](https://doi.org/10.2905/JRC.GKDVN10)) |
 | [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) | libre con aviso obligatorio | aviso de datos modificados, abajo |
+| [Copernicus Sentinel-1](https://dataspace.copernicus.eu/) (29/12 y 23/11/2026) | libre con atribución | aviso de datos modificados, abajo |
 | Motor Godot y bibliotecas | MIT y otras | textos completos en `licencias.html` de la versión web |
 
 ## Avisos
@@ -19,6 +20,7 @@ Revisadas el 30/12/2026 en las páginas oficiales enlazadas. No es asesoría leg
 - Contiene información de Google Open Buildings v3 y 2.5D Temporal v1, usada bajo la ODbL 1.0.
   La capa temporal aprovecha datos Copernicus Sentinel (2016-2023) procesados por la ESA.
 - Contiene información de Copernicus Emergency Management Service (© Unión Europea), EMSR199.
+- Contiene datos modificados de Copernicus Sentinel (2026), procesados para este proyecto.
 - Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
   2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 

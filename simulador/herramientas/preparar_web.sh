@@ -11,6 +11,8 @@ godot --headless --export-release Web "$W/index.html" >"$registro" 2>&1 || { cat
 if grep -E 'ERROR|SCRIPT ERROR' "$registro"; then echo "La exportación dio errores"; exit 1; fi
 godot --headless --path . --script herramientas/generar_licencias.gd -- "$W/licencias.html"
 touch "$W/.nojekyll"
+# La situación va fuera del paquete: el sitio copia encima la versión de Git en cada despliegue.
+cp situacion.json "$W/situacion.json"
 # Nada de solo-local puede salir en la versión pública.
 if grep -aqE 'datos/(hoy|escenarios)[a-z.]*' "$W/index.pck"; then echo "ALTO: el paquete lleva datos de solo uso local"; exit 1; fi
 if find "$W" -size +99M | grep .; then echo "ALTO: archivo por encima del límite de GitHub (100 MB)"; exit 1; fi

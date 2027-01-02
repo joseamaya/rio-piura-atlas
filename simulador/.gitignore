@@ -8,5 +8,3 @@ exportar/
 datos/
 datos_origen/*
 !datos_origen/.gdignore
-# Avisos fechados: solo uso local
-herramientas/situacion_hoy.py

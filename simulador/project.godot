@@ -1,8 +1,8 @@
 config_version=5
 
 [application]
-config/name="Piura 2017 · recreación"
-config/description="Recreación divulgativa de la mancha observada por satélite en marzo de 2017. No es un pronóstico."
+config/name="Río Piura y cuencas ciegas"
+config/description="Mapa 3D divulgativo del río Piura y las cuencas ciegas de la ciudad. No es un pronóstico."
 run/main_scene="res://escenas/principal.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

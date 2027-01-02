@@ -1,12 +1,12 @@
-# Simulador · Piura 2017
+# Simulador · río Piura y cuencas ciegas
 
 > Parte del [Río Piura Atlas](../README.md). Se publica en <https://joseamaya.github.io/rio-piura-atlas/simulador/>
 > desde un release, mientras `publicacion.json` diga `"publicar": true`. Fuentes registradas en `data/sources.yml`:
 > `copernicus-ems-emsr199`, `copernicus-dem-30`, `osm-simulador-2017`, `google-open-buildings-v3` y
 > `google-open-buildings-temporal`.
 
-Prototipo **divulgativo**: una ciudad 3D hecha con datos abiertos y el agua que el
-satélite observó en el Bajo Piura en marzo de 2017. **No es un pronóstico, una alerta
+Prototipo **divulgativo**: una ciudad 3D hecha con datos abiertos, con la situación actual del río y de las
+cuencas ciegas (foto fija y fechada) y, para comparar, el agua que el satélite observó en marzo de 2017. **No es un pronóstico, una alerta
 ni un modelo hidráulico**: no calcula por dónde iría el agua. Los escenarios de 50 y 100 años
 que puede mostrar son de un estudio de INDECI y CONIDA, no un cálculo propio.
 
@@ -132,10 +132,21 @@ tramo del río Piura puente Avelino Cáceres hasta el puente Grau»
 - Fuera del tramo, los bordes rectos son el límite del cálculo, no del agua.
 - El PDF no trae licencia de reutilización: la exportación web excluye `datos/escenarios*`.
 
-## Situación de hoy (solo local, fuera de Git)
+## Situación actual: río y cuencas ciegas
 
-La vista lee `datos/hoy.json`, una foto fija con avisos copiados a mano que caduca sola. Ni ese archivo
-ni el script que lo escribe van en Git o en la web: un aviso viejo publicado podría confundir.
+Es la vista con la que arranca. Lee `situacion.json`, una foto fija que se escribe con
+`herramientas/situacion_hoy.py` copiando a mano avisos y reportes con su `id` de `data/sources.yml`.
+En la web ese archivo va fuera del paquete: el despliegue copia la versión de Git, así que actualizar la
+situación **no** exige exportar de nuevo ni crear otro release. Si falta, se abre la vista de 2017.
+
+- **Río:** caudales con hora y centros poblados que nombra SENAMHI. Se retira sola cuando vence el aviso.
+- **Cuencas ciegas (morado):** las siete que gestiona la Municipalidad de Piura, de las que cinco se ubican por el
+  nombre del sector en OpenStreetMap, más Ignacio Merino y El Chilcal. Sin polígono público, no se dibuja su área.
+- **Otros sectores con agua (turquesa):** con la fecha del reporte. Estos dos grupos se quedan al vencer el aviso.
+- **Radar (azul vivo):** agua nueva del 29/12/2026 frente al 23/11, interpretación propia sin verificar en campo.
+
+Los rótulos se acomodan solos para no pisarse; si no hay sitio queda el punto y el nombre vuelve al acercarse.
+Prueba: `godot --path . --resolution 1600x831 -- --hoy=<carpeta>`; con `--ahora=<hora Unix>` antes, simula el vencimiento.
 
 ## Por qué no simula un desborde
 
@@ -151,7 +162,7 @@ El relieve (~143 m) no ve diques, defensas ni calles. No se dibuja ese resultado
 Los avisos obligatorios y la licencia de cada fuente están en [LICENCIAS.md](LICENCIAS.md). El código es
 MIT; la base de edificios derivada de OpenStreetMap y Google es ODbL 1.0.
 
-## Versión web (solo local por ahora)
+## Versión web
 
 Exportar (necesita las plantillas web de Godot 4.7.2 y los archivos de `datos/`):
 
@@ -171,13 +182,12 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d exportar/web
 
 - `exportar/` no va a Git. El archivo mayor pesa 59 MB, por debajo del límite de 100 MB de GitHub.
 - `edificios.bin` va comprimido por trozos con zlib y se lee por partes, con barra de avance.
-- La marca «Recreación de marzo de 2017» se repite sobre la escena para que siga en una
+- La marca con la fecha de los datos se repite sobre la escena para que siga en una
   captura recortada.
 - En teléfonos los textos se agrandan y se pide usarlo en horizontal. Se probó con
   emulación táctil de Chrome, no en un teléfono real, ni en Firefox o Safari.
-- La página lleva `noindex` y el atlas no la enlaza. Se publicó el 30/12/2026, durante la crecida, por decisión
-  del responsable del proyecto: una captura puede confundirse con la situación actual, así que hay que
-  mantener los avisos visibles.
+- La página lleva `noindex`. Desde el 02/01/2027 el menú del atlas la enlaza, por decisión del responsable del
+  proyecto: hay que mantener los avisos visibles y `situacion.json` al día.
 
 ### Lista de publicación
 
@@ -188,6 +198,6 @@ python3 -m http.server 8765 --bind 127.0.0.1 -d exportar/web
 - [x] Ejecutar `comprobar.py` y `preparar_web.sh`.
 - [x] Crear en GitHub el release que indica `publicacion.json` (`version`) y adjuntar los dos zip.
 - [x] Poner `"publicar": true` y fusionar a `main`.
-- [ ] Enlazar `/simulador/` desde el atlas.
+- [x] Enlazar `/simulador/` desde el atlas (menú y pie, mientras `publicar` sea `true`).
 
 Para retirarlo basta con volver a `"publicar": false` y fusionar: el siguiente despliegue ya no lo incluye.

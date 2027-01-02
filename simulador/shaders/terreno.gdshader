@@ -9,6 +9,7 @@ uniform sampler2D suelo : filter_linear_mipmap_anisotropic, repeat_disable; // c
 uniform sampler2D ruido : filter_linear_mipmap, repeat_enable;
 uniform sampler2D ondas : filter_linear_mipmap, repeat_enable;
 uniform sampler2D escenarios : filter_nearest, repeat_disable; // clase x 60: R 50 años, G 100 años
+uniform sampler2D radar : filter_linear_mipmap, repeat_disable, hint_default_black; // agua nueva del 29/12/2026, solo uso local
 uniform int escenario = 0; // 0 ninguno, 1 = 50 años, 2 = 100 años, 3 = situación de hoy (no pinta agua)
 uniform float ver_26 = 1.0;
 uniform float ver_30 = 1.0;
@@ -97,6 +98,13 @@ void fragment() {
 			azul = mix(azul, vec3(0.85, 0.93, 1.0), trama * 0.13);
 			c = mix(c, azul, 0.80 - 0.25 * calle);
 		}
+	}
+
+	// Agua que el radar vio el 29/12/2026 y no estaba el 23/11: análisis propio sin verificar en campo.
+	if (escenario == 3) {
+		float r = texture(radar, UV).r;
+		c = mix(c, vec3(0.035, 0.16, 0.80), corte(r) * 0.92);
+		c = mix(c, vec3(0.90, 0.96, 1.0), smoothstep(0.12, 0.40, r) * (1.0 - smoothstep(0.45, 0.80, r)) * 0.85);
 	}
 
 	// Fuera del área analizada por el satélite: rayado.

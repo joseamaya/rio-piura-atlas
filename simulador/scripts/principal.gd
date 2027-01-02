@@ -16,6 +16,22 @@ const VISTAS := [
 		"nota": "Extremo sur: lo naranja es agua observada en marzo de 2017. El mapa termina aquí; la mayor parte de la inundación de 2017 quedó más al sur."},
 ]
 
+## Recorrido de la situación actual: ciudad, río, cuencas ciegas y Bajo Piura.
+const VISTAS_HOY := [
+	{"nombre": "Ciudad completa", "x": 4500.0, "z": -9700.0, "d": 11500.0, "rumbo": 0.0, "incl": 64.0,
+		"nota": "Dos problemas distintos: el río crecido y la lluvia que se queda en las zonas bajas. Morado: cuencas ciegas, barrios en una hondonada de donde el agua no sale sola."},
+	{"nombre": "Río en la ciudad", "x": 4350.0, "z": -9300.0, "d": 3600.0, "rumbo": 8.0, "incl": 36.0,
+		"nota": "El río entre Piura y Castilla. Se dibuja su cauce habitual: no localizamos un dato público que diga hasta dónde llega hoy el agua."},
+	{"nombre": "Cuencas ciegas", "x": 2700.0, "z": -10600.0, "d": 5600.0, "rumbo": -4.0, "incl": 44.0,
+		"nota": "Ignacio Merino, El Chilcal, 4 de Octubre y otras hondonadas. El agua sale con bombas. No hay un plano público con sus límites: cada punto marca el barrio, no el área con agua."},
+	{"nombre": "Castilla", "x": 7600.0, "z": -10000.0, "d": 7200.0, "rumbo": 0.0, "incl": 54.0,
+		"nota": "Castilla: sectores donde vecinos o autoridades reportaron agua de lluvia estancada, con la fecha de cada reporte. Puede haber otros sin marcar."},
+	{"nombre": "Catacaos", "x": -1750.0, "z": -2050.0, "d": 3200.0, "rumbo": -12.0, "incl": 34.0,
+		"nota": "Catacaos: el río pasa junto al pueblo. Lo azul oscuro es el cauce y unas lagunas permanentes, no una inundación."},
+	{"nombre": "Bajo Piura", "x": -1300.0, "z": 6300.0, "d": 13500.0, "rumbo": 0.0, "incl": 52.0,
+		"nota": "Bajo Piura: centros poblados que SENAMHI nombra por la crecida, y dos lugares con viviendas inundadas según El Regional: los vecinos de Mocará lo atribuyen al río; en Cura Mori fue un dren."},
+]
+
 @onready var mundo: Mundo = $Mundo
 @onready var camara: CamaraLibre = $Camara
 @onready var interfaz: Interfaz = $Interfaz
@@ -24,6 +40,7 @@ const VISTAS := [
 const LENTO := 0.045
 var _segundos_lentos := 0.0
 var _vigilar := false
+var _vistas: Array = VISTAS
 
 
 func _ready() -> void:
@@ -45,8 +62,13 @@ func _ready() -> void:
 	interfaz.vista_pedida.connect(ver)
 	interfaz.escenario_cambiado.connect(_al_cambiar_modo)
 	interfaz.calidad_cambiada.connect(_al_elegir_calidad)
-	interfaz.armar(mundo.meta, VISTAS, mundo.hay_escenarios(), mundo.hoy)
-	ver(0, 0.0)
+	mundo.tapado = interfaz.zonas_tapadas
+	interfaz.armar(mundo.meta, VISTAS, VISTAS_HOY, mundo.hay_escenarios(), mundo.hoy)
+	if mundo.hoy.is_empty():
+		ver(0, 0.0)
+	else:
+		interfaz.elegir_hoy()
+		ver(0, 0.0)
 	calidad(interfaz.boton_calidad.button_pressed)
 	_vigilar = interfaz.boton_calidad.button_pressed and OS.get_cmdline_user_args().is_empty()
 	print("listo")
@@ -92,18 +114,20 @@ func _process(dt: float) -> void:
 
 func _al_cambiar_modo(n: int) -> void:
 	mundo.mostrar_escenario(n)
-	if n == 3:
-		camara.ir_a(Vector3(1700, 0, 7300), 13500.0, 0.0, 52.0, 2.0)
+	var antes := _vistas
+	_vistas = VISTAS_HOY if n >= 3 else VISTAS
+	if antes != _vistas:
+		ver(0)
 
 
 func ver(i: int, segundos := 2.6) -> void:
-	var v: Dictionary = VISTAS[i]
+	var v: Dictionary = _vistas[i]
 	camara.ir_a(Vector3(v.x, 0, v.z), v.d, v.rumbo, v.incl, segundos)
 	interfaz.explicar(v.nota)
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
-	if e.is_pressed() and camara.mundo and e.keycode >= KEY_1 and e.keycode < KEY_1 + VISTAS.size():
+	if e.is_pressed() and camara.mundo and e.keycode >= KEY_1 and e.keycode < KEY_1 + _vistas.size():
 		ver(e.keycode - KEY_1)
 
 
@@ -122,6 +146,7 @@ func _teclas() -> void:
 
 ## Modo de prueba: guarda una imagen por vista y mide cuadros por segundo.
 func _capturar(carpeta: String) -> void:
+	interfaz.elegir_fecha(3)
 	for i in VISTAS.size() + 7:
 		if i < VISTAS.size():
 			ver(i, 0.0)
@@ -170,12 +195,14 @@ func _capturar_escenarios(carpeta: String) -> void:
 	get_tree().quit()
 
 
-func _capturar_hoy(ruta: String) -> void:
+func _capturar_hoy(carpeta: String) -> void:
 	await get_tree().process_frame
-	interfaz.elegir_hoy()
-	await get_tree().create_timer(3.0).timeout
-	await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png(ruta)
+	interfaz.refrescar_hoy()
+	for i in VISTAS_HOY.size():
+		ver(i, 0.0)
+		await get_tree().create_timer(0.5).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(carpeta.path_join("hoy_%d.png" % (i + 1)))
 	get_tree().quit()
 
 

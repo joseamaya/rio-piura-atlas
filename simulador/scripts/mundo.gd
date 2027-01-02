@@ -13,6 +13,11 @@ const VER_MUROS := 2600.0
 var meta: Dictionary
 var hoy: Dictionary
 var _hoy: Node3D
+var _rotulos_hoy: Array[Label3D] = []
+var _espera := 0.0
+## Zonas de la pantalla que tapan los paneles: ahí no se pone un rótulo.
+var tapado: Callable
+var _hoy_rio: Node3D      # caduca con el aviso; las cuencas ciegas y los reportes se quedan
 var _nombres: Array[Label3D] = []
 var _notas_17: Array[Label3D] = []
 var _cotas: PackedFloat32Array
@@ -44,7 +49,7 @@ func cargar() -> bool:
 	_arboles()
 	_rotulos()
 	_notas()
-	_situacion()
+	await _situacion()
 	progreso.emit(1.0)
 	return true
 
@@ -68,10 +73,11 @@ func mostrar_escenario(n: int) -> void:
 	_mat_vereda.set_shader_parameter("escenario", mini(n, 3))
 	if not _hoy:
 		return
-	_hoy.visible = n == 3
+	_hoy.visible = n >= 3
+	_hoy_rio.visible = n == 3
+	_espera = 0.0
 	for r in _nombres:
-		r.visible = n != 3 or not hoy.lugares.any(func(l: Dictionary) -> bool:
-			return Vector2(l.x - r.position.x, l.z - r.position.z).length() < 450.0)
+		r.visible = true
 
 
 ## Rótulos que dicen qué agua es cada una. Puntos tomados del centro de las manchas mayores.
@@ -80,7 +86,7 @@ func _notas() -> void:
 	for p: Array in [[2392, 11972], [-3808, 2988], [-1748, 8604], [3108, -6860], [-2272, 6596], [1524, -4336]]:
 		_notas_17.append(_nota(fecha, p[0], p[1], Color(1.0, 0.80, 0.50), 6000.0))
 	_nota("Lagunas: no es inundación", -1800, -1740, Color(0.68, 0.87, 1.0), 4500.0)
-	for p: Array in [[-1167, -2727], [4716, -9520]]:
+	for p: Array in [[-1167, -2727], [4716, -9520], [3900, -7600]]:
 		_nota("Río Piura: cauce habitual", p[0], p[1], Color(0.68, 0.87, 1.0), 4500.0)
 
 
@@ -101,43 +107,71 @@ func _nota(texto: String, x: float, z: float, color: Color, alcance: float) -> L
 	return r
 
 
-## Marca los lugares del aviso como puntos. No dibuja agua ni delimita una zona.
+## En la web se lee del sitio, para actualizarla sin volver a exportar. Sin archivo, la vista actual no aparece.
+func _leer_situacion() -> String:
+	if not OS.has_feature("web"):
+		return FileAccess.get_file_as_string("res://situacion.json") if FileAccess.file_exists("res://situacion.json") else ""
+	var base := str(JavaScriptBridge.eval("new URL('situacion.json?t=' + Date.now(), location.href).href"))
+	var h := HTTPRequest.new()
+	h.timeout = 15.0
+	add_child(h)
+	if h.request(base) != OK:
+		return ""
+	var r: Array = await h.request_completed
+	h.queue_free()
+	return (r[3] as PackedByteArray).get_string_from_utf8() if r[0] == HTTPRequest.RESULT_SUCCESS and r[1] == 200 else ""
+
+
+## Marca lugares como puntos. No dibuja agua ni delimita una zona.
 func _situacion() -> void:
-	if not FileAccess.file_exists(DATOS + "hoy.json"):
+	var texto: String = await _leer_situacion()
+	var leido: Variant = JSON.parse_string(texto) if texto else null
+	if not leido is Dictionary:
 		return
-	hoy = JSON.parse_string(FileAccess.get_file_as_string(DATOS + "hoy.json"))
+	hoy = leido
 	_hoy = Node3D.new()
 	_hoy.visible = false
 	add_child(_hoy)
+	_hoy_rio = Node3D.new()
+	_hoy.add_child(_hoy_rio)
 	for l: Dictionary in hoy.lugares:
-		_marcador(l.x, l.z, l.nombre if l.seguro else l.nombre + " (¿?)", Color(0.85, 0.08, 0.06) if l.seguro else Color(0.98, 0.86, 0.25))
-	_marcador(hoy.estacion.x, hoy.estacion.z, "Puente Eguiguren\naviso rojo", Color(0.55, 0.0, 0.30))
+		_marcador(l.x, l.z, l.nombre if l.seguro else l.nombre + " (¿?)", Color(0.85, 0.08, 0.06) if l.seguro else Color(0.98, 0.86, 0.25), 0.8, _hoy_rio)
+	var c: Dictionary = hoy.caudales[0]
+	_marcador(hoy.estacion.x, hoy.estacion.z, "%s: río en %s\n%s m³/s · %s" % [c.lugar, hoy.aviso.nivel, str(int(c.m3s)).insert(1, " "), c.hora], Color(0.95, 0.42, 0.05), 0.55, _hoy_rio)
+	# Agua de lluvia: otra causa, otros colores. El punto es el nombre del sector, no el área con agua.
+	for l: Dictionary in hoy.lluvia:
+		var texto_l: String = l.nombre
+		if l.ciega:
+			texto_l += "\ncuenca ciega" + (" · agua el " + l.fecha if l.fecha else "")
+		else:
+			texto_l += "\nagua el " + l.fecha
+		_marcador(l.x, l.z, texto_l, Color(0.50, 0.22, 0.88) if l.ciega else Color(0.10, 0.66, 0.70), 0.7 if l.ciega else 0.5, _hoy)
 
 
-func _marcador(x: float, z: float, texto: String, color: Color) -> void:
+func _marcador(x: float, z: float, texto: String, color: Color, k: float, padre: Node3D) -> void:
 	var y := cota(x, z)
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var palo := MeshInstance3D.new()
 	var c := CylinderMesh.new()
-	c.top_radius = 28.0
-	c.bottom_radius = 28.0
+	c.top_radius = 28.0 * k
+	c.bottom_radius = 28.0 * k
 	c.height = 260.0
 	palo.mesh = c
 	palo.material_override = mat
 	palo.position = Vector3(x, y + 130.0, z)
 	palo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_hoy.add_child(palo)
+	padre.add_child(palo)
 	var punto := MeshInstance3D.new()
 	var e := SphereMesh.new()
-	e.radius = 120.0
-	e.height = 240.0
+	e.radius = 120.0 * k
+	e.height = 240.0 * k
 	punto.mesh = e
 	punto.material_override = mat
 	punto.position = Vector3(x, y + 270.0, z)
 	punto.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_hoy.add_child(punto)
+	padre.add_child(punto)
 	var r := Label3D.new()
 	r.text = texto
 	r.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -150,10 +184,58 @@ func _marcador(x: float, z: float, texto: String, color: Color) -> void:
 	r.render_priority = 2
 	r.outline_render_priority = 1
 	r.position = Vector3(x, y + 480.0, z)
-	for otro in _hoy.get_children():      # dos lugares contiguos: separa el segundo rótulo en pantalla
-		if otro is Label3D and Vector2(otro.position.x - x, otro.position.z - z).length() < 450.0:
-			r.offset.y = otro.offset.y + (-46.0 if z > otro.position.z else 46.0)
-	_hoy.add_child(r)
+	r.set_meta("largo", texto)
+	r.set_meta("corto", texto.get_slice("\n", 0))
+	r.set_meta("peso", k)
+	_rotulos_hoy.append(r)
+	padre.add_child(r)
+
+
+## Acomoda los rótulos de la situación actual para que no se pisen: primero los cercanos.
+## Si no hay sitio se queda solo el punto; al acercarse vuelve su nombre.
+func _process(dt: float) -> void:
+	if not _hoy or not _hoy.visible:
+		return
+	_espera -= dt
+	if _espera > 0.0:
+		return
+	_espera = 0.08
+	var cam := get_viewport().get_camera_3d()
+	var pantalla := get_viewport().get_visible_rect().size
+	var ocupado: Array[Rect2] = tapado.call() if tapado.is_valid() else ([] as Array[Rect2])
+	var por_px := pantalla.y / (2.0 * tan(deg_to_rad(cam.fov) / 2.0))
+	var lista := _rotulos_hoy.filter(func(r: Label3D) -> bool: return r.get_parent().visible)
+	lista.sort_custom(func(p: Label3D, q: Label3D) -> bool:
+		return cam.position.distance_to(p.position) / p.get_meta("peso") < cam.position.distance_to(q.position) / q.get_meta("peso"))
+	for r: Label3D in lista:
+		r.visible = false
+		if cam.is_position_behind(r.position):
+			continue
+		var textos: Array = [r.get_meta("largo"), r.get_meta("corto")]
+		if cam.position.distance_to(r.position) > 9500.0:
+			textos = [r.get_meta("corto")]
+		for texto: String in textos:
+			for sube: float in [0.0, 55.0, -120.0]:
+				var caja := _hueco(r, texto, sube, cam, por_px)
+				if Rect2(Vector2.ZERO, pantalla).encloses(caja) and not ocupado.any(caja.intersects):
+					r.text = texto
+					r.offset.y = sube
+					r.visible = true
+					ocupado.append(caja)
+					break
+			if r.visible:
+				break
+	for r in _nombres:
+		var caja := _hueco(r, r.text, 0.0, cam, por_px)
+		r.visible = not cam.is_position_behind(r.position) and not ocupado.any(caja.intersects)
+		if r.visible:
+			ocupado.append(caja)
+
+
+func _hueco(r: Label3D, texto: String, sube: float, cam: Camera3D, por_px: float) -> Rect2:
+	var e := r.pixel_size * por_px
+	var t := ThemeDB.fallback_font.get_multiline_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, r.font_size) * e
+	return Rect2(cam.unproject_position(r.position) - t / 2.0 - Vector2(0, sube * e), t).grow(3.0)
 
 
 func solo_2017(activo: bool) -> void:
@@ -231,6 +313,8 @@ func _terreno() -> void:
 		var img := Image.new()
 		img.load_png_from_buffer(FileAccess.get_file_as_bytes(DATOS + "escenarios.png.bin"))
 		_mat_terreno.set_shader_parameter("escenarios", ImageTexture.create_from_image(img))
+	if FileAccess.file_exists(DATOS + "radar.png.bin"):
+		_mat_terreno.set_shader_parameter("radar", _textura("radar.png.bin"))
 	_mat_terreno.set_shader_parameter("suelo", _textura("suelo.png.bin"))
 	_mat_terreno.set_shader_parameter("ruido", _ruido_base)
 	_mat_terreno.set_shader_parameter("ondas", _ruido(0.03, true))

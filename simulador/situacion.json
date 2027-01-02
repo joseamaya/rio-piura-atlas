@@ -1,0 +1,278 @@
+{
+ "corte_texto": "02/01/2027, 1:20 p. m.",
+ "fecha_texto": "02/01/2027",
+ "fin_texto": "02/01, 11:00 p. m.",
+ "corte_unix": 1798914000.0,
+ "fin_unix": 1798948800.0,
+ "aviso": {
+  "numero": "56",
+  "nivel": "naranja",
+  "estacion": "Puente Eguiguren",
+  "fuente": "senamhi-aviso-56-2027"
+ },
+ "caudales": [
+  {
+   "lugar": "Puente Eguiguren",
+   "m3s": 1494,
+   "rojo": 1900,
+   "hora": "12:00 m.",
+   "tendencia": "bajando",
+   "fuente": "piuravirtual-semaforo-2027-01-02"
+  },
+  {
+   "lugar": "Tambogrande, río arriba",
+   "m3s": 2017,
+   "rojo": 1200,
+   "hora": "12:00 m.",
+   "tendencia": "2 153 a las 9",
+   "fuente": "piuravirtual-semaforo-2027-01-02"
+  }
+ ],
+ "lugares": [
+  {
+   "nombre": "Chato Chico",
+   "x": -54,
+   "z": 9428,
+   "seguro": true
+  },
+  {
+   "nombre": "Chato Grande",
+   "x": -209,
+   "z": 8401,
+   "seguro": true
+  },
+  {
+   "nombre": "Nuevo San Pedro",
+   "x": 6134,
+   "z": 8515,
+   "seguro": true
+  },
+  {
+   "nombre": "Pozo de los Ramos",
+   "x": 637,
+   "z": 7062,
+   "seguro": true
+  },
+  {
+   "nombre": "Los Mores",
+   "x": 2005,
+   "z": 12400,
+   "seguro": true
+  },
+  {
+   "nombre": "Nuevo Pedregal",
+   "x": -1528,
+   "z": 3651,
+   "seguro": true
+  },
+  {
+   "nombre": "San Pedro",
+   "x": 474,
+   "z": 7433,
+   "seguro": false
+  },
+  {
+   "nombre": "Santa Rosa",
+   "x": -1341,
+   "z": 4434,
+   "seguro": false
+  },
+  {
+   "nombre": "Algarrobal",
+   "x": -1143,
+   "z": 4543,
+   "seguro": false
+  },
+  {
+   "nombre": "Pedregal",
+   "x": -2118,
+   "z": 2844,
+   "seguro": false
+  }
+ ],
+ "sin_ubicar": [
+  "Nuevo Pozo de los Ramos",
+  "San Antonio"
+ ],
+ "lluvia": [
+  {
+   "nombre": "Ignacio Merino",
+   "x": 2760,
+   "z": -11285,
+   "ciega": true,
+   "fecha": "31/12",
+   "fuentes": [
+    "infobae-cuencas-ciegas-2026-12-02",
+    "piuravirtual-evacuados-2026-12-31",
+    "piuravirtual-zonas-con-agua-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "El Chilcal",
+   "x": 2255,
+   "z": -10102,
+   "ciega": true,
+   "fecha": "31/12",
+   "fuentes": [
+    "infobae-cuencas-ciegas-2026-12-02",
+    "piuravirtual-evacuados-2026-12-31",
+    "piuravirtual-zonas-con-agua-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "4 de Octubre",
+   "x": 1720,
+   "z": -12002,
+   "ciega": true,
+   "fecha": "31/12",
+   "fuentes": [
+    "munipiura-cuencas-ciegas-2023",
+    "eltiempo-4-octubre-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "El Golf",
+   "x": 4446,
+   "z": -11892,
+   "ciega": true,
+   "fecha": null,
+   "fuentes": [
+    "munipiura-cuencas-ciegas-2023"
+   ]
+  },
+  {
+   "nombre": "Los Rosales",
+   "x": 4152,
+   "z": -12265,
+   "ciega": true,
+   "fecha": null,
+   "fuentes": [
+    "munipiura-cuencas-ciegas-2023"
+   ]
+  },
+  {
+   "nombre": "La Rinconada",
+   "x": -1310,
+   "z": -13235,
+   "ciega": true,
+   "fecha": null,
+   "fuentes": [
+    "munipiura-cuencas-ciegas-2023"
+   ]
+  },
+  {
+   "nombre": "31 de Enero",
+   "x": 2016,
+   "z": -8811,
+   "ciega": true,
+   "fecha": null,
+   "fuentes": [
+    "munipiura-cuencas-ciegas-2023"
+   ]
+  },
+  {
+   "nombre": "Miraflores",
+   "x": 5839,
+   "z": -12760,
+   "ciega": false,
+   "fecha": "02/01",
+   "fuentes": [
+    "correo-protestas-castilla-2027-01-02"
+   ]
+  },
+  {
+   "nombre": "Alas Peruanas, Violeta Ruesta\ny San Francisco",
+   "x": 9099,
+   "z": -10509,
+   "ciega": false,
+   "fecha": "02/01",
+   "fuentes": [
+    "correo-protestas-castilla-2027-01-02"
+   ]
+  },
+  {
+   "nombre": "Los Pinos",
+   "x": 1845,
+   "z": -12946,
+   "ciega": false,
+   "fecha": "02/01",
+   "fuentes": [
+    "correo-protestas-castilla-2027-01-02"
+   ]
+  },
+  {
+   "nombre": "A. H. 28 de Julio",
+   "x": 4405,
+   "z": -7401,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "piuravirtual-zonas-con-agua-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "Santa Margarita y Las Dalias",
+   "x": 478,
+   "z": -12602,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "piuravirtual-evacuados-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "Parque Centenario",
+   "x": -199,
+   "z": -10954,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "piuravirtual-evacuados-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "Colegio Santa Mónica",
+   "x": 5439,
+   "z": -10345,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "piuravirtual-evacuados-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "Mocará",
+   "x": -4413,
+   "z": 2279,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "elregional-mocara-2026-12-31"
+   ]
+  },
+  {
+   "nombre": "26 de Noviembre, Cura Mori",
+   "x": -166,
+   "z": 5009,
+   "ciega": false,
+   "fecha": "31/12",
+   "fuentes": [
+    "elregional-dren-1308-2026-12-31"
+   ]
+  }
+ ],
+ "cuencas_sin_ubicar": [
+  "Tres Culturas",
+  "Asilo de Ancianos"
+ ],
+ "agua_sin_ubicar": [
+  "urb. Santa Rosa",
+  "Villa Chulucanas",
+  "Tallanes y Los Libertadores (Castilla)"
+ ],
+ "radar": "29/12, 6:01 a. m.",
+ "estacion": {
+  "x": 4559,
+  "z": -10251
+ }
+}
