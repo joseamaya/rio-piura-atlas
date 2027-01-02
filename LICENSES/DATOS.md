@@ -105,6 +105,7 @@ licencia de su fuente original.
 | `piuravirtual-puentes-2026-12-31` | Piura Virtual — puentes cerrados en la ciudad, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `senamhi-aviso-24-2027` | SENAMHI — aviso hidrológico N.° 24, río Piura, estación Puente Eguiguren | documento público; citar | citar |
 | `senamhi-aviso-31-2027` | SENAMHI — aviso hidrológico N.° 31, río Piura, estación Tambogrande | documento público; citar | citar |
+| `senamhi-aviso-51-2027` | SENAMHI — aviso hidrológico N.° 51, río Piura, estación Tambogrande | documento público; citar | citar |
 | `piuravirtual-rio-2027-01-01` | Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-semaforo-2027-01-02` | Piura Virtual — río, evacuación y puentes en la mañana del 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-lluvia-extrema-2027-01-01` | Piura Virtual — los 65 distritos en rojo por lluvia, aviso de corto plazo N.° 1 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
@@ -114,6 +115,9 @@ licencia de su fuente original.
 | `elregional-dren-1308-2026-12-31` | El Regional — asentamiento 26 de Noviembre inundado en Cura Mori, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `rpp-ano-nuevo-2027-01-01` | RPP — Piura amanece con calles inundadas el 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-zonas-con-agua-2026-12-31` | Piura Virtual — zonas de la ciudad con agua de lluvia, 31/12/2026 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `correo-balance-2027-01-02` | Correo — balance regional de las lluvias según el COER Piura, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `correo-protestas-castilla-2027-01-02` | Correo — viviendas inundadas y protestas en Castilla, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
+| `rpp-santa-rosa-2027-01-01` | RPP — inundación en la urbanización Santa Rosa, Castilla, 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `imerg-final-v07` | NASA / JAXA — GPM IMERG Final V07 | abierta con atribución (CC BY 4.0 según GDEX/Earthdata); confirmar ficha EOSDIS | sí, citando; no publicar serie derivada hasta confirmar |
 | `ghsl-built-s` | European Commission JRC — GHSL GHS-BUILT-S R2023A | CC BY 4.0 | sí, citando; es superficie construida, no impermeabilidad |
 | `osm-simulador-2017` | OpenStreetMap — base del simulador | ODbL 1.0 | sí, con atribución y compartir igual; la copia usada va en un release |
