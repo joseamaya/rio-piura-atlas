@@ -2949,6 +2949,93 @@ fuentes:
       Nivel rojo, emitido el 02/01/2027 a las 9:34 a. m. y vigente desde las 9:00 a. m. hasta el
       03/01/2027, 5:00 a. m. Reemplaza al N.° 31, que era naranja. El atlas no copia el nivel medido.
 
+  - id: senamhi-aviso-56-2027
+    titulo: "SENAMHI — aviso hidrológico N.° 56, río Piura, estación Puente Eguiguren"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://www.senamhi.gob.pe/?p=avisos-detalle-hidrologicos&ca=71547&ce=210503
+    fecha: "2027-01-02"
+    escala: "estación hidrológica"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del detalle del aviso en la web de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-02"
+    formato: "web"
+    descarga: null
+    documento: "Situación actual del caudal del río Piura - Estación Puente Eguiguren, aviso N.° 56"
+    pagina: "detalle del aviso"
+    consultado: "2027-01-02"
+    limitaciones: >
+      El aviso caduca y SENAMHI puede ampliarlo o reemplazarlo. No pronostica qué pasará cuando
+      llegue a la ciudad el agua de Tambogrande.
+    capas: []
+    notas: >
+      Nivel naranja, emitido el 02/01/2027 a las 11:00 a. m. y vigente hasta las 11:00 p. m. del
+      mismo día. Releva al N.° 24, vencido a las 10:00 a. m. El atlas no copia el caudal.
+
+  - id: senamhi-lluvia-24h-2-2027
+    titulo: "SENAMHI — aviso de corto plazo ante lluvias intensas N.° 2 de 2027"
+    ambito: [cuenca, ciudad]
+    institucion: SENAMHI
+    url: https://observatorio.senamhi.gob.pe/avisos/aviso-lluvias-intensas-24h
+    fecha: "2027-01-02"
+    escala: "distrito"
+    licencia: documento público; citar
+    estado: disponible
+    metodo: consulta del aviso en el observatorio de SENAMHI, filtrado por departamento Piura y por severidad
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: documento
+    disponibilidad: documental
+    tipo_evidencia: [oficial]
+    periodo: "2027-01-02/03"
+    formato: "web"
+    descarga: null
+    documento: "Aviso de corto plazo ante lluvias intensas N.° 2 de 2027"
+    pagina: "resumen y lugares afectados, departamento Piura"
+    consultado: "2027-01-02"
+    limitaciones: >
+      La dirección muestra siempre el aviso más reciente; este queda entre los anteriores. Cada
+      distrito cuenta con su severidad más alta, aunque solo la tenga una parte.
+    capas: []
+    notas: >
+      Emitido el 02/01/2027 a las 11:00 a. m., por 24 horas. En Piura: 27 distritos en severidad
+      extrema, 36 en fuerte y 2 en moderada. El atlas rotula «rojo» la severidad extrema, como la
+      prensa local. Piura, Castilla y Catacaos no figuran entre los 27.
+
+  - id: eltiempo-rio-2027-01-02
+    titulo: "El Tiempo — el río Piura baja en la ciudad y sigue en naranja, 02/01/2027"
+    ambito: [cuenca, ciudad]
+    institucion: El Tiempo
+    url: https://eltiempo.pe/local/rio-piura-baja-a-1509-m%c2%b3-s-en-el-puente-eguiguren-pero-se-mantiene-en-alerta-naranja/
+    fecha: "2027-01-02"
+    escala: "estación hidrológica"
+    licencia: prensa; citar; no reutilizar fotografías
+    estado: disponible
+    metodo: consulta de la nota, que cita registros de SENAMHI
+    grupo: Inundaciones y riesgo
+    certeza: documentado
+    tipo: prensa
+    disponibilidad: documental
+    tipo_evidencia: [prensa_documentacion_secundaria]
+    periodo: "2027-01-02"
+    formato: "web"
+    descarga: null
+    documento: "Río Piura baja en el puente Eguiguren, pero se mantiene en alerta naranja, El Tiempo, 02/01/2027"
+    pagina: "nota completa"
+    consultado: "2027-01-02"
+    limitaciones: >
+      Datos de SENAMHI hasta las 10:00 a. m., sujetos a revisión. Solo cubre el puente Eguiguren.
+    capas: []
+    notas: >
+      La nota advierte que el descenso no elimina el peligro de nuevas crecidas. El atlas no copia
+      el caudal.
+
   - id: piuravirtual-rio-2027-01-01
     titulo: "Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027"
     ambito: [cuenca, ciudad]

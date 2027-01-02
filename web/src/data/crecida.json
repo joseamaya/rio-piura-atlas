@@ -1,6 +1,6 @@
 {
-  "situacion": "2027-01-02T10:08:00-05:00",
-  "avisosConsultados": "2027-01-02T10:08:00-05:00",
+  "situacion": "2027-01-02T12:05:00-05:00",
+  "avisosConsultados": "2027-01-02T12:05:00-05:00",
   "avisos": [
     {
       "nombre": "Río Piura en Tambogrande",
@@ -10,11 +10,18 @@
       "fuente": "senamhi-aviso-51-2027"
     },
     {
-      "nombre": "Lluvia extrema en los 65 distritos de Piura",
-      "numero": "1",
+      "nombre": "Río Piura en la ciudad",
+      "numero": "56",
+      "nivel": "naranja",
+      "vence": "2027-01-02T23:00:00-05:00",
+      "fuente": "senamhi-aviso-56-2027"
+    },
+    {
+      "nombre": "Lluvia extrema en 27 distritos de Piura",
+      "numero": "2",
       "nivel": "rojo",
-      "vence": "2027-01-02T11:00:00-05:00",
-      "fuente": "piuravirtual-lluvia-extrema-2027-01-01"
+      "vence": "2027-01-03T11:00:00-05:00",
+      "fuente": "senamhi-lluvia-24h-2-2027"
     },
     {
       "nombre": "Posible activación de quebradas en 39 distritos",

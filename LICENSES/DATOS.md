@@ -106,6 +106,9 @@ licencia de su fuente original.
 | `senamhi-aviso-24-2027` | SENAMHI — aviso hidrológico N.° 24, río Piura, estación Puente Eguiguren | documento público; citar | citar |
 | `senamhi-aviso-31-2027` | SENAMHI — aviso hidrológico N.° 31, río Piura, estación Tambogrande | documento público; citar | citar |
 | `senamhi-aviso-51-2027` | SENAMHI — aviso hidrológico N.° 51, río Piura, estación Tambogrande | documento público; citar | citar |
+| `senamhi-aviso-56-2027` | SENAMHI — aviso hidrológico N.° 56, río Piura, estación Puente Eguiguren | documento público; citar | citar |
+| `senamhi-lluvia-24h-2-2027` | SENAMHI — aviso de corto plazo ante lluvias intensas N.° 2 de 2027 | documento público; citar | citar |
+| `eltiempo-rio-2027-01-02` | El Tiempo — el río Piura baja en la ciudad y sigue en naranja, 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-rio-2027-01-01` | Piura Virtual — el aviso del río baja a naranja en la ciudad, 01/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-semaforo-2027-01-02` | Piura Virtual — río, evacuación y puentes en la mañana del 02/01/2027 | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
 | `piuravirtual-lluvia-extrema-2027-01-01` | Piura Virtual — los 65 distritos en rojo por lluvia, aviso de corto plazo N.° 1 de SENAMHI | prensa; citar; no reutilizar fotografías | citar; no reutilizar fotografías |
